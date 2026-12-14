@@ -1,22 +1,61 @@
-# FastJSON 靶场 v2
+﻿# FastJSON 靶场 v2
 
 [English](README.en.md) | 简体中文
 
+![FastJSON 靶场 v2 界面预览](assets/readme/banner.png)
+
+<p align="center">
+  <a href="https://github.com/Blunnma/fastjson-range-v2/releases/latest"><img alt="Release: 2.0.17" src="https://img.shields.io/badge/Release-2.0.17-2ea44f" /></a>
+  <img alt="Platform: Windows | Linux | Docker" src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Docker-1f6feb" />
+  <img alt="Fastjson 1.2.24 to 1.2.83" src="https://img.shields.io/badge/Fastjson-1.2.24%20~%201.2.83-8250df" />
+  <img alt="JDK 8 / 11 bundled" src="https://img.shields.io/badge/JDK-8%20%2F%2011%20bundled-fb8500" />
+  <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-6f42c1" /></a>
+</p>
+
 **一个支持在运行时切换 Fastjson / Commons-IO / MySQL Connector / JDK 版本组合的 FastJSON 漏洞复现靶场。**
 
-当前版本：**2.0.17**（2026-12-15）
+FastJSON 靶场 v2 是一个面向 FastJSON 反序列化漏洞学习的本地复现环境，把「漏洞知识库」「调用链追踪」「交互式复现」和「版本热切换」放在同一个页面里。
 
-> 一键启动：下载发布包解压后，在解压目录的 cmd 窗口运行 `start-windows.bat`（Linux 在解压目录运行 `./start-linux.sh`）；内置 JDK8 与 JDK11，无需安装 Java 或配置环境变量。
+[📦 下载最新版本](https://github.com/Blunnma/fastjson-range-v2/releases/latest) · [⚡ 快速开始](#一键启动推荐) · [📸 界面截图](#界面截图) · [🐛 报告问题](https://github.com/Blunnma/fastjson-range-v2/issues)
 
-## 项目用途
+## 功能列表
 
-FastJSON 靶场 v2 是一个面向 FastJSON 反序列化漏洞学习的本地复现环境，把「漏洞知识库」和「可交互的复现环境」放在同一页面：
+- **漏洞知识库**：30 篇 FastJSON 漏洞文章，覆盖原理、触发条件、复现步骤、Payload、检测与防御，并带学习进度与分类筛选。
+- **调用链追踪**：按「入口 → Parser → checkAutoType → gadget → sink」分层展示，节点带参数、版本差异、关键代码和 CFR 反编译源码入口。
+- **可交互复现**：内置真实电商站点（商城 / 登录 / 个人中心）；也可在「专家模式」直接把 Payload 发到指定后端端点，并自动判定结果。
+- **四维版本矩阵**：Fastjson 1.2.24 / 1.2.47 / 1.2.68 / 1.2.80 / 1.2.83 × Commons-IO 2.6 / 2.8.0 × MySQL Connector 5.1.40 / 5.1.47 / 6.0.3 / 8.0.19 × JDK8 / JDK11，共 **80 种组合**，页面顶部一键切换（约 5–10 秒）。
+- **开箱即用**：Windows / Linux 发布包内置 JDK8 和 JDK11，无需安装 Java、Maven 或配置环境变量；另有 Docker 发布包。
+- **中英双语界面**：右上角 `EN` / `中文` 一键切换，支持 `?lang=en` / `?lang=zh`，知识库、调用链、专家模式和业务页面同步切换。
+- **回放与产物管理**：会话级产物计数与上限提示，支持「清理我的产物」，方便反复练习。
+- **轻量部署**：所有依赖与知识库内容随包提供，默认仅监听本机；页面顶部提供 JDK / Fastjson / Commons-IO / MySQL 四个版本维度。
 
-- **知识库**：30 篇 FastJSON 漏洞文章，覆盖原理、触发条件、复现步骤、Payload、检测与防御。
-- **调用链追踪**：按「入口 → Parser → checkAutoType → gadget → sink」分层展示，节点带参数、版本差异与关键代码。
-- **复现环境**：可交互的电商站点（商城 / 登录 / 个人中心），也可在「专家模式」直接发送 Payload 到指定端点。
-- **版本切换**：页面顶部可切换 Fastjson / Commons-IO / MySQL Connector / JDK 四个维度，切换后 JVM 自动重启生效（约 5–10 秒）。Fastjson 支持 1.2.24、1.2.47、1.2.68、1.2.80、1.2.83，共 JDK 2 × Fastjson 5 × Commons-IO 2 × MySQL 4 = 80 种组合。
-- **界面语言**：右上角 `EN` / `中文` 按钮一键切换中英文界面（也支持 URL 参数 `?lang=en` / `?lang=zh`）。
+## 界面截图
+
+![主界面：漏洞知识库 + 复现练习](assets/readme/01-home.png)
+
+**顶部版本切换**：当前 POC、运行状态、JDK / Fastjson / Commons-IO / MySQL 选择器与 Range 版本。
+
+![顶部版本切换栏](assets/readme/02-version-switch.png)
+
+**专家模式**：选择发送端点、判定期望，直接发送 Payload 查看解析状态、产物与证据。
+
+![专家模式](assets/readme/03-expert-mode.png)
+
+**英文界面**：右上角切换到英文后的页面效果。
+
+![英文界面](assets/readme/04-en-ui.png)
+
+**标签栏收起状态**：默认只显示一行标签，下方箭头用于展开全部标签。
+
+![标签栏收起状态](assets/readme/05-tabs-collapsed.png)
+
+**标签栏展开状态**：点击箭头后显示全部可用版本标签。
+
+![标签栏展开状态](assets/readme/06-tabs-expanded.png)
+
+**独立商城页面**：`/app/shop` 独立打开的真实电商页面，可用于登录、浏览商品、进入个人中心等业务场景练习。
+
+![独立商城页面](assets/readme/07-mall.png)
 
 ## 目录结构
 
@@ -33,6 +72,7 @@ fastjson-range-2.0.17/
 ├── libs/                    版本切换依赖 jar
 ├── content/                 知识库文章与调用链
 ├── screenshots/             Windows / Linux 启动成功截图
+├── assets/readme/           README 界面截图与 banner
 ├── application.yml
 ├── data/                    运行数据（自动生成）
 ├── LICENSE                  PolyForm Noncommercial License 1.0.0
@@ -50,7 +90,7 @@ fastjson-range-2.0.17-docker/
 ├── Dockerfile  docker-compose.yml  entrypoint.sh
 ├── application-container.yml
 ├── fastjson-rangefield-2.0.17-thin.jar
-├── libs/  content/  screenshots/
+├── libs/  content/  screenshots/  assets/readme/
 ├── LICENSE
 ├── README.md
 └── README.en.md

@@ -2,21 +2,60 @@
 
 English | [简体中文](README.md)
 
+![FastJSON Range v2 interface preview](assets/readme/banner.png)
+
+<p align="center">
+  <a href="https://github.com/Blunnma/fastjson-range-v2/releases/latest"><img alt="Release: 2.0.17" src="https://img.shields.io/badge/Release-2.0.17-2ea44f" /></a>
+  <img alt="Platform: Windows | Linux | Docker" src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Docker-1f6feb" />
+  <img alt="Fastjson 1.2.24 to 1.2.83" src="https://img.shields.io/badge/Fastjson-1.2.24%20~%201.2.83-8250df" />
+  <img alt="JDK 8 / 11 bundled" src="https://img.shields.io/badge/JDK-8%20%2F%2011%20bundled-fb8500" />
+  <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-6f42c1" /></a>
+</p>
+
 **A FastJSON vulnerability reproduction range that supports runtime switching of Fastjson / Commons-IO / MySQL Connector / JDK version combinations.**
 
-Current version: **2.0.17** (2026-12-15)
+FastJSON Range v2 is a local reproduction environment for learning FastJSON deserialization vulnerabilities, combining a vulnerability knowledge base, call-chain tracing, interactive reproduction and live version switching on one page.
 
-> Quick start: download and extract the release package, then run `start-windows.bat` in a cmd window in the extracted directory (on Linux, run `./start-linux.sh`). JDK8 and JDK11 are bundled; no Java installation or environment setup is required.
+[📦 Download latest release](https://github.com/Blunnma/fastjson-range-v2/releases/latest) · [⚡ Quick start](#quick-start-recommended) · [📸 Screenshots](#screenshots) · [🐛 Report an issue](https://github.com/Blunnma/fastjson-range-v2/issues)
 
-## Purpose
+## Features
 
-FastJSON Range v2 is a local reproduction environment for learning FastJSON deserialization vulnerabilities, combining a vulnerability knowledge base and an interactive reproduction environment on one page:
+- **Vulnerability knowledge base**: 30 FastJSON vulnerability articles covering principles, trigger conditions, reproduction steps, payloads, detection and defense, with learning progress and category filtering.
+- **Call-chain tracing**: a layered view from Entry → Parser → checkAutoType → gadget → sink, with parameters, version differences, key code and a CFR-decompiled source entry on each node.
+- **Interactive reproduction**: a built-in real e-commerce site (shop / login / profile); Expert Mode can also send payloads directly to a chosen backend endpoint and automatically judge the result.
+- **Four-dimension version matrix**: Fastjson 1.2.24 / 1.2.47 / 1.2.68 / 1.2.80 / 1.2.83 × Commons-IO 2.6 / 2.8.0 × MySQL Connector 5.1.40 / 5.1.47 / 6.0.3 / 8.0.19 × JDK8 / JDK11 — **80 combinations**, switchable from the top of the page (about 5–10 s).
+- **Ready out of the box**: Windows / Linux packages bundle JDK8 and JDK11; no Java, Maven or environment variables are needed. A Docker package is also available.
+- **Bilingual UI and knowledge base**: the `EN` / `中文` button at the top right switches the interface and the knowledge content between Chinese and English; `?lang=en` / `?lang=zh` is also supported.
+- **Replay artifact management**: session-level artifact counters and quota hints, plus "Clean my artifacts" for repeated practice.
+- **Lightweight deployment**: dependencies and knowledge content ship with the packages, and the service listens on localhost by default. The top bar exposes JDK / Fastjson / Commons-IO / MySQL version selectors.
 
-- **Knowledge base**: 30 FastJSON vulnerability articles covering principles, trigger conditions, reproduction steps, payloads, detection and defense.
-- **Call chain tracing**: a layered view from Entry → Parser → checkAutoType → gadget → sink, with parameters, version differences and key code on each node.
-- **Reproduction environment**: an interactive e-commerce site (shop / login / profile); Expert Mode can also send payloads directly to a chosen endpoint.
-- **Version switching**: switch Fastjson / Commons-IO / MySQL Connector / JDK across four dimensions at the top of the page; the JVM restarts automatically (about 5–10 s). Fastjson supports 1.2.24, 1.2.47, 1.2.68, 1.2.80, 1.2.83 — JDK 2 × Fastjson 5 × Commons-IO 2 × MySQL 4 = 80 combinations.
-- **UI language**: use the `EN` / `中文` button at the top right to switch the interface between Chinese and English (also works with `?lang=en` / `?lang=zh`).
+## Screenshots
+
+![Main UI: vulnerability knowledge base + replay lab](assets/readme/01-home.png)
+
+**Top version switch**: current POC, runtime status, JDK / Fastjson / Commons-IO / MySQL selectors and the Range version.
+
+![Top version switch bar](assets/readme/02-version-switch.png)
+
+**Expert Mode**: choose a send endpoint and expected verdict, then send a payload directly and inspect parse status, artifacts and evidence.
+
+![Expert Mode](assets/readme/03-expert-mode.png)
+
+**English UI**: the page after switching to English from the top-right button.
+
+![English UI](assets/readme/04-en-ui.png)
+
+**Tab bar — collapsed state**: only one row of tabs is visible by default; the arrow below expands all tabs.
+
+![Tab bar collapsed state](assets/readme/05-tabs-collapsed.png)
+
+**Tab bar — expanded state**: all available version tabs are shown after clicking the arrow.
+
+![Tab bar expanded state](assets/readme/06-tabs-expanded.png)
+
+**Standalone shop page**: the real e-commerce page at `/app/shop`, usable for login, browsing products and entering the profile area.
+
+![Standalone shop page](assets/readme/07-mall.png)
 
 ## Directory Structure
 
@@ -31,13 +70,14 @@ fastjson-range-2.0.17/
 │   ├── jdk8/                bundled JDK8
 │   └── jdk11/               bundled JDK11
 ├── libs/                    version-switching dependency jars
-├── content/                 knowledge-base articles and call chains
+├── content/                 knowledge-base articles and call chains (Chinese + English)
 ├── screenshots/             Windows / Linux startup success screenshots
+├── assets/readme/           README banner and interface screenshots
 ├── application.yml
 ├── data/                    runtime data (auto-generated)
 ├── LICENSE                  PolyForm Noncommercial License 1.0.0
-├── README.md
-├── README.en.md
+├── README.md                Chinese readme
+├── README.en.md             English readme
 ├── CHANGELOG.md
 └── SECURITY.md
 ```
@@ -50,7 +90,7 @@ fastjson-range-2.0.17-docker/
 ├── Dockerfile  docker-compose.yml  entrypoint.sh
 ├── application-container.yml
 ├── fastjson-rangefield-2.0.17-thin.jar
-├── libs/  content/  screenshots/
+├── libs/  content/  screenshots/  assets/readme/
 ├── LICENSE
 ├── README.md
 └── README.en.md

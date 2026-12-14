@@ -12,6 +12,7 @@
 - 新增 `src/main/resources/static/i18n.js` 中英文文案表与页面翻译运行时（主页面与业务站点页面）。
 - 右上角 GitHub 链接指向项目仓库：https://github.com/Blunnma/fastjson-range-v2
 - 新增英文版 `README.en.md`，README 页面中英双语互链（`README.md` ⇄ `README.en.md`）。
+- README 升级：新增 banner、徽章、功能列表与界面截图（主界面、版本切换、专家模式、英文界面、标签栏收起/展开、独立商城页面）。
 
 ### 变更
 
