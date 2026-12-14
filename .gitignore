@@ -1,0 +1,39 @@
+# ---- build output ----
+target/
+*.class
+*.jar.original
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ---- python cache ----
+__pycache__/
+*.py[cod]
+
+# ---- logs ----
+logs/
+*.log
+
+# ---- runtime artifacts (do NOT commit) ----
+# 运行产物、maven 本地仓库、浏览器 profile、工具输出等都放在 poc-temp 下
+poc-temp/
+# 如需保留少量示例，请显式 `git add -f poc-temp/examples/xxx`
+
+# ---- local env / secrets ----
+.env
+*.bak-*
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+# 预构建运行时版本矩阵（本地生成，不入库）
+runtimes/
+
+# ---- local build/release artifacts ----
+releases/
+prototype/
+org/

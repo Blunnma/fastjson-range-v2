@@ -1,0 +1,66 @@
+{
+  "entry": "JSON.parse",
+  "sink": "BasicCompilationUnit 读取文件 -> 报错回显",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "可控 JSON。",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "构造 BasicCompilationUnit",
+      "className": "org.aspectj.org.eclipse.jdt.internal.core.BasicCompilationUnit",
+      "method": "<init>",
+      "desc": "fileName 指向目标文件。",
+      "params": [
+        {
+          "name": "fileName",
+          "value": "/etc/passwd",
+          "desc": "要读取的文件"
+        }
+      ],
+      "code": "new BasicCompilationUnit(fileName.toCharArray(), null, fileName, null);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 4,
+      "type": "trigger",
+      "title": "Character 赋值触发转换",
+      "className": "java.lang.Character",
+      "method": "valueOf",
+      "desc": "将对象转 char 时抛异常，回显文件内容。",
+      "params": [],
+      "code": "Character c = (Character) obj;",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "读取文件内容并回显",
+      "className": "org.aspectj.org.eclipse.jdt.internal.core.BasicCompilationUnit",
+      "method": "getContents",
+      "desc": "报错信息中包含文件内容。",
+      "params": [],
+      "code": "char[] contents = getContents();",
+      "next": []
+    }
+  ]
+}

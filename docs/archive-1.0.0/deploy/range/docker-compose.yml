@@ -1,0 +1,37 @@
+# =====================================================================
+#  纯靶场单实例（无工具箱）。每版本一镜像：修改 image/tag 与 build args。
+#  用法：docker compose -f deploy/range/docker-compose.yml up -d --build
+# =====================================================================
+services:
+  range:
+    build:
+      context: ../..
+      dockerfile: deploy/range/Dockerfile
+      args:
+        FASTJSON_VERSION: "1.2.47"
+        RANGE_VERSION: "1.2.47"
+        BUILD_TIME: "20261126"
+    image: fastjson-range:1.2.47
+    container_name: fastjson-range-1.2.47
+    ports:
+      - "127.0.0.1:7070:7070"
+    environment:
+      LAB_MODE: range
+      LAB_STORAGE_ROOT: /data
+      LAB_CALLBACK_BASE: http://127.0.0.1:7070
+      LAB_RANGE_VERSION: "1.2.47"
+      LAB_BUILD_TIME: "20261126"
+      LAB_RUN_TTL_MINUTES: "30"
+      LAB_MAX_RUNS_PER_SESSION: "20"
+      LAB_MAX_SESSION_BYTES_MB: "200"
+      LAB_MAX_TOTAL_BYTES_MB: "2048"
+      LAB_SWEEP_INTERVAL_MS: "300000"
+      TZ: Asia/Shanghai
+    volumes:
+      - range-data-1.2.47:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  range-data-1.2.47:

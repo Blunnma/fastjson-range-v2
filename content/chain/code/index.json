@@ -1,0 +1,212 @@
+[
+  {
+    "className": "com.alibaba.fastjson.JSON",
+    "jar": "fastjson-1.2.47.jar",
+    "file": "content/chain/code/com.alibaba.fastjson.JSON.java",
+    "mode": "cfr-java",
+    "bytes": 30119
+  },
+  {
+    "className": "com.alibaba.fastjson.parser.ParserConfig",
+    "jar": "fastjson-1.2.47.jar",
+    "file": "content/chain/code/com.alibaba.fastjson.parser.ParserConfig.java",
+    "mode": "cfr-java",
+    "bytes": 38278
+  },
+  {
+    "className": "com.alibaba.fastjson.parser.DefaultJSONParser",
+    "jar": "fastjson-1.2.47.jar",
+    "file": "content/chain/code/com.alibaba.fastjson.parser.DefaultJSONParser.java",
+    "mode": "cfr-java",
+    "bytes": 64162
+  },
+  {
+    "className": "com.alibaba.fastjson.JSONObject",
+    "jar": "fastjson-1.2.47.jar",
+    "file": "content/chain/code/com.alibaba.fastjson.JSONObject.java",
+    "mode": "cfr-java",
+    "bytes": 12066
+  },
+  {
+    "className": "com.alibaba.fastjson.parser.deserializer.JavaBeanDeserializer",
+    "jar": "fastjson-1.2.47.jar",
+    "file": "content/chain/code/com.alibaba.fastjson.parser.deserializer.JavaBeanDeserializer.java",
+    "mode": "cfr-java",
+    "bytes": 75093
+  },
+  {
+    "className": "com.sun.rowset.JdbcRowSetImpl",
+    "jar": "rt.jar",
+    "file": "content/chain/code/com.sun.rowset.JdbcRowSetImpl.java",
+    "mode": "cfr-java",
+    "bytes": 72524
+  },
+  {
+    "className": "javax.naming.InitialContext",
+    "jar": "rt.jar",
+    "file": "content/chain/code/javax.naming.InitialContext.java",
+    "mode": "cfr-java",
+    "bytes": 8039
+  },
+  {
+    "className": "java.lang.Class",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.lang.Class.java",
+    "mode": "cfr-java",
+    "bytes": 57719
+  },
+  {
+    "className": "java.lang.Character",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.lang.Character.java",
+    "mode": "cfr-java",
+    "bytes": 68807
+  },
+  {
+    "className": "java.lang.Exception",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.lang.Exception.java",
+    "mode": "cfr-java",
+    "bytes": 543
+  },
+  {
+    "className": "java.lang.String",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.lang.String.java",
+    "mode": "cfr-java",
+    "bytes": 31815
+  },
+  {
+    "className": "java.net.Inet4Address",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.net.Inet4Address.java",
+    "mode": "cfr-java",
+    "bytes": 4018
+  },
+  {
+    "className": "java.io.File",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.io.File.java",
+    "mode": "cfr-java",
+    "bytes": 22466
+  },
+  {
+    "className": "java.io.FileOutputStream",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.io.FileOutputStream.java",
+    "mode": "cfr-java",
+    "bytes": 4501
+  },
+  {
+    "className": "java.net.URLClassLoader",
+    "jar": "rt.jar",
+    "file": "content/chain/code/java.net.URLClassLoader.java",
+    "mode": "cfr-java",
+    "bytes": 18794
+  },
+  {
+    "className": "sun.rmi.server.MarshalOutputStream",
+    "jar": "rt.jar",
+    "file": "content/chain/code/sun.rmi.server.MarshalOutputStream.java",
+    "mode": "cfr-java",
+    "bytes": 1677
+  },
+  {
+    "className": "com.sun.org.apache.bcel.internal.util.ClassLoader",
+    "jar": "rt.jar",
+    "file": "content/chain/code/com.sun.org.apache.bcel.internal.util.ClassLoader.java",
+    "mode": "cfr-java",
+    "bytes": 4256
+  },
+  {
+    "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl",
+    "jar": "rt.jar",
+    "file": "content/chain/code/com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl.java",
+    "mode": "cfr-java",
+    "bytes": 11852
+  },
+  {
+    "className": "org.apache.commons.io.input.BOMInputStream",
+    "jar": "commons-io-2.6.jar",
+    "file": "content/chain/code/org.apache.commons.io.input.BOMInputStream.java",
+    "mode": "cfr-java",
+    "bytes": 4909
+  },
+  {
+    "className": "org.apache.commons.io.input.ReaderInputStream",
+    "jar": "commons-io-2.6.jar",
+    "file": "content/chain/code/org.apache.commons.io.input.ReaderInputStream.java",
+    "mode": "cfr-java",
+    "bytes": 4032
+  },
+  {
+    "className": "org.apache.commons.io.output.WriterOutputStream",
+    "jar": "commons-io-2.6.jar",
+    "file": "content/chain/code/org.apache.commons.io.output.WriterOutputStream.java",
+    "mode": "cfr-java",
+    "bytes": 4884
+  },
+  {
+    "className": "org.apache.commons.io.output.FileWriterWithEncoding",
+    "jar": "commons-io-2.6.jar",
+    "file": "content/chain/code/org.apache.commons.io.output.FileWriterWithEncoding.java",
+    "mode": "cfr-java",
+    "bytes": 4371
+  },
+  {
+    "className": "org.apache.commons.io.output.LockableFileWriter",
+    "jar": "commons-io-2.6.jar",
+    "file": "content/chain/code/org.apache.commons.io.output.LockableFileWriter.java",
+    "mode": "cfr-java",
+    "bytes": 4858
+  },
+  {
+    "className": "org.apache.tomcat.dbcp.dbcp2.BasicDataSource",
+    "jar": "tomcat-dbcp-8.5.42.jar",
+    "file": "content/chain/code/org.apache.tomcat.dbcp.dbcp2.BasicDataSource.java",
+    "mode": "cfr-java",
+    "bytes": 41050
+  },
+  {
+    "className": "org.apache.ibatis.datasource.unpooled.UnpooledDataSource",
+    "jar": "mybatis-3.5.5.jar",
+    "file": "content/chain/code/org.apache.ibatis.datasource.unpooled.UnpooledDataSource.java",
+    "mode": "cfr-java",
+    "bytes": 7338
+  },
+  {
+    "className": "org.apache.commons.collections.functors.InvokerTransformer",
+    "jar": "commons-collections-3.2.1.jar",
+    "file": "content/chain/code/org.apache.commons.collections.functors.InvokerTransformer.java",
+    "mode": "cfr-java",
+    "bytes": 2868
+  },
+  {
+    "className": "com.mchange.v2.c3p0.WrapperConnectionPoolDataSource",
+    "jar": "c3p0-0.9.5.4.jar",
+    "file": "content/chain/code/com.mchange.v2.c3p0.WrapperConnectionPoolDataSource.java",
+    "mode": "cfr-java",
+    "bytes": 9975
+  },
+  {
+    "className": "org.apache.commons.configuration.JNDIConfiguration",
+    "jar": "commons-configuration-1.10.jar",
+    "file": "content/chain/code/org.apache.commons.configuration.JNDIConfiguration.java",
+    "mode": "cfr-java",
+    "bytes": 7683
+  },
+  {
+    "className": "org.apache.commons.configuration2.JNDIConfiguration",
+    "jar": "commons-configuration2-2.8.0.jar",
+    "file": "content/chain/code/org.apache.commons.configuration2.JNDIConfiguration.java",
+    "mode": "cfr-java",
+    "bytes": 7648
+  },
+  {
+    "className": "org.codehaus.groovy.control.CompilerConfiguration",
+    "jar": "groovy-3.0.9.jar",
+    "file": "content/chain/code/org.codehaus.groovy.control.CompilerConfiguration.java",
+    "mode": "cfr-java",
+    "bytes": 19072
+  }
+]

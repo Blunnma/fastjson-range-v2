@@ -1,0 +1,2653 @@
+Compiled from "ParserConfig.java"
+public class com.alibaba.fastjson.parser.ParserConfig {
+  public static final java.lang.String DENY_PROPERTY;
+
+  public static final java.lang.String AUTOTYPE_ACCEPT;
+
+  public static final java.lang.String AUTOTYPE_SUPPORT_PROPERTY;
+
+  public static final java.lang.String[] DENYS;
+
+  private static final java.lang.String[] AUTO_TYPE_ACCEPT_LIST;
+
+  public static final boolean AUTO_SUPPORT;
+
+  public static com.alibaba.fastjson.parser.ParserConfig global;
+
+  private final com.alibaba.fastjson.util.IdentityHashMap<java.lang.reflect.Type, com.alibaba.fastjson.parser.deserializer.ObjectDeserializer> deserializers;
+
+  private boolean asmEnable;
+
+  public final com.alibaba.fastjson.parser.SymbolTable symbolTable;
+
+  public com.alibaba.fastjson.PropertyNamingStrategy propertyNamingStrategy;
+
+  protected java.lang.ClassLoader defaultClassLoader;
+
+  protected com.alibaba.fastjson.parser.deserializer.ASMDeserializerFactory asmFactory;
+
+  private static boolean awtError;
+
+  private static boolean jdk8Error;
+
+  private boolean autoTypeSupport;
+
+  private long[] denyHashCodes;
+
+  private long[] acceptHashCodes;
+
+  public final boolean fieldBased;
+
+  public boolean compatibleWithJavaBean;
+
+  public static com.alibaba.fastjson.parser.ParserConfig getGlobalInstance();
+    Code:
+       0: getstatic     #1                  // Field global:Lcom/alibaba/fastjson/parser/ParserConfig;
+       3: areturn
+
+  public com.alibaba.fastjson.parser.ParserConfig();
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokespecial #2                  // Method "<init>":(Z)V
+       5: return
+
+  public com.alibaba.fastjson.parser.ParserConfig(boolean);
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: aconst_null
+       3: iload_1
+       4: invokespecial #3                  // Method "<init>":(Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;Ljava/lang/ClassLoader;Z)V
+       7: return
+
+  public com.alibaba.fastjson.parser.ParserConfig(java.lang.ClassLoader);
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: aload_1
+       3: iconst_0
+       4: invokespecial #3                  // Method "<init>":(Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;Ljava/lang/ClassLoader;Z)V
+       7: return
+
+  public com.alibaba.fastjson.parser.ParserConfig(com.alibaba.fastjson.parser.deserializer.ASMDeserializerFactory);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: iconst_0
+       4: invokespecial #3                  // Method "<init>":(Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;Ljava/lang/ClassLoader;Z)V
+       7: return
+
+  private com.alibaba.fastjson.parser.ParserConfig(com.alibaba.fastjson.parser.deserializer.ASMDeserializerFactory, java.lang.ClassLoader, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #4                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #5                  // class com/alibaba/fastjson/util/IdentityHashMap
+       8: dup
+       9: invokespecial #6                  // Method com/alibaba/fastjson/util/IdentityHashMap."<init>":()V
+      12: putfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      15: aload_0
+      16: getstatic     #8                  // Field com/alibaba/fastjson/util/ASMUtils.IS_ANDROID:Z
+      19: ifne          26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: putfield      #9                  // Field asmEnable:Z
+      30: aload_0
+      31: new           #10                 // class com/alibaba/fastjson/parser/SymbolTable
+      34: dup
+      35: sipush        4096
+      38: invokespecial #11                 // Method com/alibaba/fastjson/parser/SymbolTable."<init>":(I)V
+      41: putfield      #12                 // Field symbolTable:Lcom/alibaba/fastjson/parser/SymbolTable;
+      44: aload_0
+      45: getstatic     #13                 // Field AUTO_SUPPORT:Z
+      48: putfield      #14                 // Field autoTypeSupport:Z
+      51: aload_0
+      52: getstatic     #15                 // Field com/alibaba/fastjson/util/TypeUtils.compatibleWithJavaBean:Z
+      55: putfield      #16                 // Field compatibleWithJavaBean:Z
+      58: aload_0
+      59: bipush        41
+      61: newarray       long
+      63: dup
+      64: iconst_0
+      65: ldc2_w        #17                 // long -8720046426850100497l
+      68: lastore
+      69: dup
+      70: iconst_1
+      71: ldc2_w        #19                 // long -8165637398350707645l
+      74: lastore
+      75: dup
+      76: iconst_2
+      77: ldc2_w        #21                 // long -8109300701639721088l
+      80: lastore
+      81: dup
+      82: iconst_3
+      83: ldc2_w        #23                 // long -8083514888460375884l
+      86: lastore
+      87: dup
+      88: iconst_4
+      89: ldc2_w        #25                 // long -7966123100503199569l
+      92: lastore
+      93: dup
+      94: iconst_5
+      95: ldc2_w        #27                 // long -7921218830998286408l
+      98: lastore
+      99: dup
+     100: bipush        6
+     102: ldc2_w        #29                 // long -7768608037458185275l
+     105: lastore
+     106: dup
+     107: bipush        7
+     109: ldc2_w        #31                 // long -7766605818834748097l
+     112: lastore
+     113: dup
+     114: bipush        8
+     116: ldc2_w        #33                 // long -6835437086156813536l
+     119: lastore
+     120: dup
+     121: bipush        9
+     123: ldc2_w        #35                 // long -6179589609550493385l
+     126: lastore
+     127: dup
+     128: bipush        10
+     130: ldc2_w        #37                 // long -5194641081268104286l
+     133: lastore
+     134: dup
+     135: bipush        11
+     137: ldc2_w        #39                 // long -4837536971810737970l
+     140: lastore
+     141: dup
+     142: bipush        12
+     144: ldc2_w        #41                 // long -4082057040235125754l
+     147: lastore
+     148: dup
+     149: bipush        13
+     151: ldc2_w        #43                 // long -3935185854875733362l
+     154: lastore
+     155: dup
+     156: bipush        14
+     158: ldc2_w        #45                 // long -2753427844400776271l
+     161: lastore
+     162: dup
+     163: bipush        15
+     165: ldc2_w        #47                 // long -2364987994247679115l
+     168: lastore
+     169: dup
+     170: bipush        16
+     172: ldc2_w        #49                 // long -2262244760619952081l
+     175: lastore
+     176: dup
+     177: bipush        17
+     179: ldc2_w        #51                 // long -1872417015366588117l
+     182: lastore
+     183: dup
+     184: bipush        18
+     186: ldc2_w        #53                 // long -1589194880214235129l
+     189: lastore
+     190: dup
+     191: bipush        19
+     193: ldc2_w        #55                 // long -254670111376247151l
+     196: lastore
+     197: dup
+     198: bipush        20
+     200: ldc2_w        #57                 // long -190281065685395680l
+     203: lastore
+     204: dup
+     205: bipush        21
+     207: ldc2_w        #59                 // long 33238344207745342l
+     210: lastore
+     211: dup
+     212: bipush        22
+     214: ldc2_w        #61                 // long 313864100207897507l
+     217: lastore
+     218: dup
+     219: bipush        23
+     221: ldc2_w        #63                 // long 1073634739308289776l
+     224: lastore
+     225: dup
+     226: bipush        24
+     228: ldc2_w        #65                 // long 1203232727967308606l
+     231: lastore
+     232: dup
+     233: bipush        25
+     235: ldc2_w        #67                 // long 1502845958873959152l
+     238: lastore
+     239: dup
+     240: bipush        26
+     242: ldc2_w        #69                 // long 3547627781654598988l
+     245: lastore
+     246: dup
+     247: bipush        27
+     249: ldc2_w        #71                 // long 3730752432285826863l
+     252: lastore
+     253: dup
+     254: bipush        28
+     256: ldc2_w        #73                 // long 3794316665763266033l
+     259: lastore
+     260: dup
+     261: bipush        29
+     263: ldc2_w        #75                 // long 4147696707147271408l
+     266: lastore
+     267: dup
+     268: bipush        30
+     270: ldc2_w        #77                 // long 5347909877633654828l
+     273: lastore
+     274: dup
+     275: bipush        31
+     277: ldc2_w        #79                 // long 5450448828334921485l
+     280: lastore
+     281: dup
+     282: bipush        32
+     284: ldc2_w        #81                 // long 5688200883751798389l
+     287: lastore
+     288: dup
+     289: bipush        33
+     291: ldc2_w        #83                 // long 5751393439502795295l
+     294: lastore
+     295: dup
+     296: bipush        34
+     298: ldc2_w        #85                 // long 5944107969236155580l
+     301: lastore
+     302: dup
+     303: bipush        35
+     305: ldc2_w        #87                 // long 6742705432718011780l
+     308: lastore
+     309: dup
+     310: bipush        36
+     312: ldc2_w        #89                 // long 7017492163108594270l
+     315: lastore
+     316: dup
+     317: bipush        37
+     319: ldc2_w        #91                 // long 7179336928365889465l
+     322: lastore
+     323: dup
+     324: bipush        38
+     326: ldc2_w        #93                 // long 7442624256860549330l
+     329: lastore
+     330: dup
+     331: bipush        39
+     333: ldc2_w        #95                 // long 8389032537095247355l
+     336: lastore
+     337: dup
+     338: bipush        40
+     340: ldc2_w        #97                 // long 8838294710098435315l
+     343: lastore
+     344: putfield      #99                 // Field denyHashCodes:[J
+     347: getstatic     #100                // Field AUTO_TYPE_ACCEPT_LIST:[Ljava/lang/String;
+     350: arraylength
+     351: newarray       long
+     353: astore        4
+     355: iconst_0
+     356: istore        5
+     358: iload         5
+     360: getstatic     #100                // Field AUTO_TYPE_ACCEPT_LIST:[Ljava/lang/String;
+     363: arraylength
+     364: if_icmpge     387
+     367: aload         4
+     369: iload         5
+     371: getstatic     #100                // Field AUTO_TYPE_ACCEPT_LIST:[Ljava/lang/String;
+     374: iload         5
+     376: aaload
+     377: invokestatic  #101                // Method com/alibaba/fastjson/util/TypeUtils.fnv1a_64:(Ljava/lang/String;)J
+     380: lastore
+     381: iinc          5, 1
+     384: goto          358
+     387: aload         4
+     389: invokestatic  #102                // Method java/util/Arrays.sort:([J)V
+     392: aload_0
+     393: aload         4
+     395: putfield      #103                // Field acceptHashCodes:[J
+     398: aload_0
+     399: iload_3
+     400: putfield      #104                // Field fieldBased:Z
+     403: aload_1
+     404: ifnonnull     459
+     407: getstatic     #8                  // Field com/alibaba/fastjson/util/ASMUtils.IS_ANDROID:Z
+     410: ifne          459
+     413: aload_2
+     414: ifnonnull     435
+     417: new           #105                // class com/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory
+     420: dup
+     421: new           #106                // class com/alibaba/fastjson/util/ASMClassLoader
+     424: dup
+     425: invokespecial #107                // Method com/alibaba/fastjson/util/ASMClassLoader."<init>":()V
+     428: invokespecial #108                // Method com/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory."<init>":(Ljava/lang/ClassLoader;)V
+     431: astore_1
+     432: goto          444
+     435: new           #105                // class com/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory
+     438: dup
+     439: aload_2
+     440: invokespecial #108                // Method com/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory."<init>":(Ljava/lang/ClassLoader;)V
+     443: astore_1
+     444: goto          459
+     447: astore        4
+     449: goto          459
+     452: astore        4
+     454: goto          459
+     457: astore        4
+     459: aload_0
+     460: aload_1
+     461: putfield      #112                // Field asmFactory:Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;
+     464: aload_1
+     465: ifnonnull     473
+     468: aload_0
+     469: iconst_0
+     470: putfield      #9                  // Field asmEnable:Z
+     473: aload_0
+     474: invokespecial #113                // Method initDeserializers:()V
+     477: aload_0
+     478: getstatic     #114                // Field DENYS:[Ljava/lang/String;
+     481: invokespecial #115                // Method addItemsToDeny:([Ljava/lang/String;)V
+     484: aload_0
+     485: getstatic     #100                // Field AUTO_TYPE_ACCEPT_LIST:[Ljava/lang/String;
+     488: invokespecial #116                // Method addItemsToAccept:([Ljava/lang/String;)V
+     491: return
+    Exception table:
+       from    to  target type
+         413   444   447   Class java/lang/ExceptionInInitializerError
+         413   444   452   Class java/security/AccessControlException
+         413   444   457   Class java/lang/NoClassDefFoundError
+
+  private void initDeserializers();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+       4: ldc           #117                // class java/text/SimpleDateFormat
+       6: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+       9: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      12: pop
+      13: aload_0
+      14: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      17: ldc           #120                // class java/sql/Timestamp
+      19: getstatic     #121                // Field com/alibaba/fastjson/parser/deserializer/SqlDateDeserializer.instance_timestamp:Lcom/alibaba/fastjson/parser/deserializer/SqlDateDeserializer;
+      22: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      25: pop
+      26: aload_0
+      27: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      30: ldc           #122                // class java/sql/Date
+      32: getstatic     #123                // Field com/alibaba/fastjson/parser/deserializer/SqlDateDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/SqlDateDeserializer;
+      35: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      38: pop
+      39: aload_0
+      40: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      43: ldc           #124                // class java/sql/Time
+      45: getstatic     #125                // Field com/alibaba/fastjson/parser/deserializer/TimeDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/TimeDeserializer;
+      48: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      51: pop
+      52: aload_0
+      53: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      56: ldc           #126                // class java/util/Date
+      58: getstatic     #127                // Field com/alibaba/fastjson/serializer/DateCodec.instance:Lcom/alibaba/fastjson/serializer/DateCodec;
+      61: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      64: pop
+      65: aload_0
+      66: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      69: ldc           #128                // class java/util/Calendar
+      71: getstatic     #129                // Field com/alibaba/fastjson/serializer/CalendarCodec.instance:Lcom/alibaba/fastjson/serializer/CalendarCodec;
+      74: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      77: pop
+      78: aload_0
+      79: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      82: ldc           #130                // class javax/xml/datatype/XMLGregorianCalendar
+      84: getstatic     #129                // Field com/alibaba/fastjson/serializer/CalendarCodec.instance:Lcom/alibaba/fastjson/serializer/CalendarCodec;
+      87: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      90: pop
+      91: aload_0
+      92: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      95: ldc           #131                // class com/alibaba/fastjson/JSONObject
+      97: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     100: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     103: pop
+     104: aload_0
+     105: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     108: ldc           #133                // class com/alibaba/fastjson/JSONArray
+     110: getstatic     #134                // Field com/alibaba/fastjson/serializer/CollectionCodec.instance:Lcom/alibaba/fastjson/serializer/CollectionCodec;
+     113: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     116: pop
+     117: aload_0
+     118: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     121: ldc           #135                // class java/util/Map
+     123: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     126: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     129: pop
+     130: aload_0
+     131: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     134: ldc           #136                // class java/util/HashMap
+     136: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     139: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     142: pop
+     143: aload_0
+     144: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     147: ldc           #137                // class java/util/LinkedHashMap
+     149: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     152: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     155: pop
+     156: aload_0
+     157: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     160: ldc           #138                // class java/util/TreeMap
+     162: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     165: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     168: pop
+     169: aload_0
+     170: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     173: ldc           #139                // class java/util/concurrent/ConcurrentMap
+     175: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     178: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     181: pop
+     182: aload_0
+     183: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     186: ldc           #140                // class java/util/concurrent/ConcurrentHashMap
+     188: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     191: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     194: pop
+     195: aload_0
+     196: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     199: ldc           #141                // class java/util/Collection
+     201: getstatic     #134                // Field com/alibaba/fastjson/serializer/CollectionCodec.instance:Lcom/alibaba/fastjson/serializer/CollectionCodec;
+     204: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     207: pop
+     208: aload_0
+     209: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     212: ldc           #142                // class java/util/List
+     214: getstatic     #134                // Field com/alibaba/fastjson/serializer/CollectionCodec.instance:Lcom/alibaba/fastjson/serializer/CollectionCodec;
+     217: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     220: pop
+     221: aload_0
+     222: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     225: ldc           #143                // class java/util/ArrayList
+     227: getstatic     #134                // Field com/alibaba/fastjson/serializer/CollectionCodec.instance:Lcom/alibaba/fastjson/serializer/CollectionCodec;
+     230: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     233: pop
+     234: aload_0
+     235: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     238: ldc           #144                // class java/lang/Object
+     240: getstatic     #145                // Field com/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer;
+     243: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     246: pop
+     247: aload_0
+     248: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     251: ldc           #146                // class java/lang/String
+     253: getstatic     #147                // Field com/alibaba/fastjson/serializer/StringCodec.instance:Lcom/alibaba/fastjson/serializer/StringCodec;
+     256: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     259: pop
+     260: aload_0
+     261: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     264: ldc           #148                // class java/lang/StringBuffer
+     266: getstatic     #147                // Field com/alibaba/fastjson/serializer/StringCodec.instance:Lcom/alibaba/fastjson/serializer/StringCodec;
+     269: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     272: pop
+     273: aload_0
+     274: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     277: ldc           #149                // class java/lang/StringBuilder
+     279: getstatic     #147                // Field com/alibaba/fastjson/serializer/StringCodec.instance:Lcom/alibaba/fastjson/serializer/StringCodec;
+     282: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     285: pop
+     286: aload_0
+     287: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     290: getstatic     #150                // Field java/lang/Character.TYPE:Ljava/lang/Class;
+     293: getstatic     #151                // Field com/alibaba/fastjson/serializer/CharacterCodec.instance:Lcom/alibaba/fastjson/serializer/CharacterCodec;
+     296: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     299: pop
+     300: aload_0
+     301: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     304: ldc           #152                // class java/lang/Character
+     306: getstatic     #151                // Field com/alibaba/fastjson/serializer/CharacterCodec.instance:Lcom/alibaba/fastjson/serializer/CharacterCodec;
+     309: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     312: pop
+     313: aload_0
+     314: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     317: getstatic     #153                // Field java/lang/Byte.TYPE:Ljava/lang/Class;
+     320: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     323: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     326: pop
+     327: aload_0
+     328: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     331: ldc           #155                // class java/lang/Byte
+     333: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     336: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     339: pop
+     340: aload_0
+     341: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     344: getstatic     #156                // Field java/lang/Short.TYPE:Ljava/lang/Class;
+     347: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     350: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     353: pop
+     354: aload_0
+     355: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     358: ldc           #157                // class java/lang/Short
+     360: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     363: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     366: pop
+     367: aload_0
+     368: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     371: getstatic     #158                // Field java/lang/Integer.TYPE:Ljava/lang/Class;
+     374: getstatic     #159                // Field com/alibaba/fastjson/serializer/IntegerCodec.instance:Lcom/alibaba/fastjson/serializer/IntegerCodec;
+     377: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     380: pop
+     381: aload_0
+     382: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     385: ldc           #160                // class java/lang/Integer
+     387: getstatic     #159                // Field com/alibaba/fastjson/serializer/IntegerCodec.instance:Lcom/alibaba/fastjson/serializer/IntegerCodec;
+     390: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     393: pop
+     394: aload_0
+     395: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     398: getstatic     #161                // Field java/lang/Long.TYPE:Ljava/lang/Class;
+     401: getstatic     #162                // Field com/alibaba/fastjson/serializer/LongCodec.instance:Lcom/alibaba/fastjson/serializer/LongCodec;
+     404: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     407: pop
+     408: aload_0
+     409: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     412: ldc           #163                // class java/lang/Long
+     414: getstatic     #162                // Field com/alibaba/fastjson/serializer/LongCodec.instance:Lcom/alibaba/fastjson/serializer/LongCodec;
+     417: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     420: pop
+     421: aload_0
+     422: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     425: ldc           #164                // class java/math/BigInteger
+     427: getstatic     #165                // Field com/alibaba/fastjson/serializer/BigIntegerCodec.instance:Lcom/alibaba/fastjson/serializer/BigIntegerCodec;
+     430: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     433: pop
+     434: aload_0
+     435: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     438: ldc           #166                // class java/math/BigDecimal
+     440: getstatic     #167                // Field com/alibaba/fastjson/serializer/BigDecimalCodec.instance:Lcom/alibaba/fastjson/serializer/BigDecimalCodec;
+     443: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     446: pop
+     447: aload_0
+     448: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     451: getstatic     #168                // Field java/lang/Float.TYPE:Ljava/lang/Class;
+     454: getstatic     #169                // Field com/alibaba/fastjson/serializer/FloatCodec.instance:Lcom/alibaba/fastjson/serializer/FloatCodec;
+     457: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     460: pop
+     461: aload_0
+     462: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     465: ldc           #170                // class java/lang/Float
+     467: getstatic     #169                // Field com/alibaba/fastjson/serializer/FloatCodec.instance:Lcom/alibaba/fastjson/serializer/FloatCodec;
+     470: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     473: pop
+     474: aload_0
+     475: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     478: getstatic     #171                // Field java/lang/Double.TYPE:Ljava/lang/Class;
+     481: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     484: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     487: pop
+     488: aload_0
+     489: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     492: ldc           #172                // class java/lang/Double
+     494: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     497: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     500: pop
+     501: aload_0
+     502: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     505: getstatic     #173                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     508: getstatic     #174                // Field com/alibaba/fastjson/serializer/BooleanCodec.instance:Lcom/alibaba/fastjson/serializer/BooleanCodec;
+     511: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     514: pop
+     515: aload_0
+     516: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     519: ldc           #175                // class java/lang/Boolean
+     521: getstatic     #174                // Field com/alibaba/fastjson/serializer/BooleanCodec.instance:Lcom/alibaba/fastjson/serializer/BooleanCodec;
+     524: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     527: pop
+     528: aload_0
+     529: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     532: ldc           #176                // class java/lang/Class
+     534: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     537: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     540: pop
+     541: aload_0
+     542: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     545: ldc           #177                // class "[C"
+     547: new           #178                // class com/alibaba/fastjson/serializer/CharArrayCodec
+     550: dup
+     551: invokespecial #179                // Method com/alibaba/fastjson/serializer/CharArrayCodec."<init>":()V
+     554: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     557: pop
+     558: aload_0
+     559: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     562: ldc           #180                // class java/util/concurrent/atomic/AtomicBoolean
+     564: getstatic     #174                // Field com/alibaba/fastjson/serializer/BooleanCodec.instance:Lcom/alibaba/fastjson/serializer/BooleanCodec;
+     567: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     570: pop
+     571: aload_0
+     572: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     575: ldc           #181                // class java/util/concurrent/atomic/AtomicInteger
+     577: getstatic     #159                // Field com/alibaba/fastjson/serializer/IntegerCodec.instance:Lcom/alibaba/fastjson/serializer/IntegerCodec;
+     580: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     583: pop
+     584: aload_0
+     585: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     588: ldc           #182                // class java/util/concurrent/atomic/AtomicLong
+     590: getstatic     #162                // Field com/alibaba/fastjson/serializer/LongCodec.instance:Lcom/alibaba/fastjson/serializer/LongCodec;
+     593: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     596: pop
+     597: aload_0
+     598: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     601: ldc           #183                // class java/util/concurrent/atomic/AtomicReference
+     603: getstatic     #184                // Field com/alibaba/fastjson/serializer/ReferenceCodec.instance:Lcom/alibaba/fastjson/serializer/ReferenceCodec;
+     606: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     609: pop
+     610: aload_0
+     611: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     614: ldc           #185                // class java/lang/ref/WeakReference
+     616: getstatic     #184                // Field com/alibaba/fastjson/serializer/ReferenceCodec.instance:Lcom/alibaba/fastjson/serializer/ReferenceCodec;
+     619: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     622: pop
+     623: aload_0
+     624: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     627: ldc           #186                // class java/lang/ref/SoftReference
+     629: getstatic     #184                // Field com/alibaba/fastjson/serializer/ReferenceCodec.instance:Lcom/alibaba/fastjson/serializer/ReferenceCodec;
+     632: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     635: pop
+     636: aload_0
+     637: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     640: ldc           #187                // class java/util/UUID
+     642: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     645: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     648: pop
+     649: aload_0
+     650: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     653: ldc           #188                // class java/util/TimeZone
+     655: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     658: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     661: pop
+     662: aload_0
+     663: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     666: ldc           #189                // class java/util/Locale
+     668: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     671: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     674: pop
+     675: aload_0
+     676: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     679: ldc           #190                // class java/util/Currency
+     681: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     684: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     687: pop
+     688: aload_0
+     689: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     692: ldc           #191                // class java/net/InetAddress
+     694: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     697: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     700: pop
+     701: aload_0
+     702: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     705: ldc           #192                // class java/net/Inet4Address
+     707: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     710: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     713: pop
+     714: aload_0
+     715: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     718: ldc           #193                // class java/net/Inet6Address
+     720: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     723: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     726: pop
+     727: aload_0
+     728: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     731: ldc           #194                // class java/net/InetSocketAddress
+     733: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     736: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     739: pop
+     740: aload_0
+     741: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     744: ldc           #195                // class java/io/File
+     746: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     749: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     752: pop
+     753: aload_0
+     754: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     757: ldc           #196                // class java/net/URI
+     759: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     762: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     765: pop
+     766: aload_0
+     767: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     770: ldc           #197                // class java/net/URL
+     772: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     775: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     778: pop
+     779: aload_0
+     780: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     783: ldc           #198                // class java/util/regex/Pattern
+     785: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     788: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     791: pop
+     792: aload_0
+     793: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     796: ldc           #199                // class java/nio/charset/Charset
+     798: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     801: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     804: pop
+     805: aload_0
+     806: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     809: ldc           #200                // class com/alibaba/fastjson/JSONPath
+     811: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     814: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     817: pop
+     818: aload_0
+     819: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     822: ldc           #201                // class java/lang/Number
+     824: getstatic     #154                // Field com/alibaba/fastjson/parser/deserializer/NumberDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/NumberDeserializer;
+     827: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     830: pop
+     831: aload_0
+     832: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     835: ldc           #202                // class java/util/concurrent/atomic/AtomicIntegerArray
+     837: getstatic     #203                // Field com/alibaba/fastjson/serializer/AtomicCodec.instance:Lcom/alibaba/fastjson/serializer/AtomicCodec;
+     840: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     843: pop
+     844: aload_0
+     845: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     848: ldc           #204                // class java/util/concurrent/atomic/AtomicLongArray
+     850: getstatic     #203                // Field com/alibaba/fastjson/serializer/AtomicCodec.instance:Lcom/alibaba/fastjson/serializer/AtomicCodec;
+     853: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     856: pop
+     857: aload_0
+     858: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     861: ldc           #205                // class java/lang/StackTraceElement
+     863: getstatic     #206                // Field com/alibaba/fastjson/parser/deserializer/StackTraceElementDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/StackTraceElementDeserializer;
+     866: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     869: pop
+     870: aload_0
+     871: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     874: ldc           #207                // class java/io/Serializable
+     876: getstatic     #145                // Field com/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer;
+     879: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     882: pop
+     883: aload_0
+     884: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     887: ldc           #208                // class java/lang/Cloneable
+     889: getstatic     #145                // Field com/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer;
+     892: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     895: pop
+     896: aload_0
+     897: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     900: ldc           #209                // class java/lang/Comparable
+     902: getstatic     #145                // Field com/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer;
+     905: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     908: pop
+     909: aload_0
+     910: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     913: ldc           #210                // class java/io/Closeable
+     915: getstatic     #145                // Field com/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer;
+     918: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     921: pop
+     922: aload_0
+     923: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     926: ldc           #211                // class com/alibaba/fastjson/JSONPObject
+     928: new           #212                // class com/alibaba/fastjson/parser/deserializer/JSONPDeserializer
+     931: dup
+     932: invokespecial #213                // Method com/alibaba/fastjson/parser/deserializer/JSONPDeserializer."<init>":()V
+     935: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     938: pop
+     939: return
+
+  private static java.lang.String[] splitItemsFormProperty(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        18
+       4: aload_0
+       5: invokevirtual #214                // Method java/lang/String.length:()I
+       8: ifle          18
+      11: aload_0
+      12: ldc           #215                // String ,
+      14: invokevirtual #216                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      17: areturn
+      18: aconst_null
+      19: areturn
+
+  public void configFromPropety(java.util.Properties);
+    Code:
+       0: aload_1
+       1: ldc           #218                // String fastjson.parser.deny
+       3: invokevirtual #219                // Method java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       6: astore_2
+       7: aload_2
+       8: invokestatic  #220                // Method splitItemsFormProperty:(Ljava/lang/String;)[Ljava/lang/String;
+      11: astore_3
+      12: aload_0
+      13: aload_3
+      14: invokespecial #115                // Method addItemsToDeny:([Ljava/lang/String;)V
+      17: aload_1
+      18: ldc           #221                // String fastjson.parser.autoTypeAccept
+      20: invokevirtual #219                // Method java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+      23: astore_2
+      24: aload_2
+      25: invokestatic  #220                // Method splitItemsFormProperty:(Ljava/lang/String;)[Ljava/lang/String;
+      28: astore_3
+      29: aload_0
+      30: aload_3
+      31: invokespecial #116                // Method addItemsToAccept:([Ljava/lang/String;)V
+      34: aload_1
+      35: ldc           #222                // String fastjson.parser.autoTypeSupport
+      37: invokevirtual #219                // Method java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+      40: astore_2
+      41: ldc           #223                // String true
+      43: aload_2
+      44: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      47: ifeq          58
+      50: aload_0
+      51: iconst_1
+      52: putfield      #14                 // Field autoTypeSupport:Z
+      55: goto          72
+      58: ldc           #225                // String false
+      60: aload_2
+      61: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      64: ifeq          72
+      67: aload_0
+      68: iconst_0
+      69: putfield      #14                 // Field autoTypeSupport:Z
+      72: return
+
+  private void addItemsToDeny(java.lang.String[]);
+    Code:
+       0: aload_1
+       1: ifnonnull     5
+       4: return
+       5: iconst_0
+       6: istore_2
+       7: iload_2
+       8: aload_1
+       9: arraylength
+      10: if_icmpge     28
+      13: aload_1
+      14: iload_2
+      15: aaload
+      16: astore_3
+      17: aload_0
+      18: aload_3
+      19: invokevirtual #226                // Method addDeny:(Ljava/lang/String;)V
+      22: iinc          2, 1
+      25: goto          7
+      28: return
+
+  private void addItemsToAccept(java.lang.String[]);
+    Code:
+       0: aload_1
+       1: ifnonnull     5
+       4: return
+       5: iconst_0
+       6: istore_2
+       7: iload_2
+       8: aload_1
+       9: arraylength
+      10: if_icmpge     28
+      13: aload_1
+      14: iload_2
+      15: aaload
+      16: astore_3
+      17: aload_0
+      18: aload_3
+      19: invokevirtual #227                // Method addAccept:(Ljava/lang/String;)V
+      22: iinc          2, 1
+      25: goto          7
+      28: return
+
+  public boolean isAutoTypeSupport();
+    Code:
+       0: aload_0
+       1: getfield      #14                 // Field autoTypeSupport:Z
+       4: ireturn
+
+  public void setAutoTypeSupport(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #14                 // Field autoTypeSupport:Z
+       5: return
+
+  public boolean isAsmEnable();
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field asmEnable:Z
+       4: ireturn
+
+  public void setAsmEnable(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #9                  // Field asmEnable:Z
+       5: return
+
+  public com.alibaba.fastjson.util.IdentityHashMap<java.lang.reflect.Type, com.alibaba.fastjson.parser.deserializer.ObjectDeserializer> getDeserializers();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+       4: areturn
+
+  public com.alibaba.fastjson.parser.deserializer.ObjectDeserializer getDeserializer(java.lang.reflect.Type);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+       4: aload_1
+       5: invokevirtual #228                // Method com/alibaba/fastjson/util/IdentityHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+      11: astore_2
+      12: aload_2
+      13: ifnull        18
+      16: aload_2
+      17: areturn
+      18: aload_1
+      19: instanceof    #176                // class java/lang/Class
+      22: ifeq          35
+      25: aload_0
+      26: aload_1
+      27: checkcast     #176                // class java/lang/Class
+      30: aload_1
+      31: invokevirtual #230                // Method getDeserializer:(Ljava/lang/Class;Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+      34: areturn
+      35: aload_1
+      36: instanceof    #231                // class java/lang/reflect/ParameterizedType
+      39: ifeq          75
+      42: aload_1
+      43: checkcast     #231                // class java/lang/reflect/ParameterizedType
+      46: invokeinterface #232,  1          // InterfaceMethod java/lang/reflect/ParameterizedType.getRawType:()Ljava/lang/reflect/Type;
+      51: astore_3
+      52: aload_3
+      53: instanceof    #176                // class java/lang/Class
+      56: ifeq          69
+      59: aload_0
+      60: aload_3
+      61: checkcast     #176                // class java/lang/Class
+      64: aload_1
+      65: invokevirtual #230                // Method getDeserializer:(Ljava/lang/Class;Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+      68: areturn
+      69: aload_0
+      70: aload_3
+      71: invokevirtual #233                // Method getDeserializer:(Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+      74: areturn
+      75: aload_1
+      76: instanceof    #234                // class java/lang/reflect/WildcardType
+      79: ifeq          115
+      82: aload_1
+      83: checkcast     #234                // class java/lang/reflect/WildcardType
+      86: astore_3
+      87: aload_3
+      88: invokeinterface #235,  1          // InterfaceMethod java/lang/reflect/WildcardType.getUpperBounds:()[Ljava/lang/reflect/Type;
+      93: astore        4
+      95: aload         4
+      97: arraylength
+      98: iconst_1
+      99: if_icmpne     115
+     102: aload         4
+     104: iconst_0
+     105: aaload
+     106: astore        5
+     108: aload_0
+     109: aload         5
+     111: invokevirtual #233                // Method getDeserializer:(Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+     114: areturn
+     115: getstatic     #145                // Field com/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/JavaObjectDeserializer;
+     118: areturn
+
+  public com.alibaba.fastjson.parser.deserializer.ObjectDeserializer getDeserializer(java.lang.Class<?>, java.lang.reflect.Type);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+       4: aload_2
+       5: invokevirtual #228                // Method com/alibaba/fastjson/util/IdentityHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+      11: astore_3
+      12: aload_3
+      13: ifnull        18
+      16: aload_3
+      17: areturn
+      18: aload_2
+      19: ifnonnull     24
+      22: aload_1
+      23: astore_2
+      24: aload_0
+      25: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+      28: aload_2
+      29: invokevirtual #228                // Method com/alibaba/fastjson/util/IdentityHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      32: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+      35: astore_3
+      36: aload_3
+      37: ifnull        42
+      40: aload_3
+      41: areturn
+      42: aload_1
+      43: ldc           #236                // class com/alibaba/fastjson/annotation/JSONType
+      45: invokestatic  #237                // Method com/alibaba/fastjson/util/TypeUtils.getAnnotation:(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+      48: checkcast     #236                // class com/alibaba/fastjson/annotation/JSONType
+      51: astore        4
+      53: aload         4
+      55: ifnull        83
+      58: aload         4
+      60: invokeinterface #238,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONType.mappingTo:()Ljava/lang/Class;
+      65: astore        5
+      67: aload         5
+      69: ldc           #239                // class java/lang/Void
+      71: if_acmpeq     83
+      74: aload_0
+      75: aload         5
+      77: aload         5
+      79: invokevirtual #230                // Method getDeserializer:(Ljava/lang/Class;Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+      82: areturn
+      83: aload_2
+      84: instanceof    #234                // class java/lang/reflect/WildcardType
+      87: ifne          104
+      90: aload_2
+      91: instanceof    #240                // class java/lang/reflect/TypeVariable
+      94: ifne          104
+      97: aload_2
+      98: instanceof    #231                // class java/lang/reflect/ParameterizedType
+     101: ifeq          116
+     104: aload_0
+     105: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     108: aload_1
+     109: invokevirtual #228                // Method com/alibaba/fastjson/util/IdentityHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     112: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+     115: astore_3
+     116: aload_3
+     117: ifnull        122
+     120: aload_3
+     121: areturn
+     122: aload_1
+     123: invokevirtual #241                // Method java/lang/Class.getName:()Ljava/lang/String;
+     126: astore        4
+     128: aload         4
+     130: bipush        36
+     132: bipush        46
+     134: invokevirtual #242                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+     137: astore        4
+     139: aload         4
+     141: ldc           #243                // String java.awt.
+     143: invokevirtual #244                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     146: ifeq          263
+     149: aload_1
+     150: invokestatic  #245                // Method com/alibaba/fastjson/serializer/AwtCodec.support:(Ljava/lang/Class;)Z
+     153: ifeq          263
+     156: getstatic     #246                // Field awtError:Z
+     159: ifne          263
+     162: iconst_4
+     163: anewarray     #146                // class java/lang/String
+     166: dup
+     167: iconst_0
+     168: ldc           #247                // String java.awt.Point
+     170: aastore
+     171: dup
+     172: iconst_1
+     173: ldc           #248                // String java.awt.Font
+     175: aastore
+     176: dup
+     177: iconst_2
+     178: ldc           #249                // String java.awt.Rectangle
+     180: aastore
+     181: dup
+     182: iconst_3
+     183: ldc           #250                // String java.awt.Color
+     185: aastore
+     186: astore        5
+     188: aload         5
+     190: astore        6
+     192: aload         6
+     194: arraylength
+     195: istore        7
+     197: iconst_0
+     198: istore        8
+     200: iload         8
+     202: iload         7
+     204: if_icmpge     250
+     207: aload         6
+     209: iload         8
+     211: aaload
+     212: astore        9
+     214: aload         9
+     216: aload         4
+     218: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     221: ifeq          244
+     224: aload_0
+     225: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     228: aload         9
+     230: invokestatic  #251                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     233: getstatic     #252                // Field com/alibaba/fastjson/serializer/AwtCodec.instance:Lcom/alibaba/fastjson/serializer/AwtCodec;
+     236: dup
+     237: astore_3
+     238: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     241: pop
+     242: aload_3
+     243: areturn
+     244: iinc          8, 1
+     247: goto          200
+     250: goto          259
+     253: astore        6
+     255: iconst_1
+     256: putstatic     #246                // Field awtError:Z
+     259: getstatic     #252                // Field com/alibaba/fastjson/serializer/AwtCodec.instance:Lcom/alibaba/fastjson/serializer/AwtCodec;
+     262: astore_3
+     263: getstatic     #254                // Field jdk8Error:Z
+     266: ifne          541
+     269: aload         4
+     271: ldc           #255                // String java.time.
+     273: invokevirtual #244                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     276: ifeq          429
+     279: bipush        12
+     281: anewarray     #146                // class java/lang/String
+     284: dup
+     285: iconst_0
+     286: ldc_w         #256                // String java.time.LocalDateTime
+     289: aastore
+     290: dup
+     291: iconst_1
+     292: ldc_w         #257                // String java.time.LocalDate
+     295: aastore
+     296: dup
+     297: iconst_2
+     298: ldc_w         #258                // String java.time.LocalTime
+     301: aastore
+     302: dup
+     303: iconst_3
+     304: ldc_w         #259                // String java.time.ZonedDateTime
+     307: aastore
+     308: dup
+     309: iconst_4
+     310: ldc_w         #260                // String java.time.OffsetDateTime
+     313: aastore
+     314: dup
+     315: iconst_5
+     316: ldc_w         #261                // String java.time.OffsetTime
+     319: aastore
+     320: dup
+     321: bipush        6
+     323: ldc_w         #262                // String java.time.ZoneOffset
+     326: aastore
+     327: dup
+     328: bipush        7
+     330: ldc_w         #263                // String java.time.ZoneRegion
+     333: aastore
+     334: dup
+     335: bipush        8
+     337: ldc_w         #264                // String java.time.ZoneId
+     340: aastore
+     341: dup
+     342: bipush        9
+     344: ldc_w         #265                // String java.time.Period
+     347: aastore
+     348: dup
+     349: bipush        10
+     351: ldc_w         #266                // String java.time.Duration
+     354: aastore
+     355: dup
+     356: bipush        11
+     358: ldc_w         #267                // String java.time.Instant
+     361: aastore
+     362: astore        5
+     364: aload         5
+     366: astore        6
+     368: aload         6
+     370: arraylength
+     371: istore        7
+     373: iconst_0
+     374: istore        8
+     376: iload         8
+     378: iload         7
+     380: if_icmpge     426
+     383: aload         6
+     385: iload         8
+     387: aaload
+     388: astore        9
+     390: aload         9
+     392: aload         4
+     394: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     397: ifeq          420
+     400: aload_0
+     401: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     404: aload         9
+     406: invokestatic  #251                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     409: getstatic     #268                // Field com/alibaba/fastjson/parser/deserializer/Jdk8DateCodec.instance:Lcom/alibaba/fastjson/parser/deserializer/Jdk8DateCodec;
+     412: dup
+     413: astore_3
+     414: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     417: pop
+     418: aload_3
+     419: areturn
+     420: iinc          8, 1
+     423: goto          376
+     426: goto          532
+     429: aload         4
+     431: ldc_w         #269                // String java.util.Optional
+     434: invokevirtual #244                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+     437: ifeq          532
+     440: iconst_4
+     441: anewarray     #146                // class java/lang/String
+     444: dup
+     445: iconst_0
+     446: ldc_w         #269                // String java.util.Optional
+     449: aastore
+     450: dup
+     451: iconst_1
+     452: ldc_w         #270                // String java.util.OptionalDouble
+     455: aastore
+     456: dup
+     457: iconst_2
+     458: ldc_w         #271                // String java.util.OptionalInt
+     461: aastore
+     462: dup
+     463: iconst_3
+     464: ldc_w         #272                // String java.util.OptionalLong
+     467: aastore
+     468: astore        5
+     470: aload         5
+     472: astore        6
+     474: aload         6
+     476: arraylength
+     477: istore        7
+     479: iconst_0
+     480: istore        8
+     482: iload         8
+     484: iload         7
+     486: if_icmpge     532
+     489: aload         6
+     491: iload         8
+     493: aaload
+     494: astore        9
+     496: aload         9
+     498: aload         4
+     500: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     503: ifeq          526
+     506: aload_0
+     507: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     510: aload         9
+     512: invokestatic  #251                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     515: getstatic     #273                // Field com/alibaba/fastjson/parser/deserializer/OptionalCodec.instance:Lcom/alibaba/fastjson/parser/deserializer/OptionalCodec;
+     518: dup
+     519: astore_3
+     520: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     523: pop
+     524: aload_3
+     525: areturn
+     526: iinc          8, 1
+     529: goto          482
+     532: goto          541
+     535: astore        5
+     537: iconst_1
+     538: putstatic     #254                // Field jdk8Error:Z
+     541: aload         4
+     543: ldc_w         #274                // String java.nio.file.Path
+     546: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     549: ifeq          566
+     552: aload_0
+     553: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     556: aload_1
+     557: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     560: dup
+     561: astore_3
+     562: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     565: pop
+     566: aload_1
+     567: ldc_w         #275                // class java/util/Map$Entry
+     570: if_acmpne     587
+     573: aload_0
+     574: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     577: aload_1
+     578: getstatic     #118                // Field com/alibaba/fastjson/serializer/MiscCodec.instance:Lcom/alibaba/fastjson/serializer/MiscCodec;
+     581: dup
+     582: astore_3
+     583: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     586: pop
+     587: invokestatic  #276                // Method java/lang/Thread.currentThread:()Ljava/lang/Thread;
+     590: invokevirtual #277                // Method java/lang/Thread.getContextClassLoader:()Ljava/lang/ClassLoader;
+     593: astore        5
+     595: ldc_w         #278                // class com/alibaba/fastjson/parser/deserializer/AutowiredObjectDeserializer
+     598: aload         5
+     600: invokestatic  #279                // Method com/alibaba/fastjson/util/ServiceLoader.load:(Ljava/lang/Class;Ljava/lang/ClassLoader;)Ljava/util/Set;
+     603: invokeinterface #280,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     608: astore        6
+     610: aload         6
+     612: invokeinterface #281,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     617: ifeq          686
+     620: aload         6
+     622: invokeinterface #282,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     627: checkcast     #278                // class com/alibaba/fastjson/parser/deserializer/AutowiredObjectDeserializer
+     630: astore        7
+     632: aload         7
+     634: invokeinterface #283,  1          // InterfaceMethod com/alibaba/fastjson/parser/deserializer/AutowiredObjectDeserializer.getAutowiredFor:()Ljava/util/Set;
+     639: invokeinterface #280,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     644: astore        8
+     646: aload         8
+     648: invokeinterface #281,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     653: ifeq          683
+     656: aload         8
+     658: invokeinterface #282,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     663: checkcast     #284                // class java/lang/reflect/Type
+     666: astore        9
+     668: aload_0
+     669: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     672: aload         9
+     674: aload         7
+     676: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     679: pop
+     680: goto          646
+     683: goto          610
+     686: goto          691
+     689: astore        6
+     691: aload_3
+     692: ifnonnull     707
+     695: aload_0
+     696: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     699: aload_2
+     700: invokevirtual #228                // Method com/alibaba/fastjson/util/IdentityHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     703: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+     706: astore_3
+     707: aload_3
+     708: ifnull        713
+     711: aload_3
+     712: areturn
+     713: aload_1
+     714: invokevirtual #286                // Method java/lang/Class.isEnum:()Z
+     717: ifeq          783
+     720: aconst_null
+     721: astore        6
+     723: aload_1
+     724: ldc           #236                // class com/alibaba/fastjson/annotation/JSONType
+     726: invokevirtual #287                // Method java/lang/Class.getAnnotation:(Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+     729: checkcast     #236                // class com/alibaba/fastjson/annotation/JSONType
+     732: astore        7
+     734: aload         7
+     736: ifnull        771
+     739: aload         7
+     741: invokeinterface #288,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONType.deserializer:()Ljava/lang/Class;
+     746: astore        6
+     748: aload         6
+     750: invokevirtual #289                // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+     753: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+     756: astore_3
+     757: aload_0
+     758: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     761: aload_1
+     762: aload_3
+     763: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+     766: pop
+     767: aload_3
+     768: areturn
+     769: astore        8
+     771: new           #290                // class com/alibaba/fastjson/parser/deserializer/EnumDeserializer
+     774: dup
+     775: aload_1
+     776: invokespecial #291                // Method com/alibaba/fastjson/parser/deserializer/EnumDeserializer."<init>":(Ljava/lang/Class;)V
+     779: astore_3
+     780: goto          919
+     783: aload_1
+     784: invokevirtual #292                // Method java/lang/Class.isArray:()Z
+     787: ifeq          797
+     790: getstatic     #293                // Field com/alibaba/fastjson/serializer/ObjectArrayCodec.instance:Lcom/alibaba/fastjson/serializer/ObjectArrayCodec;
+     793: astore_3
+     794: goto          919
+     797: aload_1
+     798: ldc_w         #294                // class java/util/Set
+     801: if_acmpeq     829
+     804: aload_1
+     805: ldc_w         #295                // class java/util/HashSet
+     808: if_acmpeq     829
+     811: aload_1
+     812: ldc           #141                // class java/util/Collection
+     814: if_acmpeq     829
+     817: aload_1
+     818: ldc           #142                // class java/util/List
+     820: if_acmpeq     829
+     823: aload_1
+     824: ldc           #143                // class java/util/ArrayList
+     826: if_acmpne     836
+     829: getstatic     #134                // Field com/alibaba/fastjson/serializer/CollectionCodec.instance:Lcom/alibaba/fastjson/serializer/CollectionCodec;
+     832: astore_3
+     833: goto          919
+     836: ldc           #141                // class java/util/Collection
+     838: aload_1
+     839: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     842: ifeq          852
+     845: getstatic     #134                // Field com/alibaba/fastjson/serializer/CollectionCodec.instance:Lcom/alibaba/fastjson/serializer/CollectionCodec;
+     848: astore_3
+     849: goto          919
+     852: ldc           #135                // class java/util/Map
+     854: aload_1
+     855: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     858: ifeq          868
+     861: getstatic     #132                // Field com/alibaba/fastjson/parser/deserializer/MapDeserializer.instance:Lcom/alibaba/fastjson/parser/deserializer/MapDeserializer;
+     864: astore_3
+     865: goto          919
+     868: ldc           #253                // class java/lang/Throwable
+     870: aload_1
+     871: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     874: ifeq          890
+     877: new           #297                // class com/alibaba/fastjson/parser/deserializer/ThrowableDeserializer
+     880: dup
+     881: aload_0
+     882: aload_1
+     883: invokespecial #298                // Method com/alibaba/fastjson/parser/deserializer/ThrowableDeserializer."<init>":(Lcom/alibaba/fastjson/parser/ParserConfig;Ljava/lang/Class;)V
+     886: astore_3
+     887: goto          919
+     890: ldc_w         #299                // class com/alibaba/fastjson/parser/deserializer/PropertyProcessable
+     893: aload_1
+     894: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     897: ifeq          912
+     900: new           #300                // class com/alibaba/fastjson/parser/deserializer/PropertyProcessableDeserializer
+     903: dup
+     904: aload_1
+     905: invokespecial #301                // Method com/alibaba/fastjson/parser/deserializer/PropertyProcessableDeserializer."<init>":(Ljava/lang/Class;)V
+     908: astore_3
+     909: goto          919
+     912: aload_0
+     913: aload_1
+     914: aload_2
+     915: invokevirtual #302                // Method createJavaBeanDeserializer:(Ljava/lang/Class;Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+     918: astore_3
+     919: aload_0
+     920: aload_2
+     921: aload_3
+     922: invokevirtual #303                // Method putDeserializer:(Ljava/lang/reflect/Type;Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;)V
+     925: aload_3
+     926: areturn
+    Exception table:
+       from    to  target type
+         188   243   253   Class java/lang/Throwable
+         244   250   253   Class java/lang/Throwable
+         269   419   535   Class java/lang/Throwable
+         420   525   535   Class java/lang/Throwable
+         526   532   535   Class java/lang/Throwable
+         595   686   689   Class java/lang/Exception
+         748   768   769   Class java/lang/Throwable
+
+  public void initJavaBeanDeserializers(java.lang.Class<?>...);
+    Code:
+       0: aload_1
+       1: ifnonnull     5
+       4: return
+       5: aload_1
+       6: astore_2
+       7: aload_2
+       8: arraylength
+       9: istore_3
+      10: iconst_0
+      11: istore        4
+      13: iload         4
+      15: iload_3
+      16: if_icmpge     57
+      19: aload_2
+      20: iload         4
+      22: aaload
+      23: astore        5
+      25: aload         5
+      27: ifnonnull     33
+      30: goto          51
+      33: aload_0
+      34: aload         5
+      36: aload         5
+      38: invokevirtual #302                // Method createJavaBeanDeserializer:(Ljava/lang/Class;Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+      41: astore        6
+      43: aload_0
+      44: aload         5
+      46: aload         6
+      48: invokevirtual #303                // Method putDeserializer:(Ljava/lang/reflect/Type;Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;)V
+      51: iinc          4, 1
+      54: goto          13
+      57: return
+
+  public com.alibaba.fastjson.parser.deserializer.ObjectDeserializer createJavaBeanDeserializer(java.lang.Class<?>, java.lang.reflect.Type);
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field asmEnable:Z
+       4: aload_0
+       5: getfield      #104                // Field fieldBased:Z
+       8: ifne          15
+      11: iconst_1
+      12: goto          16
+      15: iconst_0
+      16: iand
+      17: istore_3
+      18: iload_3
+      19: ifeq          146
+      22: aload_1
+      23: ldc           #236                // class com/alibaba/fastjson/annotation/JSONType
+      25: invokestatic  #237                // Method com/alibaba/fastjson/util/TypeUtils.getAnnotation:(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+      28: checkcast     #236                // class com/alibaba/fastjson/annotation/JSONType
+      31: astore        4
+      33: aload         4
+      35: ifnull        88
+      38: aload         4
+      40: invokeinterface #288,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONType.deserializer:()Ljava/lang/Class;
+      45: astore        5
+      47: aload         5
+      49: ldc           #239                // class java/lang/Void
+      51: if_acmpeq     80
+      54: aload         5
+      56: invokevirtual #289                // Method java/lang/Class.newInstance:()Ljava/lang/Object;
+      59: astore        6
+      61: aload         6
+      63: instanceof    #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+      66: ifeq          75
+      69: aload         6
+      71: checkcast     #229                // class com/alibaba/fastjson/parser/deserializer/ObjectDeserializer
+      74: areturn
+      75: goto          80
+      78: astore        6
+      80: aload         4
+      82: invokeinterface #304,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONType.asm:()Z
+      87: istore_3
+      88: iload_3
+      89: ifeq          146
+      92: aload_1
+      93: aload         4
+      95: invokestatic  #305                // Method com/alibaba/fastjson/util/JavaBeanInfo.getBuilderClass:(Ljava/lang/Class;Lcom/alibaba/fastjson/annotation/JSONType;)Ljava/lang/Class;
+      98: astore        5
+     100: aload         5
+     102: ifnonnull     108
+     105: aload_1
+     106: astore        5
+     108: aload         5
+     110: invokevirtual #306                // Method java/lang/Class.getModifiers:()I
+     113: invokestatic  #307                // Method java/lang/reflect/Modifier.isPublic:(I)Z
+     116: ifne          124
+     119: iconst_0
+     120: istore_3
+     121: goto          146
+     124: aload         5
+     126: invokevirtual #308                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+     129: astore        5
+     131: aload         5
+     133: ldc           #144                // class java/lang/Object
+     135: if_acmpeq     146
+     138: aload         5
+     140: ifnonnull     108
+     143: goto          146
+     146: aload_1
+     147: invokevirtual #309                // Method java/lang/Class.getTypeParameters:()[Ljava/lang/reflect/TypeVariable;
+     150: arraylength
+     151: ifeq          156
+     154: iconst_0
+     155: istore_3
+     156: iload_3
+     157: ifeq          183
+     160: aload_0
+     161: getfield      #112                // Field asmFactory:Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;
+     164: ifnull        183
+     167: aload_0
+     168: getfield      #112                // Field asmFactory:Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;
+     171: getfield      #310                // Field com/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory.classLoader:Lcom/alibaba/fastjson/util/ASMClassLoader;
+     174: aload_1
+     175: invokevirtual #311                // Method com/alibaba/fastjson/util/ASMClassLoader.isExternalClass:(Ljava/lang/Class;)Z
+     178: ifeq          183
+     181: iconst_0
+     182: istore_3
+     183: iload_3
+     184: ifeq          195
+     187: aload_1
+     188: invokevirtual #312                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+     191: invokestatic  #313                // Method com/alibaba/fastjson/util/ASMUtils.checkName:(Ljava/lang/String;)Z
+     194: istore_3
+     195: iload_3
+     196: ifeq          501
+     199: aload_1
+     200: invokevirtual #314                // Method java/lang/Class.isInterface:()Z
+     203: ifeq          208
+     206: iconst_0
+     207: istore_3
+     208: aload_1
+     209: aload_2
+     210: aload_0
+     211: getfield      #315                // Field propertyNamingStrategy:Lcom/alibaba/fastjson/PropertyNamingStrategy;
+     214: invokestatic  #316                // Method com/alibaba/fastjson/util/JavaBeanInfo.build:(Ljava/lang/Class;Ljava/lang/reflect/Type;Lcom/alibaba/fastjson/PropertyNamingStrategy;)Lcom/alibaba/fastjson/util/JavaBeanInfo;
+     217: astore        4
+     219: iload_3
+     220: ifeq          237
+     223: aload         4
+     225: getfield      #317                // Field com/alibaba/fastjson/util/JavaBeanInfo.fields:[Lcom/alibaba/fastjson/util/FieldInfo;
+     228: arraylength
+     229: sipush        200
+     232: if_icmple     237
+     235: iconst_0
+     236: istore_3
+     237: aload         4
+     239: getfield      #318                // Field com/alibaba/fastjson/util/JavaBeanInfo.defaultConstructor:Ljava/lang/reflect/Constructor;
+     242: astore        5
+     244: iload_3
+     245: ifeq          262
+     248: aload         5
+     250: ifnonnull     262
+     253: aload_1
+     254: invokevirtual #314                // Method java/lang/Class.isInterface:()Z
+     257: ifne          262
+     260: iconst_0
+     261: istore_3
+     262: aload         4
+     264: getfield      #317                // Field com/alibaba/fastjson/util/JavaBeanInfo.fields:[Lcom/alibaba/fastjson/util/FieldInfo;
+     267: astore        6
+     269: aload         6
+     271: arraylength
+     272: istore        7
+     274: iconst_0
+     275: istore        8
+     277: iload         8
+     279: iload         7
+     281: if_icmpge     501
+     284: aload         6
+     286: iload         8
+     288: aaload
+     289: astore        9
+     291: aload         9
+     293: getfield      #319                // Field com/alibaba/fastjson/util/FieldInfo.getOnly:Z
+     296: ifeq          304
+     299: iconst_0
+     300: istore_3
+     301: goto          501
+     304: aload         9
+     306: getfield      #320                // Field com/alibaba/fastjson/util/FieldInfo.fieldClass:Ljava/lang/Class;
+     309: astore        10
+     311: aload         10
+     313: invokevirtual #306                // Method java/lang/Class.getModifiers:()I
+     316: invokestatic  #307                // Method java/lang/reflect/Modifier.isPublic:(I)Z
+     319: ifne          327
+     322: iconst_0
+     323: istore_3
+     324: goto          501
+     327: aload         10
+     329: invokevirtual #321                // Method java/lang/Class.isMemberClass:()Z
+     332: ifeq          351
+     335: aload         10
+     337: invokevirtual #306                // Method java/lang/Class.getModifiers:()I
+     340: invokestatic  #322                // Method java/lang/reflect/Modifier.isStatic:(I)Z
+     343: ifne          351
+     346: iconst_0
+     347: istore_3
+     348: goto          501
+     351: aload         9
+     353: invokevirtual #323                // Method com/alibaba/fastjson/util/FieldInfo.getMember:()Ljava/lang/reflect/Member;
+     356: ifnull        380
+     359: aload         9
+     361: invokevirtual #323                // Method com/alibaba/fastjson/util/FieldInfo.getMember:()Ljava/lang/reflect/Member;
+     364: invokeinterface #324,  1          // InterfaceMethod java/lang/reflect/Member.getName:()Ljava/lang/String;
+     369: invokestatic  #313                // Method com/alibaba/fastjson/util/ASMUtils.checkName:(Ljava/lang/String;)Z
+     372: ifne          380
+     375: iconst_0
+     376: istore_3
+     377: goto          501
+     380: aload         9
+     382: invokevirtual #325                // Method com/alibaba/fastjson/util/FieldInfo.getAnnotation:()Lcom/alibaba/fastjson/annotation/JSONField;
+     385: astore        11
+     387: aload         11
+     389: ifnull        440
+     392: aload         11
+     394: invokeinterface #326,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONField.name:()Ljava/lang/String;
+     399: invokestatic  #313                // Method com/alibaba/fastjson/util/ASMUtils.checkName:(Ljava/lang/String;)Z
+     402: ifeq          461
+     405: aload         11
+     407: invokeinterface #327,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONField.format:()Ljava/lang/String;
+     412: invokevirtual #214                // Method java/lang/String.length:()I
+     415: ifne          461
+     418: aload         11
+     420: invokeinterface #328,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONField.deserializeUsing:()Ljava/lang/Class;
+     425: ldc           #239                // class java/lang/Void
+     427: if_acmpne     461
+     430: aload         11
+     432: invokeinterface #329,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONField.unwrapped:()Z
+     437: ifne          461
+     440: aload         9
+     442: getfield      #330                // Field com/alibaba/fastjson/util/FieldInfo.method:Ljava/lang/reflect/Method;
+     445: ifnull        466
+     448: aload         9
+     450: getfield      #330                // Field com/alibaba/fastjson/util/FieldInfo.method:Ljava/lang/reflect/Method;
+     453: invokevirtual #331                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+     456: arraylength
+     457: iconst_1
+     458: if_icmple     466
+     461: iconst_0
+     462: istore_3
+     463: goto          501
+     466: aload         10
+     468: invokevirtual #286                // Method java/lang/Class.isEnum:()Z
+     471: ifeq          495
+     474: aload_0
+     475: aload         10
+     477: invokevirtual #233                // Method getDeserializer:(Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+     480: astore        12
+     482: aload         12
+     484: instanceof    #290                // class com/alibaba/fastjson/parser/deserializer/EnumDeserializer
+     487: ifne          495
+     490: iconst_0
+     491: istore_3
+     492: goto          501
+     495: iinc          8, 1
+     498: goto          277
+     501: iload_3
+     502: ifeq          524
+     505: aload_1
+     506: invokevirtual #321                // Method java/lang/Class.isMemberClass:()Z
+     509: ifeq          524
+     512: aload_1
+     513: invokevirtual #306                // Method java/lang/Class.getModifiers:()I
+     516: invokestatic  #322                // Method java/lang/reflect/Modifier.isStatic:(I)Z
+     519: ifne          524
+     522: iconst_0
+     523: istore_3
+     524: iload_3
+     525: ifne          539
+     528: new           #332                // class com/alibaba/fastjson/parser/deserializer/JavaBeanDeserializer
+     531: dup
+     532: aload_0
+     533: aload_1
+     534: aload_2
+     535: invokespecial #333                // Method com/alibaba/fastjson/parser/deserializer/JavaBeanDeserializer."<init>":(Lcom/alibaba/fastjson/parser/ParserConfig;Ljava/lang/Class;Ljava/lang/reflect/Type;)V
+     538: areturn
+     539: aload_1
+     540: aload_2
+     541: aload_0
+     542: getfield      #315                // Field propertyNamingStrategy:Lcom/alibaba/fastjson/PropertyNamingStrategy;
+     545: invokestatic  #316                // Method com/alibaba/fastjson/util/JavaBeanInfo.build:(Ljava/lang/Class;Ljava/lang/reflect/Type;Lcom/alibaba/fastjson/PropertyNamingStrategy;)Lcom/alibaba/fastjson/util/JavaBeanInfo;
+     548: astore        4
+     550: aload_0
+     551: getfield      #112                // Field asmFactory:Lcom/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory;
+     554: aload_0
+     555: aload         4
+     557: invokevirtual #334                // Method com/alibaba/fastjson/parser/deserializer/ASMDeserializerFactory.createJavaBeanDeserializer:(Lcom/alibaba/fastjson/parser/ParserConfig;Lcom/alibaba/fastjson/util/JavaBeanInfo;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+     560: areturn
+     561: astore        5
+     563: new           #332                // class com/alibaba/fastjson/parser/deserializer/JavaBeanDeserializer
+     566: dup
+     567: aload_0
+     568: aload_1
+     569: aload_2
+     570: invokespecial #333                // Method com/alibaba/fastjson/parser/deserializer/JavaBeanDeserializer."<init>":(Lcom/alibaba/fastjson/parser/ParserConfig;Ljava/lang/Class;Ljava/lang/reflect/Type;)V
+     573: areturn
+     574: astore        5
+     576: new           #332                // class com/alibaba/fastjson/parser/deserializer/JavaBeanDeserializer
+     579: dup
+     580: aload_0
+     581: aload         4
+     583: invokespecial #337                // Method com/alibaba/fastjson/parser/deserializer/JavaBeanDeserializer."<init>":(Lcom/alibaba/fastjson/parser/ParserConfig;Lcom/alibaba/fastjson/util/JavaBeanInfo;)V
+     586: areturn
+     587: astore        5
+     589: new           #336                // class com/alibaba/fastjson/JSONException
+     592: dup
+     593: new           #149                // class java/lang/StringBuilder
+     596: dup
+     597: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     600: ldc_w         #339                // String create asm deserializer error,
+     603: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     606: aload_1
+     607: invokevirtual #241                // Method java/lang/Class.getName:()Ljava/lang/String;
+     610: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     613: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     616: aload         5
+     618: invokespecial #342                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     621: athrow
+    Exception table:
+       from    to  target type
+          54    74    78   Class java/lang/Throwable
+         550   560   561   Class java/lang/NoSuchMethodException
+         550   560   574   Class com/alibaba/fastjson/JSONException
+         550   560   587   Class java/lang/Exception
+
+  public com.alibaba.fastjson.parser.deserializer.FieldDeserializer createFieldDeserializer(com.alibaba.fastjson.parser.ParserConfig, com.alibaba.fastjson.util.JavaBeanInfo, com.alibaba.fastjson.util.FieldInfo);
+    Code:
+       0: aload_2
+       1: getfield      #343                // Field com/alibaba/fastjson/util/JavaBeanInfo.clazz:Ljava/lang/Class;
+       4: astore        4
+       6: aload_3
+       7: getfield      #320                // Field com/alibaba/fastjson/util/FieldInfo.fieldClass:Ljava/lang/Class;
+      10: astore        5
+      12: aconst_null
+      13: astore        6
+      15: aload_3
+      16: invokevirtual #325                // Method com/alibaba/fastjson/util/FieldInfo.getAnnotation:()Lcom/alibaba/fastjson/annotation/JSONField;
+      19: astore        7
+      21: aload         7
+      23: ifnull        45
+      26: aload         7
+      28: invokeinterface #328,  1          // InterfaceMethod com/alibaba/fastjson/annotation/JSONField.deserializeUsing:()Ljava/lang/Class;
+      33: astore        6
+      35: aload         6
+      37: ldc           #239                // class java/lang/Void
+      39: if_acmpne     45
+      42: aconst_null
+      43: astore        6
+      45: aload         6
+      47: ifnonnull     76
+      50: aload         5
+      52: ldc           #142                // class java/util/List
+      54: if_acmpeq     64
+      57: aload         5
+      59: ldc           #143                // class java/util/ArrayList
+      61: if_acmpne     76
+      64: new           #344                // class com/alibaba/fastjson/parser/deserializer/ArrayListTypeFieldDeserializer
+      67: dup
+      68: aload_1
+      69: aload         4
+      71: aload_3
+      72: invokespecial #345                // Method com/alibaba/fastjson/parser/deserializer/ArrayListTypeFieldDeserializer."<init>":(Lcom/alibaba/fastjson/parser/ParserConfig;Ljava/lang/Class;Lcom/alibaba/fastjson/util/FieldInfo;)V
+      75: areturn
+      76: new           #346                // class com/alibaba/fastjson/parser/deserializer/DefaultFieldDeserializer
+      79: dup
+      80: aload_1
+      81: aload         4
+      83: aload_3
+      84: invokespecial #347                // Method com/alibaba/fastjson/parser/deserializer/DefaultFieldDeserializer."<init>":(Lcom/alibaba/fastjson/parser/ParserConfig;Ljava/lang/Class;Lcom/alibaba/fastjson/util/FieldInfo;)V
+      87: areturn
+
+  public void putDeserializer(java.lang.reflect.Type, com.alibaba.fastjson.parser.deserializer.ObjectDeserializer);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+       4: aload_1
+       5: aload_2
+       6: invokevirtual #119                // Method com/alibaba/fastjson/util/IdentityHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Z
+       9: pop
+      10: return
+
+  public com.alibaba.fastjson.parser.deserializer.ObjectDeserializer getDeserializer(com.alibaba.fastjson.util.FieldInfo);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: getfield      #320                // Field com/alibaba/fastjson/util/FieldInfo.fieldClass:Ljava/lang/Class;
+       5: aload_1
+       6: getfield      #348                // Field com/alibaba/fastjson/util/FieldInfo.fieldType:Ljava/lang/reflect/Type;
+       9: invokevirtual #230                // Method getDeserializer:(Ljava/lang/Class;Ljava/lang/reflect/Type;)Lcom/alibaba/fastjson/parser/deserializer/ObjectDeserializer;
+      12: areturn
+
+  public boolean isPrimitive(java.lang.Class<?>);
+    Code:
+       0: aload_1
+       1: invokestatic  #349                // Method isPrimitive2:(Ljava/lang/Class;)Z
+       4: ireturn
+
+  public static boolean isPrimitive2(java.lang.Class<?>);
+    Code:
+       0: aload_0
+       1: invokevirtual #350                // Method java/lang/Class.isPrimitive:()Z
+       4: ifne          104
+       7: aload_0
+       8: ldc           #175                // class java/lang/Boolean
+      10: if_acmpeq     104
+      13: aload_0
+      14: ldc           #152                // class java/lang/Character
+      16: if_acmpeq     104
+      19: aload_0
+      20: ldc           #155                // class java/lang/Byte
+      22: if_acmpeq     104
+      25: aload_0
+      26: ldc           #157                // class java/lang/Short
+      28: if_acmpeq     104
+      31: aload_0
+      32: ldc           #160                // class java/lang/Integer
+      34: if_acmpeq     104
+      37: aload_0
+      38: ldc           #163                // class java/lang/Long
+      40: if_acmpeq     104
+      43: aload_0
+      44: ldc           #170                // class java/lang/Float
+      46: if_acmpeq     104
+      49: aload_0
+      50: ldc           #172                // class java/lang/Double
+      52: if_acmpeq     104
+      55: aload_0
+      56: ldc           #164                // class java/math/BigInteger
+      58: if_acmpeq     104
+      61: aload_0
+      62: ldc           #166                // class java/math/BigDecimal
+      64: if_acmpeq     104
+      67: aload_0
+      68: ldc           #146                // class java/lang/String
+      70: if_acmpeq     104
+      73: aload_0
+      74: ldc           #126                // class java/util/Date
+      76: if_acmpeq     104
+      79: aload_0
+      80: ldc           #122                // class java/sql/Date
+      82: if_acmpeq     104
+      85: aload_0
+      86: ldc           #124                // class java/sql/Time
+      88: if_acmpeq     104
+      91: aload_0
+      92: ldc           #120                // class java/sql/Timestamp
+      94: if_acmpeq     104
+      97: aload_0
+      98: invokevirtual #286                // Method java/lang/Class.isEnum:()Z
+     101: ifeq          108
+     104: iconst_1
+     105: goto          109
+     108: iconst_0
+     109: ireturn
+
+  public static void parserAllFieldToCache(java.lang.Class<?>, java.util.Map<java.lang.String, java.lang.reflect.Field>);
+    Code:
+       0: aload_0
+       1: invokevirtual #351                // Method java/lang/Class.getDeclaredFields:()[Ljava/lang/reflect/Field;
+       4: astore_2
+       5: aload_2
+       6: astore_3
+       7: aload_3
+       8: arraylength
+       9: istore        4
+      11: iconst_0
+      12: istore        5
+      14: iload         5
+      16: iload         4
+      18: if_icmpge     62
+      21: aload_3
+      22: iload         5
+      24: aaload
+      25: astore        6
+      27: aload         6
+      29: invokevirtual #352                // Method java/lang/reflect/Field.getName:()Ljava/lang/String;
+      32: astore        7
+      34: aload_1
+      35: aload         7
+      37: invokeinterface #353,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      42: ifne          56
+      45: aload_1
+      46: aload         7
+      48: aload         6
+      50: invokeinterface #354,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      55: pop
+      56: iinc          5, 1
+      59: goto          14
+      62: aload_0
+      63: invokevirtual #308                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+      66: ifnull        86
+      69: aload_0
+      70: invokevirtual #308                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+      73: ldc           #144                // class java/lang/Object
+      75: if_acmpeq     86
+      78: aload_0
+      79: invokevirtual #308                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+      82: aload_1
+      83: invokestatic  #355                // Method parserAllFieldToCache:(Ljava/lang/Class;Ljava/util/Map;)V
+      86: return
+
+  public static java.lang.reflect.Field getFieldFromCache(java.lang.String, java.util.Map<java.lang.String, java.lang.reflect.Field>);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokeinterface #356,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       7: checkcast     #357                // class java/lang/reflect/Field
+      10: astore_2
+      11: aload_2
+      12: ifnonnull     45
+      15: aload_1
+      16: new           #149                // class java/lang/StringBuilder
+      19: dup
+      20: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+      23: ldc_w         #358                // String _
+      26: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      29: aload_0
+      30: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      33: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      36: invokeinterface #356,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #357                // class java/lang/reflect/Field
+      44: astore_2
+      45: aload_2
+      46: ifnonnull     79
+      49: aload_1
+      50: new           #149                // class java/lang/StringBuilder
+      53: dup
+      54: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+      57: ldc_w         #359                // String m_
+      60: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      63: aload_0
+      64: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      67: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      70: invokeinterface #356,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      75: checkcast     #357                // class java/lang/reflect/Field
+      78: astore_2
+      79: aload_2
+      80: ifnonnull     258
+      83: aload_0
+      84: iconst_0
+      85: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+      88: istore_3
+      89: iload_3
+      90: bipush        97
+      92: if_icmplt     140
+      95: iload_3
+      96: bipush        122
+      98: if_icmpgt     140
+     101: aload_0
+     102: invokevirtual #361                // Method java/lang/String.toCharArray:()[C
+     105: astore        4
+     107: aload         4
+     109: iconst_0
+     110: dup2
+     111: caload
+     112: bipush        32
+     114: isub
+     115: i2c
+     116: castore
+     117: new           #146                // class java/lang/String
+     120: dup
+     121: aload         4
+     123: invokespecial #362                // Method java/lang/String."<init>":([C)V
+     126: astore        5
+     128: aload_1
+     129: aload         5
+     131: invokeinterface #356,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     136: checkcast     #357                // class java/lang/reflect/Field
+     139: astore_2
+     140: aload_0
+     141: invokevirtual #214                // Method java/lang/String.length:()I
+     144: iconst_2
+     145: if_icmple     258
+     148: aload_0
+     149: iconst_1
+     150: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     153: istore        4
+     155: aload_0
+     156: invokevirtual #214                // Method java/lang/String.length:()I
+     159: iconst_2
+     160: if_icmple     258
+     163: iload_3
+     164: bipush        97
+     166: if_icmplt     258
+     169: iload_3
+     170: bipush        122
+     172: if_icmpgt     258
+     175: iload         4
+     177: bipush        65
+     179: if_icmplt     258
+     182: iload         4
+     184: bipush        90
+     186: if_icmpgt     258
+     189: aload_1
+     190: invokeinterface #363,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     195: invokeinterface #280,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     200: astore        5
+     202: aload         5
+     204: invokeinterface #281,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     209: ifeq          258
+     212: aload         5
+     214: invokeinterface #282,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     219: checkcast     #275                // class java/util/Map$Entry
+     222: astore        6
+     224: aload_0
+     225: aload         6
+     227: invokeinterface #364,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     232: checkcast     #146                // class java/lang/String
+     235: invokevirtual #365                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     238: ifeq          255
+     241: aload         6
+     243: invokeinterface #366,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     248: checkcast     #357                // class java/lang/reflect/Field
+     251: astore_2
+     252: goto          258
+     255: goto          202
+     258: aload_2
+     259: areturn
+
+  public java.lang.ClassLoader getDefaultClassLoader();
+    Code:
+       0: aload_0
+       1: getfield      #367                // Field defaultClassLoader:Ljava/lang/ClassLoader;
+       4: areturn
+
+  public void setDefaultClassLoader(java.lang.ClassLoader);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #367                // Field defaultClassLoader:Ljava/lang/ClassLoader;
+       5: return
+
+  public void addDeny(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnull        11
+       4: aload_1
+       5: invokevirtual #214                // Method java/lang/String.length:()I
+       8: ifne          12
+      11: return
+      12: aload_1
+      13: invokestatic  #101                // Method com/alibaba/fastjson/util/TypeUtils.fnv1a_64:(Ljava/lang/String;)J
+      16: lstore_2
+      17: aload_0
+      18: getfield      #99                 // Field denyHashCodes:[J
+      21: lload_2
+      22: invokestatic  #368                // Method java/util/Arrays.binarySearch:([JJ)I
+      25: iflt          29
+      28: return
+      29: aload_0
+      30: getfield      #99                 // Field denyHashCodes:[J
+      33: arraylength
+      34: iconst_1
+      35: iadd
+      36: newarray       long
+      38: astore        4
+      40: aload         4
+      42: aload         4
+      44: arraylength
+      45: iconst_1
+      46: isub
+      47: lload_2
+      48: lastore
+      49: aload_0
+      50: getfield      #99                 // Field denyHashCodes:[J
+      53: iconst_0
+      54: aload         4
+      56: iconst_0
+      57: aload_0
+      58: getfield      #99                 // Field denyHashCodes:[J
+      61: arraylength
+      62: invokestatic  #369                // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      65: aload         4
+      67: invokestatic  #102                // Method java/util/Arrays.sort:([J)V
+      70: aload_0
+      71: aload         4
+      73: putfield      #99                 // Field denyHashCodes:[J
+      76: return
+
+  public void addAccept(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnull        11
+       4: aload_1
+       5: invokevirtual #214                // Method java/lang/String.length:()I
+       8: ifne          12
+      11: return
+      12: aload_1
+      13: invokestatic  #101                // Method com/alibaba/fastjson/util/TypeUtils.fnv1a_64:(Ljava/lang/String;)J
+      16: lstore_2
+      17: aload_0
+      18: getfield      #103                // Field acceptHashCodes:[J
+      21: lload_2
+      22: invokestatic  #368                // Method java/util/Arrays.binarySearch:([JJ)I
+      25: iflt          29
+      28: return
+      29: aload_0
+      30: getfield      #103                // Field acceptHashCodes:[J
+      33: arraylength
+      34: iconst_1
+      35: iadd
+      36: newarray       long
+      38: astore        4
+      40: aload         4
+      42: aload         4
+      44: arraylength
+      45: iconst_1
+      46: isub
+      47: lload_2
+      48: lastore
+      49: aload_0
+      50: getfield      #103                // Field acceptHashCodes:[J
+      53: iconst_0
+      54: aload         4
+      56: iconst_0
+      57: aload_0
+      58: getfield      #103                // Field acceptHashCodes:[J
+      61: arraylength
+      62: invokestatic  #369                // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+      65: aload         4
+      67: invokestatic  #102                // Method java/util/Arrays.sort:([J)V
+      70: aload_0
+      71: aload         4
+      73: putfield      #103                // Field acceptHashCodes:[J
+      76: return
+
+  public java.lang.Class<?> checkAutoType(java.lang.String, java.lang.Class<?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: getstatic     #370                // Field com/alibaba/fastjson/JSON.DEFAULT_PARSER_FEATURE:I
+       6: invokevirtual #371                // Method checkAutoType:(Ljava/lang/String;Ljava/lang/Class;I)Ljava/lang/Class;
+       9: areturn
+
+  public java.lang.Class<?> checkAutoType(java.lang.String, java.lang.Class<?>, int);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_1
+       7: invokevirtual #214                // Method java/lang/String.length:()I
+      10: sipush        128
+      13: if_icmpge     24
+      16: aload_1
+      17: invokevirtual #214                // Method java/lang/String.length:()I
+      20: iconst_3
+      21: if_icmpge     52
+      24: new           #336                // class com/alibaba/fastjson/JSONException
+      27: dup
+      28: new           #149                // class java/lang/StringBuilder
+      31: dup
+      32: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+      35: ldc_w         #372                // String autoType is not support.
+      38: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      41: aload_1
+      42: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      45: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      48: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+      51: athrow
+      52: aload_1
+      53: bipush        36
+      55: bipush        46
+      57: invokevirtual #242                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+      60: astore        4
+      62: aconst_null
+      63: astore        5
+      65: ldc2_w        #374                // long -3750763034362895579l
+      68: lstore        6
+      70: ldc2_w        #376                // long 1099511628211l
+      73: lstore        8
+      75: ldc2_w        #374                // long -3750763034362895579l
+      78: aload         4
+      80: iconst_0
+      81: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+      84: i2l
+      85: lxor
+      86: ldc2_w        #376                // long 1099511628211l
+      89: lmul
+      90: lstore        10
+      92: lload         10
+      94: ldc2_w        #378                // long -5808493101479473382l
+      97: lcmp
+      98: ifne          129
+     101: new           #336                // class com/alibaba/fastjson/JSONException
+     104: dup
+     105: new           #149                // class java/lang/StringBuilder
+     108: dup
+     109: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     112: ldc_w         #372                // String autoType is not support.
+     115: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     118: aload_1
+     119: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     122: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     125: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     128: athrow
+     129: lload         10
+     131: aload         4
+     133: aload         4
+     135: invokevirtual #214                // Method java/lang/String.length:()I
+     138: iconst_1
+     139: isub
+     140: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     143: i2l
+     144: lxor
+     145: ldc2_w        #376                // long 1099511628211l
+     148: lmul
+     149: ldc2_w        #380                // long 655701488918567152l
+     152: lcmp
+     153: ifne          184
+     156: new           #336                // class com/alibaba/fastjson/JSONException
+     159: dup
+     160: new           #149                // class java/lang/StringBuilder
+     163: dup
+     164: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     167: ldc_w         #372                // String autoType is not support.
+     170: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     173: aload_1
+     174: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     177: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     180: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     183: athrow
+     184: ldc2_w        #374                // long -3750763034362895579l
+     187: aload         4
+     189: iconst_0
+     190: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     193: i2l
+     194: lxor
+     195: ldc2_w        #376                // long 1099511628211l
+     198: lmul
+     199: aload         4
+     201: iconst_1
+     202: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     205: i2l
+     206: lxor
+     207: ldc2_w        #376                // long 1099511628211l
+     210: lmul
+     211: aload         4
+     213: iconst_2
+     214: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     217: i2l
+     218: lxor
+     219: ldc2_w        #376                // long 1099511628211l
+     222: lmul
+     223: lstore        12
+     225: aload_0
+     226: getfield      #14                 // Field autoTypeSupport:Z
+     229: ifne          236
+     232: aload_2
+     233: ifnull        358
+     236: lload         12
+     238: lstore        14
+     240: iconst_3
+     241: istore        16
+     243: iload         16
+     245: aload         4
+     247: invokevirtual #214                // Method java/lang/String.length:()I
+     250: if_icmpge     358
+     253: lload         14
+     255: aload         4
+     257: iload         16
+     259: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     262: i2l
+     263: lxor
+     264: lstore        14
+     266: lload         14
+     268: ldc2_w        #376                // long 1099511628211l
+     271: lmul
+     272: lstore        14
+     274: aload_0
+     275: getfield      #103                // Field acceptHashCodes:[J
+     278: lload         14
+     280: invokestatic  #368                // Method java/util/Arrays.binarySearch:([JJ)I
+     283: iflt          305
+     286: aload_1
+     287: aload_0
+     288: getfield      #367                // Field defaultClassLoader:Ljava/lang/ClassLoader;
+     291: iconst_0
+     292: invokestatic  #382                // Method com/alibaba/fastjson/util/TypeUtils.loadClass:(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Class;
+     295: astore        5
+     297: aload         5
+     299: ifnull        305
+     302: aload         5
+     304: areturn
+     305: aload_0
+     306: getfield      #99                 // Field denyHashCodes:[J
+     309: lload         14
+     311: invokestatic  #368                // Method java/util/Arrays.binarySearch:([JJ)I
+     314: iflt          352
+     317: aload_1
+     318: invokestatic  #383                // Method com/alibaba/fastjson/util/TypeUtils.getClassFromMapping:(Ljava/lang/String;)Ljava/lang/Class;
+     321: ifnonnull     352
+     324: new           #336                // class com/alibaba/fastjson/JSONException
+     327: dup
+     328: new           #149                // class java/lang/StringBuilder
+     331: dup
+     332: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     335: ldc_w         #372                // String autoType is not support.
+     338: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     341: aload_1
+     342: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     345: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     348: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     351: athrow
+     352: iinc          16, 1
+     355: goto          243
+     358: aload         5
+     360: ifnonnull     369
+     363: aload_1
+     364: invokestatic  #383                // Method com/alibaba/fastjson/util/TypeUtils.getClassFromMapping:(Ljava/lang/String;)Ljava/lang/Class;
+     367: astore        5
+     369: aload         5
+     371: ifnonnull     384
+     374: aload_0
+     375: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+     378: aload_1
+     379: invokevirtual #384                // Method com/alibaba/fastjson/util/IdentityHashMap.findClass:(Ljava/lang/String;)Ljava/lang/Class;
+     382: astore        5
+     384: aload         5
+     386: ifnull        453
+     389: aload_2
+     390: ifnull        450
+     393: aload         5
+     395: ldc           #136                // class java/util/HashMap
+     397: if_acmpeq     450
+     400: aload_2
+     401: aload         5
+     403: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     406: ifne          450
+     409: new           #336                // class com/alibaba/fastjson/JSONException
+     412: dup
+     413: new           #149                // class java/lang/StringBuilder
+     416: dup
+     417: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     420: ldc_w         #385                // String type not match.
+     423: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     426: aload_1
+     427: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     430: ldc_w         #386                // String  ->
+     433: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     436: aload_2
+     437: invokevirtual #241                // Method java/lang/Class.getName:()Ljava/lang/String;
+     440: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     443: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     446: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     449: athrow
+     450: aload         5
+     452: areturn
+     453: aload_0
+     454: getfield      #14                 // Field autoTypeSupport:Z
+     457: ifne          633
+     460: lload         12
+     462: lstore        14
+     464: iconst_3
+     465: istore        16
+     467: iload         16
+     469: aload         4
+     471: invokevirtual #214                // Method java/lang/String.length:()I
+     474: if_icmpge     633
+     477: aload         4
+     479: iload         16
+     481: invokevirtual #360                // Method java/lang/String.charAt:(I)C
+     484: istore        17
+     486: lload         14
+     488: iload         17
+     490: i2l
+     491: lxor
+     492: lstore        14
+     494: lload         14
+     496: ldc2_w        #376                // long 1099511628211l
+     499: lmul
+     500: lstore        14
+     502: aload_0
+     503: getfield      #99                 // Field denyHashCodes:[J
+     506: lload         14
+     508: invokestatic  #368                // Method java/util/Arrays.binarySearch:([JJ)I
+     511: iflt          542
+     514: new           #336                // class com/alibaba/fastjson/JSONException
+     517: dup
+     518: new           #149                // class java/lang/StringBuilder
+     521: dup
+     522: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     525: ldc_w         #372                // String autoType is not support.
+     528: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     531: aload_1
+     532: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     535: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     538: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     541: athrow
+     542: aload_0
+     543: getfield      #103                // Field acceptHashCodes:[J
+     546: lload         14
+     548: invokestatic  #368                // Method java/util/Arrays.binarySearch:([JJ)I
+     551: iflt          627
+     554: aload         5
+     556: ifnonnull     570
+     559: aload_1
+     560: aload_0
+     561: getfield      #367                // Field defaultClassLoader:Ljava/lang/ClassLoader;
+     564: iconst_0
+     565: invokestatic  #382                // Method com/alibaba/fastjson/util/TypeUtils.loadClass:(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Class;
+     568: astore        5
+     570: aload_2
+     571: ifnull        624
+     574: aload_2
+     575: aload         5
+     577: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     580: ifeq          624
+     583: new           #336                // class com/alibaba/fastjson/JSONException
+     586: dup
+     587: new           #149                // class java/lang/StringBuilder
+     590: dup
+     591: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     594: ldc_w         #385                // String type not match.
+     597: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     600: aload_1
+     601: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     604: ldc_w         #386                // String  ->
+     607: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     610: aload_2
+     611: invokevirtual #241                // Method java/lang/Class.getName:()Ljava/lang/String;
+     614: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     617: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     620: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     623: athrow
+     624: aload         5
+     626: areturn
+     627: iinc          16, 1
+     630: goto          467
+     633: aload         5
+     635: ifnonnull     649
+     638: aload_1
+     639: aload_0
+     640: getfield      #367                // Field defaultClassLoader:Ljava/lang/ClassLoader;
+     643: iconst_0
+     644: invokestatic  #382                // Method com/alibaba/fastjson/util/TypeUtils.loadClass:(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Class;
+     647: astore        5
+     649: aload         5
+     651: ifnull        830
+     654: aload         5
+     656: ldc           #236                // class com/alibaba/fastjson/annotation/JSONType
+     658: invokestatic  #237                // Method com/alibaba/fastjson/util/TypeUtils.getAnnotation:(Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/annotation/Annotation;
+     661: ifnull        667
+     664: aload         5
+     666: areturn
+     667: ldc_w         #387                // class java/lang/ClassLoader
+     670: aload         5
+     672: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     675: ifne          689
+     678: ldc_w         #388                // class javax/sql/DataSource
+     681: aload         5
+     683: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     686: ifeq          717
+     689: new           #336                // class com/alibaba/fastjson/JSONException
+     692: dup
+     693: new           #149                // class java/lang/StringBuilder
+     696: dup
+     697: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     700: ldc_w         #372                // String autoType is not support.
+     703: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     706: aload_1
+     707: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     710: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     713: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     716: athrow
+     717: aload_2
+     718: ifnull        774
+     721: aload_2
+     722: aload         5
+     724: invokevirtual #296                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+     727: ifeq          733
+     730: aload         5
+     732: areturn
+     733: new           #336                // class com/alibaba/fastjson/JSONException
+     736: dup
+     737: new           #149                // class java/lang/StringBuilder
+     740: dup
+     741: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     744: ldc_w         #385                // String type not match.
+     747: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     750: aload_1
+     751: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     754: ldc_w         #386                // String  ->
+     757: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     760: aload_2
+     761: invokevirtual #241                // Method java/lang/Class.getName:()Ljava/lang/String;
+     764: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     767: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     770: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     773: athrow
+     774: aload         5
+     776: aload         5
+     778: aload_0
+     779: getfield      #315                // Field propertyNamingStrategy:Lcom/alibaba/fastjson/PropertyNamingStrategy;
+     782: invokestatic  #316                // Method com/alibaba/fastjson/util/JavaBeanInfo.build:(Ljava/lang/Class;Ljava/lang/reflect/Type;Lcom/alibaba/fastjson/PropertyNamingStrategy;)Lcom/alibaba/fastjson/util/JavaBeanInfo;
+     785: astore        14
+     787: aload         14
+     789: getfield      #389                // Field com/alibaba/fastjson/util/JavaBeanInfo.creatorConstructor:Ljava/lang/reflect/Constructor;
+     792: ifnull        830
+     795: aload_0
+     796: getfield      #14                 // Field autoTypeSupport:Z
+     799: ifeq          830
+     802: new           #336                // class com/alibaba/fastjson/JSONException
+     805: dup
+     806: new           #149                // class java/lang/StringBuilder
+     809: dup
+     810: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     813: ldc_w         #372                // String autoType is not support.
+     816: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     819: aload_1
+     820: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     823: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     826: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     829: athrow
+     830: getstatic     #390                // Field com/alibaba/fastjson/parser/Feature.SupportAutoType:Lcom/alibaba/fastjson/parser/Feature;
+     833: getfield      #391                // Field com/alibaba/fastjson/parser/Feature.mask:I
+     836: istore        14
+     838: aload_0
+     839: getfield      #14                 // Field autoTypeSupport:Z
+     842: ifne          861
+     845: iload_3
+     846: iload         14
+     848: iand
+     849: ifne          861
+     852: getstatic     #370                // Field com/alibaba/fastjson/JSON.DEFAULT_PARSER_FEATURE:I
+     855: iload         14
+     857: iand
+     858: ifeq          865
+     861: iconst_1
+     862: goto          866
+     865: iconst_0
+     866: istore        15
+     868: iload         15
+     870: ifne          901
+     873: new           #336                // class com/alibaba/fastjson/JSONException
+     876: dup
+     877: new           #149                // class java/lang/StringBuilder
+     880: dup
+     881: invokespecial #338                // Method java/lang/StringBuilder."<init>":()V
+     884: ldc_w         #372                // String autoType is not support.
+     887: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     890: aload_1
+     891: invokevirtual #340                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     894: invokevirtual #341                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     897: invokespecial #373                // Method com/alibaba/fastjson/JSONException."<init>":(Ljava/lang/String;)V
+     900: athrow
+     901: aload         5
+     903: areturn
+
+  public void clearDeserializers();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field deserializers:Lcom/alibaba/fastjson/util/IdentityHashMap;
+       4: invokevirtual #392                // Method com/alibaba/fastjson/util/IdentityHashMap.clear:()V
+       7: aload_0
+       8: invokespecial #113                // Method initDeserializers:()V
+      11: return
+
+  static {};
+    Code:
+       0: ldc           #218                // String fastjson.parser.deny
+       2: invokestatic  #393                // Method com/alibaba/fastjson/util/IOUtils.getStringProperty:(Ljava/lang/String;)Ljava/lang/String;
+       5: astore_0
+       6: aload_0
+       7: invokestatic  #220                // Method splitItemsFormProperty:(Ljava/lang/String;)[Ljava/lang/String;
+      10: putstatic     #114                // Field DENYS:[Ljava/lang/String;
+      13: ldc           #222                // String fastjson.parser.autoTypeSupport
+      15: invokestatic  #393                // Method com/alibaba/fastjson/util/IOUtils.getStringProperty:(Ljava/lang/String;)Ljava/lang/String;
+      18: astore_0
+      19: ldc           #223                // String true
+      21: aload_0
+      22: invokevirtual #224                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      25: putstatic     #13                 // Field AUTO_SUPPORT:Z
+      28: ldc           #221                // String fastjson.parser.autoTypeAccept
+      30: invokestatic  #393                // Method com/alibaba/fastjson/util/IOUtils.getStringProperty:(Ljava/lang/String;)Ljava/lang/String;
+      33: astore_0
+      34: aload_0
+      35: invokestatic  #220                // Method splitItemsFormProperty:(Ljava/lang/String;)[Ljava/lang/String;
+      38: astore_1
+      39: aload_1
+      40: ifnonnull     48
+      43: iconst_0
+      44: anewarray     #146                // class java/lang/String
+      47: astore_1
+      48: aload_1
+      49: putstatic     #100                // Field AUTO_TYPE_ACCEPT_LIST:[Ljava/lang/String;
+      52: new           #217                // class com/alibaba/fastjson/parser/ParserConfig
+      55: dup
+      56: invokespecial #394                // Method "<init>":()V
+      59: putstatic     #1                  // Field global:Lcom/alibaba/fastjson/parser/ParserConfig;
+      62: iconst_0
+      63: putstatic     #246                // Field awtError:Z
+      66: iconst_0
+      67: putstatic     #254                // Field jdk8Error:Z
+      70: return
+}

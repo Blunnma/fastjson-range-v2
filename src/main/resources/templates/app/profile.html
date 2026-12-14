@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Fastjson 商城 · 个人中心</title>
+<th:block th:replace="app/_style :: site"></th:block>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <div class="logo">Fastjson 商城<span>品质好物 · 极速送达</span></div>
+    <div class="search"><input placeholder="搜索商品 / 品牌 / 关键词"><button>搜索</button></div>
+    <div class="toplinks"><a href="/app/shop">首页</a><a href="/app/profile">个人中心</a><a href="/app/profile">购物车</a><a href="/app/login">退出</a></div>
+  </div>
+  <nav class="nav">
+    <a href="/app/shop">首页</a><a href="/app/shop">手机数码</a><a href="/app/shop">电脑办公</a><a href="/app/shop">家用电器</a><a href="/app/shop">服饰鞋包</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="crumb">首页 / 个人中心</div>
+  <div class="account">
+    <aside class="side">
+      <h4>我的账户</h4>
+      <a class="active" href="/app/profile">账户概览</a>
+      <a href="/app/profile">个人资料</a>
+      <a href="/app/profile">收货地址</a>
+      <a href="/app/profile">我的订单</a>
+      <a href="/app/profile">优惠券</a>
+      <a href="/app/profile">安全设置</a>
+    </aside>
+    <div class="panel">
+      <h3>账户信息</h3>
+      <div class="form-row"><label>用户名</label><input class="input" value="demo_user" readonly></div>
+      <div class="form-row"><label>昵称</label><input id="nickname" class="input" value="Demo 用户"></div>
+      <button class="btn-orange" onclick="saveNickname()">保存修改</button>
+      <div id="msgNick" class="msg"></div>
+
+      <h3 style="margin-top:22px">个性化推荐偏好（高级，JSON）</h3>
+      <div style="font-size:12px;color:#999;margin-bottom:8px">用于主题、语言与推荐策略；高级用户可直接编辑 JSON 配置。</div>
+      <textarea id="prefs" class="input mono" rows="6">{
+  "theme": "dark",
+  "lang": "zh-CN"
+}</textarea>
+      <div style="margin-top:10px"><button class="btn-orange" onclick="savePrefs()">保存偏好</button> <button class="btn-ghost" onclick="resetPrefs()">恢复默认</button></div>
+      <div id="msgPrefs" class="msg"></div>
+
+      <h3 style="margin-top:24px">我的订单</h3>
+      <table class="orders">
+        <tr><th>订单号</th><th>商品</th><th>金额</th><th>状态</th></tr>
+        <tr><td>ORD-20261126-01</td><td>智能手机 Pro 256G</td><td>¥4999.00</td><td><span class="tag">待收货</span></td></tr>
+        <tr><td>ORD-20261120-07</td><td>主动降噪无线耳机</td><td>¥899.00</td><td><span class="tag">已完成</span></td></tr>
+      </table>
+      <div class="form-row" style="margin-top:14px"><label>订单查询（JSON 参数）</label><input id="orderParams" class="input mono" value='{"page":1,"size":10}'></div>
+      <button class="btn-ghost" onclick="queryOrder()">查询订单</button>
+      <div id="msgOrder" class="msg"></div>
+    </div>
+  </div>
+</div>
+<div class="footer">Fastjson 商城 · 教学演示站点（仅本机）</div>
+<script>
+function show(id,ok,text){var m=document.getElementById(id);m.className='msg '+(ok?'ok':'err');m.textContent=text;}
+function post(url,raw){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:raw,cache:'no-store'}).then(function(r){return r.json();});}
+function saveNickname(){post('/app/api/profile/save',JSON.stringify({nickname:document.getElementById('nickname').value})).then(function(d){show('msgNick',d.success,'保存成功：'+JSON.stringify(d));}).catch(function(e){show('msgNick',false,'保存失败：'+e.message);});}
+function savePrefs(){post('/app/api/profile/save',document.getElementById('prefs').value).then(function(d){show('msgPrefs',d.success,'已保存：'+JSON.stringify(d));}).catch(function(e){show('msgPrefs',false,'保存失败：'+e.message);});}
+function resetPrefs(){document.getElementById('prefs').value='{\n  "theme": "light",\n  "lang": "zh-CN"\n}';show('msgPrefs',true,'已恢复默认偏好');}
+function queryOrder(){post('/app/api/order/query',document.getElementById('orderParams').value).then(function(d){show('msgOrder',d.success,'查询结果：'+JSON.stringify(d));}).catch(function(e){show('msgOrder',false,'查询失败：'+e.message);});}
+(function(){
+  var m=/[?&]focus=([^&]+)/.exec(location.search);
+  if(!m)return;
+  var id=decodeURIComponent(m[1]);
+  var el=document.getElementById(id);
+  if(!el)return;
+  setTimeout(function(){
+    el.scrollIntoView({block:'center'});
+    el.style.outline='3px solid #ff5a1f';
+    el.style.outlineOffset='3px';
+    try{el.focus();}catch(e){}
+    setTimeout(function(){el.style.outline='';},2600);
+  },200);
+})();
+</script>
+<script src="/app/theme.js"></script>
+</body>
+</html>

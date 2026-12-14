@@ -1,0 +1,25 @@
+{
+  "@type": "java.lang.AutoCloseable",
+  "@type": "com.mysql.cj.jdbc.ha.ReplicationMySQLConnection",
+  "proxy": {
+    "@type": "com.mysql.cj.jdbc.ha.LoadBalancedConnectionProxy",
+    "connectionUrl": {
+      "@type": "com.mysql.cj.conf.url.ReplicationConnectionUrl",
+      "masters": [
+        {
+          "host": "127.0.0.1"
+        }
+      ],
+      "slaves": [],
+      "properties": {
+        "host": "127.0.0.1",
+        "user": "mysql_cc6_write",
+        "dbname": "dbname",
+        "password": "pass",
+        "queryInterceptors": "com.mysql.cj.jdbc.interceptors.ServerStatusDiffInterceptor",
+        "autoDeserialize": "true",
+        "allowLoadLocalInfile": "true"
+      }
+    }
+  }
+}

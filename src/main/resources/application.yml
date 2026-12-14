@@ -1,0 +1,119 @@
+# =====================================================================
+#  FastJSON 靶场配置
+#  安全约束：本靶场故意包含反序列化/RCE/文件写入等危险能力，
+#  只能在本机（127.0.0.1）隔离环境运行，禁止监听 0.0.0.0 或暴露公网。
+# =====================================================================
+server:
+  port: 7070
+  # 仅监听本机回环地址；如需局域网演示请显式评估风险后再改，并加访问控制。
+  address: 127.0.0.1
+  # 优雅停机，配合进程内子服务（fake MySQL / JSONType 探针）回收
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+  tomcat:
+    accesslog:
+      enabled: ${FASTJSON_ACCESSLOG:false}
+
+spring:
+  application:
+    name: fastjson-rangefield
+  # 控制器统一使用 @RequestBody String 手工解析 JSON，Jackson 不参与；
+  # 旧配置 spring.jackson.enabled 并非有效属性，已移除。
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+logging:
+  level:
+    com.vuln: DEBUG
+    com.alibaba.fastjson: DEBUG
+
+runtime:
+  enabled: ${FASTJSON_RUNTIME_ENABLED:true}
+  # 默认取当前工作目录（在工程根目录 spring-boot:run / java -jar 即可）。
+  # 全程使用该值统一解析项目根路径，禁止各 Controller 裸用 Paths.get("")。
+  projectDir: ${FASTJSON_RUNTIME_PROJECT_DIR:.}
+  maven: ${FASTJSON_RUNTIME_MAVEN:mvn}
+  mavenRepo: ${FASTJSON_RUNTIME_MAVEN_REPO:poc-temp/maven-repo}
+  port: ${server.port}
+  # 已去除运行时“切换口令”：靶场仅监听 127.0.0.1，切换接口只由 runtime.enabled 控制。
+  # 外部工具路径（本机默认值，可用环境变量覆盖）
+  ysoserialJar: ${FASTJSON_YSOSERIAL_JAR:<TOOL_DIR>/YsoGUI/ysoserial-0.0.6-SNAPSHOT-all.jar}
+  # Burp 代理地址，用于 /api/tools/send-request 的代理转发
+  burpProxy: ${FASTJSON_BURP_PROXY:127.0.0.1:8080}
+  # JSP 落地/编译执行开关（lab 特性，默认开启；关闭后 /jsp-* 不再挂载）
+  jspEnabled: ${FASTJSON_LAB_JSP_ENABLED:true}
+  jdks:
+    - id: jdk8
+      label: JDK8
+      major: 8
+      javaHome: ${FASTJSON_JAVA8_HOME:<JDK8_HOME>}
+    - id: jdk11
+      label: JDK11
+      major: 11
+      javaHome: ${FASTJSON_JAVA11_HOME:<JDK11_HOME>}
+    - id: jdk17
+      label: JDK17
+      major: 17
+      javaHome: ${FASTJSON_JAVA17_HOME:<JDK17_HOME>}
+  fastjsonVersions:
+    - version: 1.2.24
+      label: Fastjson 1.2.24
+    - version: 1.2.47
+      label: Fastjson 1.2.47
+    - version: 1.2.68
+      label: Fastjson 1.2.68
+    - version: 1.2.80
+      label: Fastjson 1.2.80
+    - version: 1.2.83
+      label: Fastjson 1.2.83
+  commonsIoVersions:
+    - version: 2.6
+      label: Commons-IO 2.6（2.0-2.6 写文件链）
+    - version: 2.8.0
+      label: Commons-IO 2.8.0（2.7-2.8 写文件链）
+  mysqlVersions:
+    - version: 5.1.47
+      label: MySQL Connector 5.1.47（5.1.11-5.1.48 通用链）
+    - version: 5.1.40
+      label: MySQL Connector 5.1.40（detectCustomCollations）
+    - version: 6.0.3
+      label: MySQL Connector 6.0.3（com.mysql.cj / statementInterceptors）
+    - version: 8.0.19
+      label: MySQL Connector 8.0.19（queryInterceptors）
+
+# =====================================================================
+#  多租户 / 验证产物生命周期（清理 + 会话隔离）
+#  每个浏览器会话（lab_sid 签名 cookie）= 一个租户；
+#  所有产物落在 {storageRoot}/sessions/{sid}/runs/{rid}/，按 TTL/配额自动清理。
+# =====================================================================
+lab:
+  # 留空则使用 <runtime.projectDir>/poc-temp；Ubuntu 可设 /var/lib/fastjson-lab
+  storageRoot: ${LAB_STORAGE_ROOT:}
+  # 单次 run 完成后保留分钟数，到期由后台清扫
+  runTtlMinutes: ${LAB_RUN_TTL_MINUTES:30}
+  # 每会话最多 run 数 / 最大占用 MB
+  maxRunsPerSession: ${LAB_MAX_RUNS_PER_SESSION:20}
+  maxSessionBytesMb: ${LAB_MAX_SESSION_BYTES_MB:200}
+  # 全局最大占用 MB（超出按最旧淘汰）
+  maxTotalBytesMb: ${LAB_MAX_TOTAL_BYTES_MB:2048}
+  # 后台清理扫描间隔（毫秒）
+  sweepIntervalMs: ${LAB_SWEEP_INTERVAL_MS:300000}
+  # payload/helper 回连基地址，留空= http://127.0.0.1:{server.port}
+  callbackBase: ${LAB_CALLBACK_BASE:}
+  # 会话 cookie 签名密钥，留空=启动随机（重启后旧会话失效，仅影响隔离不影像功能）
+  sessionSecret: ${LAB_SESSION_SECRET:}
+  # 应用模式：range=纯靶场（无工具箱）/ toolbox=纯工具箱 / full=合一（默认）
+  mode: ${LAB_MODE:range}
+  # 靶场版本标识（每版本一镜像时用于版本信息与镜像标签，如 1.2.47）
+  rangeVersion: ${LAB_RANGE_VERSION:2.0.16}
+  # 构建时间（镜像构建时注入，用于版本信息展示）
+  buildTime: ${LAB_BUILD_TIME:}
+  # 业务演示应用独立 origin（便于 Burp 只抓业务流量；留空则同源 /app）
+  businessBase: ${LAB_BUSINESS_BASE:}

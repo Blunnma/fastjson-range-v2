@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Fastjson 商城 · 会员登录</title>
+<th:block th:replace="app/_style :: site"></th:block>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <div class="logo">Fastjson 商城<span>品质好物 · 极速送达</span></div>
+    <div class="search"><input placeholder="搜索商品 / 品牌 / 关键词"><button>搜索</button></div>
+    <div class="toplinks"><a href="/app/shop">首页</a><a href="/app/login">登录</a><a href="/app/profile">个人中心</a></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="login-wrap">
+    <h2>欢迎登录 Fastjson 商城</h2>
+    <div class="tabsline"><span class="active">账号登录</span><span>短信登录</span><span>扫码登录</span></div>
+    <div class="form-row"><label>手机号 / 用户名</label><input id="username" class="input" value="demo_user"></div>
+    <div class="form-row"><label>密码</label><input id="password" class="input" type="password" value="demo_pass"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888;margin-bottom:12px">
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked> 记住我</label>
+      <a href="#" style="color:#ff5a1f">忘记密码？</a>
+    </div>
+    <button class="btn-orange" style="width:100%" onclick="doLogin()">登 录</button>
+    <div id="msg" class="msg"></div>
+    <div class="login-hint">登录即代表同意《用户协议》《隐私政策》。新用户可 <a href="/app/login" style="color:#ff5a1f">立即注册</a>。</div>
+  </div>
+</div>
+<div class="footer">Fastjson 商城 · 教学演示站点（仅本机）</div>
+<script>
+function doLogin(){
+  var body={username:document.getElementById('username').value,password:document.getElementById('password').value};
+  fetch('/app/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+   .then(function(r){return r.json();}).then(function(d){
+     var m=document.getElementById('msg');m.className='msg '+(d.success?'ok':'err');
+     m.textContent=d.success?('登录成功，欢迎 '+d.user+'，正在跳转…'):('登录失败：'+(d.message||d.error||''));
+     if(d.success){setTimeout(function(){location.href='/app/profile';},700);}
+   }).catch(function(e){var m=document.getElementById('msg');m.className='msg err';m.textContent='网络异常：'+e.message;});
+}
+</script>
+<script src="/app/theme.js"></script>
+</body>
+</html>

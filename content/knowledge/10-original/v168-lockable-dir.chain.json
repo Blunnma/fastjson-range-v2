@@ -1,0 +1,52 @@
+{
+  "entry": "JSON.parse",
+  "sink": "LockableFileWriter -> mkdirs",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "请求体可控。",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "LockableFileWriter 创建目录",
+      "className": "org.apache.commons.io.output.LockableFileWriter",
+      "method": "<init>",
+      "desc": "lockDir 不存在时创建目录。",
+      "params": [
+        {
+          "name": "lockDir",
+          "value": "目录路径",
+          "desc": "待创建目录"
+        }
+      ],
+      "code": "new LockableFileWriter(file, \"UTF-8\", true, lockDir);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "目录创建副作用",
+      "className": "java.io.File",
+      "method": "mkdirs",
+      "desc": "创建锁定目录。",
+      "params": [],
+      "code": "file.mkdirs();",
+      "next": []
+    }
+  ]
+}

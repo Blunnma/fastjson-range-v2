@@ -1,0 +1,9 @@
+{
+  "@type": "java.lang.AutoCloseable",
+  "@type": "com.mysql.cj.jdbc.ha.LoadBalancedMySQLConnection",
+  "proxy": {
+    "connectionString": {
+      "url": "jdbc:mysql://127.0.0.1:3306/test?allowLoadLocalInfile=true&autoDeserialize=true&statementInterceptors=com.mysql.cj.jdbc.interceptors.ServerStatusDiffInterceptor&user=mysql_cc6_write&password=pass"
+    }
+  }
+}

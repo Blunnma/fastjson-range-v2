@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.1.6.RELEASE</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.vuln</groupId>
+    <artifactId>fastjson-rangefield</artifactId>
+    <version>2.0.16</version>
+    <name>fastjson-rangefield</name>
+    <description>FastJSON Full-Version Testing Range</description>
+
+    <properties>
+        <java.version>1.8</java.version>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <!-- 源文件统一 UTF-8，避免中文注释乱码 / 跨平台编译差异 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Change this to switch FastJSON version: 1.2.24 / 1.2.47 / 1.2.68 / 1.2.83 -->
+        <fastjson.version>1.2.47</fastjson.version>
+        <tomcat.version>8.5.42</tomcat.version>
+        <bcel.version>6.5.0</bcel.version>
+        <c3p0.version>0.9.5.4</c3p0.version>
+        <mysql.version>5.1.47</mysql.version>
+        <mybatis.version>3.5.5</mybatis.version>
+        <groovy.version>3.0.9</groovy.version>
+        <aspectj.version>1.9.5</aspectj.version>
+        <commons.io.version>2.6</commons.io.version>
+        <commons.collections.version>3.2.1</commons.collections.version>
+        <commons.configuration.version>1.10</commons.configuration.version>
+        <commons.configuration2.version>2.8.0</commons.configuration2.version>
+        <shiro.version>1.5.2</shiro.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ===== SPRING BOOT ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-jasper</artifactId>
+        </dependency>
+
+        <!-- ===== FASTJSON (swappable version) ===== -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>${fastjson.version}</version>
+        </dependency>
+
+        <!-- ===== CLASSLOADER CONDITION: @JSONType remote class-load lab ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-loader</artifactId>
+        </dependency>
+
+        <!-- ===== GADGET: BCEL ===== -->
+        <!-- JDK8 has built-in com.sun.org.apache.bcel.internal.* -->
+        <!-- Uncomment for JDK11+:
+        <dependency>
+            <groupId>org.apache.bcel</groupId>
+            <artifactId>bcel</artifactId>
+            <version>${bcel.version}</version>
+        </dependency>
+        -->
+
+        <!-- ===== GADGET: Tomcat DBCP (BCEL chain) ===== -->
+        <dependency>
+            <groupId>org.apache.tomcat</groupId>
+            <artifactId>tomcat-dbcp</artifactId>
+            <version>${tomcat.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: Commons-IO (file R/W chain) ===== -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>${commons.io.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-codec</groupId>
+            <artifactId>commons-codec</artifactId>
+        </dependency>
+
+        <!-- ===== GADGET: Commons-Collections (C3P0 chain) ===== -->
+        <dependency>
+            <groupId>commons-collections</groupId>
+            <artifactId>commons-collections</artifactId>
+            <version>${commons.collections.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: Commons Configuration 1.x (<=1.2.60 JNDIConfiguration) ===== -->
+        <dependency>
+            <groupId>commons-configuration</groupId>
+            <artifactId>commons-configuration</artifactId>
+            <version>${commons.configuration.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: Commons Configuration 2.x (<=1.2.61 JNDIConfiguration) ===== -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-configuration2</artifactId>
+            <version>${commons.configuration2.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: Shiro JNDI (<=1.2.67) ===== -->
+        <dependency>
+            <groupId>org.apache.shiro</groupId>
+            <artifactId>shiro-core</artifactId>
+            <version>${shiro.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: C3P0 (second deserialization) ===== -->
+        <dependency>
+            <groupId>com.mchange</groupId>
+            <artifactId>c3p0</artifactId>
+            <version>${c3p0.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: MySQL JDBC (Jdbc deserialization) ===== -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>${mysql.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: MyBatis (BCEL with MyBatis chain) ===== -->
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <version>${mybatis.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: Groovy (1.2.80 RCE) ===== -->
+        <dependency>
+            <groupId>org.codehaus.groovy</groupId>
+            <artifactId>groovy</artifactId>
+            <version>${groovy.version}</version>
+        </dependency>
+
+        <!-- ===== GADGET: AspectJ (1.2.80 file read) ===== -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjtools</artifactId>
+            <version>${aspectj.version}</version>
+        </dependency>
+
+        <!-- ===== TEST ===== -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <!--
+                  autoType 的开关由代码在每次解析时用「本次请求独立的 ParserConfig」控制，
+                  不再依赖 jvmArguments（此参数只在 spring-boot:run 的 fork 进程生效，
+                  java -jar 直接运行时并不生效，容易造成误导）。
+                -->
+                <configuration>
+                    <fork>true</fork>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

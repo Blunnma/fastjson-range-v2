@@ -1,0 +1,77 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "MySQL 客户端反序列化服务端数据 -> CC 链",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "可控 JSON 指定 JDBC 连接参数。",
+      "params": [],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "实例化 JDBC4Connection",
+      "className": "com.mysql.jdbc.JDBC4Connection",
+      "method": "connect",
+      "desc": "连接 fake MySQL 服务端。",
+      "params": [
+        {
+          "name": "hostToConnectTo",
+          "value": "127.0.0.1",
+          "desc": "fake server"
+        },
+        {
+          "name": "statementInterceptors",
+          "value": "ServerStatusDiffInterceptor",
+          "desc": "拦截器触发读取"
+        }
+      ],
+      "code": "JDBC4Connection c = new JDBC4Connection(...);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 4,
+      "type": "trigger",
+      "title": "读取服务端序列化数据",
+      "className": "com.mysql.jdbc.interceptors.ServerStatusDiffInterceptor",
+      "method": "preProcess",
+      "desc": "服务端返回 ResultSet / 自定义数据时进入读取。",
+      "params": [
+        {
+          "name": "autoDeserialize",
+          "value": "true",
+          "desc": "允许反序列化"
+        }
+      ],
+      "code": "// ServerStatusDiffInterceptor 触发结果集读取",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "反序列化 CC gadget",
+      "className": "com.mysql.jdbc.ResultSetImpl",
+      "method": "getObject",
+      "desc": "读取自动反序列化，触发 CC 链执行。",
+      "params": [],
+      "code": "readObject(...) -> InvokerTransformer -> Runtime.exec",
+      "next": []
+    }
+  ]
+}

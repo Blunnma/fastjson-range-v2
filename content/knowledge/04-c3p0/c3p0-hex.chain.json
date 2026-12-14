@@ -1,0 +1,66 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "C3P0 反序列化 -> CC 链执行",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "请求体可控。",
+      "params": [],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "缓存 WrapperConnectionPoolDataSource",
+      "className": "java.lang.Class",
+      "method": "forName",
+      "desc": "缓存 C3P0 类绕过黑名单。",
+      "params": [],
+      "code": "Class.forName(\"com.mchange.v2.c3p0.WrapperConnectionPoolDataSource\");",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "设置 userOverridesAsString",
+      "className": "com.mchange.v2.c3p0.WrapperConnectionPoolDataSource",
+      "method": "setUserOverridesAsString",
+      "desc": "值以 HexAsciiSerializedMap: 开头，触发二次反序列化。",
+      "params": [
+        {
+          "name": "userOverridesAsString",
+          "value": "HexAsciiSerializedMap:...",
+          "desc": "序列化 payload"
+        }
+      ],
+      "code": "public void setUserOverridesAsString(String s) {\n    // 解析 HexAsciiSerializedMap 并反序列化\n}",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "commons-collections 反序列化执行",
+      "className": "org.apache.commons.collections.functors.InvokerTransformer",
+      "method": "transform",
+      "desc": "CC 链在反序列化时调用 Runtime.exec。",
+      "params": [],
+      "code": "InvokerTransformer t = new InvokerTransformer(\"exec\", ...);",
+      "next": []
+    }
+  ]
+}

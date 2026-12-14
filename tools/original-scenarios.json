@@ -1,0 +1,626 @@
+﻿[
+  {
+    "idx": 1,
+    "group": "鉴别 FastJSON",
+    "id": "detect-err",
+    "label": "报错探FastJson",
+    "title": "报错探测是否存在 FastJSON（知识库报错法）",
+    "ep": "/api/login",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "来源",
+        "value": "Fastjson全版本检测及利用-Poc.md / 利用报错"
+      },
+      {
+        "label": "方式",
+        "value": "异常回显"
+      },
+      {
+        "label": "默认端点",
+        "value": "/api/login"
+      }
+    ]
+  },
+  {
+    "idx": 2,
+    "group": "FastJSON 版本检测",
+    "id": "detect-autoCloseable",
+    "label": "AutoCloseable 探版本",
+    "title": "AutoCloseable 畸形 JSON 报错探测 FastJSON 版本号",
+    "ep": "/api/raw",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "适用",
+        "value": "所有版本"
+      },
+      {
+        "label": "方式",
+        "value": "畸形 JSON 报错回显"
+      }
+    ]
+  },
+  {
+    "idx": 3,
+    "group": "FastJSON 版本检测",
+    "id": "detect-dnslog",
+    "label": "Dnslog 探版本",
+    "title": "DNSLOG 版本探测矩阵（对照知识库）",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "来源",
+        "value": "Fastjson全版本检测及利用-Poc.md / Dnslog"
+      },
+      {
+        "label": "判断方式",
+        "value": "不同前缀 DNS 命中矩阵"
+      },
+      {
+        "label": "当前实测",
+        "value": "1.2.68 命中 <=1.2.68 组"
+      }
+    ]
+  },
+  {
+    "idx": 4,
+    "group": "依赖探测 (Classpath 枚举)",
+    "id": "dep-detect",
+    "label": "依赖探测",
+    "title": "依赖探测 / Classpath 枚举",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "探测方式",
+        "value": "单类检测 / 常用依赖批量枚举"
+      },
+      {
+        "label": "判断",
+        "value": "exists=true 或 parsedType=java.lang.Class"
+      }
+    ]
+  },
+  {
+    "idx": 5,
+    "group": "FastJSON <=1.2.24 经典漏洞",
+    "id": "v124-jndi",
+    "label": "JNDI注入",
+    "title": "JdbcRowSetImpl JNDI 注入",
+    "ep": "/api/jndi",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.24"
+      },
+      {
+        "label": "JDK",
+        "value": "<=8u191"
+      },
+      {
+        "label": "需",
+        "value": "LDAP/RMI 服务端"
+      }
+    ]
+  },
+  {
+    "idx": 6,
+    "group": "FastJSON <=1.2.24 经典漏洞",
+    "id": "v124-bcel",
+    "label": "BCEL RCE",
+    "title": "BCEL ClassLoader RCE",
+    "ep": "/api/bcel",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.24"
+      },
+      {
+        "label": "依赖",
+        "value": "tomcat-dbcp"
+      },
+      {
+        "label": "工具",
+        "value": "BCEL 编码器"
+      }
+    ]
+  },
+  {
+    "idx": 7,
+    "group": "FastJSON <=1.2.24 经典漏洞",
+    "id": "v124-templates",
+    "label": "TemplatesImpl RCE",
+    "title": "TemplatesImpl 加载字节码",
+    "ep": "/api/templates",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.24"
+      },
+      {
+        "label": "限制",
+        "value": "需 SupportNonPublicField"
+      },
+      {
+        "label": "优势",
+        "value": "不出网可用"
+      }
+    ]
+  },
+  {
+    "idx": 8,
+    "group": "FastJSON <=1.2.47 缓存绕过",
+    "id": "v147-jndi",
+    "label": "JNDI+Class绕过",
+    "title": "JNDI + Class 缓存绕过",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.47"
+      },
+      {
+        "label": "特性",
+        "value": "无需 autoType"
+      },
+      {
+        "label": "需",
+        "value": "LDAP/RMI 服务端"
+      }
+    ]
+  },
+  {
+    "idx": 9,
+    "group": "FastJSON <=1.2.47 缓存绕过",
+    "id": "v147-bcel",
+    "label": "BCEL+Class绕过",
+    "title": "BCEL + Class 缓存绕过 (1.2.36~1.2.47)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.36~1.2.47"
+      },
+      {
+        "label": "依赖",
+        "value": "tomcat-dbcp"
+      }
+    ]
+  },
+  {
+    "idx": 10,
+    "group": "FastJSON <=1.2.47 缓存绕过",
+    "id": "v147-mybatis",
+    "label": "Mybatis+BCEL",
+    "title": "MyBatis + BCEL (1.2.31~1.2.47)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.31~1.2.47"
+      },
+      {
+        "label": "依赖",
+        "value": "mybatis"
+      }
+    ]
+  },
+  {
+    "idx": 11,
+    "group": "FastJSON <=1.2.47 缓存绕过",
+    "id": "v147-c3p0",
+    "label": "C3P0二次反序列化",
+    "title": "C3P0 二次反序列化（通杀 <=1.2.47）",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.47"
+      },
+      {
+        "label": "依赖",
+        "value": "c3p0 + commons-collections"
+      },
+      {
+        "label": "优点",
+        "value": "不出网"
+      }
+    ]
+  },
+  {
+    "idx": 12,
+    "group": "FastJSON 1.2.60~1.2.67 特定链",
+    "id": "v160-commons-config-jndi",
+    "label": "1.2.60 JNDIConfiguration",
+    "title": "Commons-Configuration 1.x JNDIConfiguration (<=1.2.60)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.60"
+      },
+      {
+        "label": "依赖",
+        "value": "commons-configuration:1.10"
+      },
+      {
+        "label": "方式",
+        "value": "JNDI"
+      }
+    ]
+  },
+  {
+    "idx": 13,
+    "group": "FastJSON 1.2.60~1.2.67 特定链",
+    "id": "v161-commons-config2-jndi",
+    "label": "1.2.61 JNDIConfiguration2",
+    "title": "Commons-Configuration2 JNDIConfiguration (<=1.2.61)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.61"
+      },
+      {
+        "label": "依赖",
+        "value": "commons-configuration2:2.8.0"
+      },
+      {
+        "label": "方式",
+        "value": "JNDI"
+      }
+    ]
+  },
+  {
+    "idx": 14,
+    "group": "FastJSON 1.2.60~1.2.67 特定链",
+    "id": "v167-shiro-jndi",
+    "label": "1.2.67 Shiro JNDI",
+    "title": "Shiro JndiObjectFactory (<=1.2.67)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.67"
+      },
+      {
+        "label": "依赖",
+        "value": "shiro-core"
+      },
+      {
+        "label": "方式",
+        "value": "JNDI"
+      }
+    ]
+  },
+  {
+    "idx": 15,
+    "group": "FastJSON 1.2.60~1.2.67 特定链",
+    "id": "v136-regex-dos",
+    "label": "1.2.36~1.2.62 DoS",
+    "title": "正则 JSONPath 拒绝服务探测 (1.2.36~1.2.62)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.36~1.2.62"
+      },
+      {
+        "label": "条件",
+        "value": "无额外依赖"
+      },
+      {
+        "label": "风险",
+        "value": "DoS"
+      }
+    ]
+  },
+  {
+    "idx": 16,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-readfile",
+    "label": "读文件(报错)",
+    "title": "Commons-IO 读文件 — 报错盲注",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.68"
+      },
+      {
+        "label": "依赖",
+        "value": "commons-io"
+      },
+      {
+        "label": "方式",
+        "value": "bool盲注"
+      }
+    ]
+  },
+  {
+    "idx": 17,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-readfile-dns",
+    "label": "读文件(DNSLOG)",
+    "title": "Commons-IO 读文件 — DNSLOG 外带（仅首字节验证）",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "限制",
+        "value": "仅首字节/单字节验证"
+      },
+      {
+        "label": "不支持",
+        "value": "完整文件读取"
+      },
+      {
+        "label": "依赖",
+        "value": "commons-io"
+      }
+    ]
+  },
+  {
+    "idx": 18,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-write-jdk11",
+    "label": "JDK11写文件",
+    "title": "JDK11 写文件（MarshalOutputStream，无额外依赖）",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "影响范围",
+        "value": "1.2.57~1.2.68（知识库）"
+      },
+      {
+        "label": "JDK",
+        "value": "11"
+      },
+      {
+        "label": "依赖",
+        "value": "无额外依赖"
+      },
+      {
+        "label": "靶场验证",
+        "value": "1.2.68 / JDK11 已通过"
+      }
+    ]
+  },
+  {
+    "idx": 19,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-write-jdk8",
+    "label": "JDK8写JSP",
+    "title": "JDK8 写 JSP（Commons-IO 链，无害 marker）",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.37~1.2.68（47/68实测可用）"
+      },
+      {
+        "label": "JDK",
+        "value": "8"
+      },
+      {
+        "label": "目标",
+        "value": "/jsp-safe/hello.jsp"
+      }
+    ]
+  },
+  {
+    "idx": 20,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-lockable-dir",
+    "label": "创建目录",
+    "title": "LockableFileWriter 创建目录",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.68 实测"
+      },
+      {
+        "label": "JDK",
+        "value": "8"
+      },
+      {
+        "label": "目标",
+        "value": "/jsp-safe/hello.jsp"
+      }
+    ]
+  },
+  {
+    "idx": 21,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-write-jsp",
+    "label": "JSP条件说明",
+    "title": "写入 JSP 文件",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "<=1.2.68"
+      },
+      {
+        "label": "路径",
+        "value": "需知道 Tomcat 路径"
+      },
+      {
+        "label": "优点",
+        "value": "不出网"
+      }
+    ]
+  },
+  {
+    "idx": 22,
+    "group": "FastJSON <=1.2.68 文件读写",
+    "id": "v168-mysql",
+    "label": "MySQL JDBC RCE",
+    "title": "MySQL JDBC 反序列化 RCE (5.1.11~5.1.48)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.47~1.2.83（47实测可用）"
+      },
+      {
+        "label": "依赖",
+        "value": "mysql-connector-java 5.1.47"
+      },
+      {
+        "label": "需",
+        "value": "内置 Fake MySQL Server"
+      }
+    ]
+  },
+  {
+    "idx": 23,
+    "group": "FastJSON <=1.2.83 高版本利用",
+    "id": "v180-groovy",
+    "label": "Groovy RCE",
+    "title": "Groovy RCE (1.2.76~1.2.83)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.76~1.2.83"
+      },
+      {
+        "label": "依赖",
+        "value": "groovy"
+      },
+      {
+        "label": "需",
+        "value": "HTTP 服务托管恶意类"
+      }
+    ]
+  },
+  {
+    "idx": 24,
+    "group": "FastJSON <=1.2.83 高版本利用",
+    "id": "v183-jsontype",
+    "label": "1.2.83 JSONType 类加载",
+    "title": "Fastjson 1.2.83 @JSONType typed-bind 远程类加载 / SSRF 复现",
+    "ep": "/api/jsontype-bound",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "Fastjson",
+        "value": "1.2.66~1.2.83"
+      },
+      {
+        "label": "推荐环境",
+        "value": "JDK8 + Spring Boot LaunchedURLClassLoader"
+      },
+      {
+        "label": "入口",
+        "value": "typed-bind / autoType OFF"
+      },
+      {
+        "label": "JDK9+",
+        "value": "主要验证 SSRF/远程资源探测"
+      }
+    ]
+  },
+  {
+    "idx": 25,
+    "group": "FastJSON <=1.2.83 高版本利用",
+    "id": "v180-aspectj",
+    "label": "Aspectj 读文件",
+    "title": "Aspectj 读文件 (1.2.68~1.2.80)",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "版本",
+        "value": "1.2.68~1.2.80"
+      },
+      {
+        "label": "依赖",
+        "value": "aspectjtools"
+      },
+      {
+        "label": "方式",
+        "value": "报错回显"
+      }
+    ]
+  },
+  {
+    "idx": 26,
+    "group": "WAF 绕过技巧",
+    "id": "waf-unicode",
+    "label": "Unicode/Hex 编码",
+    "title": "Unicode/Hex 编码绕过",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "适用",
+        "value": "所有版本"
+      },
+      {
+        "label": "方式",
+        "value": "Unicode 编码"
+      }
+    ]
+  },
+  {
+    "idx": 27,
+    "group": "WAF 绕过技巧",
+    "id": "waf-underscore",
+    "label": "_和-绕过",
+    "title": "_ 和 - 绕过",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "适用",
+        "value": "1.2.36+"
+      },
+      {
+        "label": "方式",
+        "value": "字符替换"
+      }
+    ]
+  },
+  {
+    "idx": 28,
+    "group": "WAF 绕过技巧",
+    "id": "waf-padding",
+    "label": "字符填充",
+    "title": "字符填充绕过",
+    "ep": "/api/parse",
+    "hasPayload": true,
+    "meta": [
+      {
+        "label": "适用",
+        "value": "所有版本"
+      },
+      {
+        "label": "方式",
+        "value": "大数据包"
+      }
+    ]
+  }
+]

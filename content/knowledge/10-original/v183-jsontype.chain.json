@@ -1,0 +1,46 @@
+{
+  "entry": "JSON.parseObject(..., JsonTypeBoundDto.class)",
+  "sink": "defaultClassLoader 远程资源探测",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "typed-bind 入口",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "按目标类型解析，autoType 关闭。",
+      "params": [],
+      "code": "JSON.parseObject(body, JsonTypeBoundDto.class);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "defaultClassLoader 资源探测",
+      "className": "com.alibaba.fastjson.parser.ParserConfig",
+      "method": "checkAutoType",
+      "desc": "通过 defaultClassLoader 探测 jar:http 资源。",
+      "params": [],
+      "code": "classLoader.getResource(typeName);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "远程类加载/SSRF",
+      "className": "java.net.URLClassLoader",
+      "method": "loadClass",
+      "desc": "JDK8 下可继续远程类加载；JDK9+ 主要观察 HTTP 探测。",
+      "params": [],
+      "code": "loadClass(typeName);",
+      "next": []
+    }
+  ]
+}

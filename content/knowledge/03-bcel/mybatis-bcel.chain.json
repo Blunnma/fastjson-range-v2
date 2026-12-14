@@ -1,0 +1,66 @@
+{
+  "entry": "JSON.parse x2",
+  "sink": "BCEL defineClass -> 执行",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "两段请求进入 parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "第一次缓存类，第二次触发。",
+      "params": [],
+      "code": "JSON.parse(text1); JSON.parse(text2);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "缓存 ClassLoader 与 DataSource",
+      "className": "java.lang.Class",
+      "method": "forName",
+      "desc": "把两个关键类写入 mappings。",
+      "params": [],
+      "code": "Class.forName(\"org.apache.ibatis.datasource.unpooled.UnpooledDataSource\");",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "设置 driver 为 $$BCEL$$",
+      "className": "org.apache.ibatis.datasource.unpooled.UnpooledDataSource",
+      "method": "setDriver",
+      "desc": "driver 字符串交给 BCEL ClassLoader 解码。",
+      "params": [
+        {
+          "name": "driver",
+          "value": "$$BCEL$$...",
+          "desc": "恶意类"
+        }
+      ],
+      "code": "dataSource.setDriver(\"$$BCEL$$...\");",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "getConnection 触发加载",
+      "className": "org.apache.ibatis.datasource.unpooled.UnpooledDataSource",
+      "method": "getConnection",
+      "desc": "获取连接时加载 driver 类，执行静态块。",
+      "params": [],
+      "code": "public Connection getConnection() { return doGetConnection(); }",
+      "next": []
+    }
+  ]
+}

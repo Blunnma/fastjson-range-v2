@@ -1,0 +1,13 @@
+{
+  "@type": "org.apache.commons.io.output.WriterOutputStream",
+  "writer": {
+    "@type": "org.apache.commons.io.output.LockableFileWriter",
+    "file": "${PROJECT_DIR}/poc-temp/write/v168-lockable-existing.txt",
+    "encoding": "UTF-8",
+    "append": true,
+    "lockDir": "${PROJECT_DIR}/poc-temp/write/lockable-created-dir"
+  },
+  "charset": "UTF-8",
+  "bufferSize": 8193,
+  "writeImmediately": true
+}

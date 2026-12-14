@@ -1,0 +1,97 @@
+# =====================================================================
+#  FastJSON 靶场 —— 外部配置（Windows VM <LAB_HOST_2> 专用）
+#
+#  用法：把本文件放到 <LAB_DIR>\application.yml（与 fastjson-rangefield-2.0.16-thin.jar 同级），
+#        然后在该目录下启动 java。Spring Boot 会优先读取工作目录下的 application.yml，
+#        覆盖 jar 内置的 BOOT-INF/classes/application.yml，无需重新打包。
+#
+#  启动示例（在 <LAB_DIR> 下）：
+#    java -cp "fastjson-rangefield-2.0.16-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" ^
+#         org.springframework.boot.loader.PropertiesLauncher
+#
+#  注意：本文件里的 runtime.jdks 是「整体替换」——jar 内置的 jdk8/jdk11/jdk17 列表会被
+#        这里的三项完全覆盖（Spring Boot 对 list 不做合并）。VM 只装了 JDK8，
+#        所以 jdk11/jdk17 保留占位、available 会是 false，等装了再改路径即可。
+# =====================================================================
+
+server:
+  port: 7080
+  # 需要从宿主机/局域网访问，必须监听 0.0.0.0
+  address: 0.0.0.0
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+logging:
+  level:
+    com.vuln: DEBUG
+    com.alibaba.fastjson: DEBUG
+
+runtime:
+  enabled: true
+  # 项目根目录 = <LAB_DIR>（jar、libs、content、poc-temp 都在这里）
+  projectDir: <LAB_DIR>
+  maven: mvn
+  mavenRepo: <LAB_DIR>/poc-temp/maven-repo
+  port: ${server.port}
+  jspEnabled: true
+
+  # ---- JDK 列表：按 VM 实际安装路径填写 ----
+  jdks:
+    - id: jdk8
+      label: JDK8
+      major: 8
+      # VM 实际路径（不是开发机的 <JDK8_HOME>）
+      javaHome: <JDK8_HOME>
+    - id: jdk11
+      label: JDK11
+      major: 11
+      # VM 实际路径：<JDK11_HOME>
+      javaHome: <JDK11_HOME>
+    - id: jdk17
+      label: JDK17
+      major: 17
+      javaHome: <JDK17_HOME>
+
+  # ---- 版本维度：与 jar 内置一致，保持 5 × 2 × 4 = 40 组合 ----
+  fastjsonVersions:
+    - version: 1.2.24
+      label: Fastjson 1.2.24
+    - version: 1.2.47
+      label: Fastjson 1.2.47
+    - version: 1.2.68
+      label: Fastjson 1.2.68
+    - version: 1.2.80
+      label: Fastjson 1.2.80
+    - version: 1.2.83
+      label: Fastjson 1.2.83
+  commonsIoVersions:
+    - version: 2.6
+      label: Commons-IO 2.6（2.0-2.6 写文件链）
+    - version: 2.8.0
+      label: Commons-IO 2.8.0（2.7-2.8 写文件链）
+  mysqlVersions:
+    - version: 5.1.47
+      label: MySQL Connector 5.1.47（5.1.11-5.1.48 通用链）
+    - version: 5.1.40
+      label: MySQL Connector 5.1.40（detectCustomCollations）
+    - version: 6.0.3
+      label: MySQL Connector 6.0.3（com.mysql.cj / statementInterceptors）
+    - version: 8.0.19
+      label: MySQL Connector 8.0.19（queryInterceptors）
+
+lab:
+  # 会话与产物根目录
+  storageRoot: <LAB_DIR>/data
+  runTtlMinutes: 30
+  maxRunsPerSession: 20
+  maxSessionBytesMb: 200
+  maxTotalBytesMb: 2048
+  sweepIntervalMs: 300000
+  # 纯靶场模式（无工具箱）
+  mode: range
+  rangeVersion: 2.0.16
+  buildTime: '20261129'
+  # 回连基地址留空 = http://127.0.0.1:7080（VM 上如需外部回连可在此指定）
+  callbackBase: ''

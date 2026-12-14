@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Fastjson 商城 · 首页</title>
+<th:block th:replace="app/_style :: site"></th:block>
+<style>
+.product{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;z-index:100}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:90}
+.modal.show{display:flex}
+.modal .box{width:380px;background:#fff;border-radius:14px;padding:22px;text-align:center;position:relative}
+.modal .box .big{font-size:80px;margin:6px 0}
+.modal .box h3{font-size:16px;margin-bottom:4px}
+.modal .box .pr{color:#ff5a1f;font-weight:900;font-size:22px;margin:6px 0}
+.modal .box .close{position:absolute;top:10px;right:14px;font-size:20px;color:#999;cursor:pointer}
+.cartlink{position:relative}
+.cartlink .cnt{display:inline-block;min-width:16px;height:16px;line-height:16px;text-align:center;background:#ff5a1f;color:#fff;border-radius:8px;font-size:10px;padding:0 3px;margin-left:2px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <div class="logo">Fastjson 商城<span>品质好物 · 极速送达</span></div>
+    <div class="search"><input id="shopSearch" placeholder="搜索商品 / 品牌 / 关键词" oninput="applyFilter()"><button onclick="applyFilter()">搜索</button></div>
+    <div class="toplinks">
+      <a href="/app/login">登录</a>
+      <a href="/app/profile">个人中心</a>
+      <a href="#" class="cartlink" onclick="showCart();return false;">购物车<span class="cnt" id="cartCount">0</span></a>
+      <a href="/app/profile">我的订单</a>
+    </div>
+  </div>
+  <nav class="nav">
+    <a class="active" href="/app/shop">首页</a>
+    <a href="/app/shop">手机数码</a><a href="/app/shop">电脑办公</a><a href="/app/shop">家用电器</a><a href="/app/shop">服饰鞋包</a><a href="/app/shop">食品生鲜</a><a href="/app/shop">图书文娱</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div><h2>新品首发 · 限时直降</h2><p>精选数码好物，满 299 减 50，会员再享 95 折</p></div>
+    <a class="cta" href="#products">立即选购</a>
+  </div>
+
+  <div class="cats" id="catBar">
+    <span class="cat" th:each="c : ${cats}" th:text="${c}" th:attr="data-cat=${c}" onclick="filterCat(this)"></span>
+  </div>
+
+  <div class="section-title">为你推荐 <small>根据浏览与购买记录</small></div>
+  <div class="products" id="productGrid">
+    <div class="product" th:each="p : ${products}" th:attr="data-id=${p.id},data-name=${p.name},data-cat=${p.cat},data-price=${p.price},data-emoji=${p.emoji}" onclick="openDetail(this)">
+      <div class="thumb" th:text="${p.emoji}"></div>
+      <div class="info">
+        <div class="name" th:text="${p.name}"></div>
+        <div class="price">¥<span th:text="${p.price}"></span><small> 起</small></div>
+        <div class="buy" onclick="event.stopPropagation();addToCart(this.closest('.product'))">加入购物车</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">Fastjson 商城 · 教学演示站点（仅本机） · 客服 400-800-8888</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="detailModal">
+  <div class="box">
+    <span class="close" onclick="closeDetail()">×</span>
+    <div class="big" id="dEmoji">📦</div>
+    <h3 id="dName">商品</h3>
+    <div class="pr" id="dPrice">¥0</div>
+    <div style="font-size:12px;color:#999;margin-bottom:12px" id="dCat"></div>
+    <button class="btn-orange" id="dAddBtn">加入购物车</button>
+  </div>
+</div>
+<script>
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.classList.remove('show');},1600);}
+function cart(){try{return JSON.parse(localStorage.getItem('fj_cart')||'[]');}catch(e){return[];}}
+function saveCart(c){localStorage.setItem('fj_cart',JSON.stringify(c));updateCart();}
+function updateCart(){document.getElementById('cartCount').textContent=cart().length;}
+function addToCart(el){var c=cart();c.push(el.getAttribute('data-id'));saveCart(c);toast('已加入购物车：'+el.getAttribute('data-name'));}
+function showCart(){var c=cart();toast(c.length?('购物车共 '+c.length+' 件商品'):'购物车还是空的');}
+var curCat='全部';
+function applyFilter(){var kw=(document.getElementById('shopSearch').value||'').toLowerCase();var n=0;Array.prototype.forEach.call(document.querySelectorAll('#productGrid .product'),function(el){var name=el.getAttribute('data-name').toLowerCase();var cat=el.getAttribute('data-cat');var okKw=!kw||name.indexOf(kw)>=0;var okCat=(curCat==='全部'||cat===curCat);var show=okKw&&okCat;el.style.display=show?'':'none';if(show)n++;});}
+function filterCat(el){curCat=el.getAttribute('data-cat');Array.prototype.forEach.call(document.querySelectorAll('#catBar .cat'),function(x){x.style.borderColor='#eee';x.style.color='#555';});el.style.borderColor='#ff5a1f';el.style.color='#ff5a1f';applyFilter();}
+var curDetail=null;
+function openDetail(el){curDetail=el;document.getElementById('dEmoji').textContent=el.getAttribute('data-emoji');document.getElementById('dName').textContent=el.getAttribute('data-name');document.getElementById('dPrice').textContent='¥'+el.getAttribute('data-price');document.getElementById('dCat').textContent='分类：'+el.getAttribute('data-cat');document.getElementById('detailModal').classList.add('show');}
+function closeDetail(){document.getElementById('detailModal').classList.remove('show');}
+document.getElementById('dAddBtn').onclick=function(){if(curDetail){addToCart(curDetail);closeDetail();}};
+updateCart();
+</script>
+<script src="/app/theme.js"></script>
+</body>
+</html>

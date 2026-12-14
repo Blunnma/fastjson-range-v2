@@ -1,0 +1,6 @@
+{
+  "regex": {
+    "$ref": "$[blue rlike '^[a-zA-Z]+(([a-zA-Z ])?[a-zA-Z]*)*$']"
+  },
+  "blue": "aaaaaaaaaaaaaaaaaaaaaaaaaaaa!"
+}

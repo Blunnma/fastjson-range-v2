@@ -1,0 +1,52 @@
+{
+  "entry": "JSON.parse",
+  "sink": "MarshalOutputStream -> FileOutputStream",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "请求体可控。",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "MarshalOutputStream",
+      "className": "sun.rmi.server.MarshalOutputStream",
+      "method": "<init>",
+      "desc": "包装压缩与文件流。",
+      "params": [],
+      "code": "new MarshalOutputStream(new InflaterOutputStream(new FileOutputStream(file)));",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "FileOutputStream 写文件",
+      "className": "java.io.FileOutputStream",
+      "method": "write",
+      "desc": "写出解压后的字节。",
+      "params": [
+        {
+          "name": "file",
+          "value": "目标路径",
+          "desc": "可写文件"
+        }
+      ],
+      "code": "out.write(bytes);",
+      "next": []
+    }
+  ]
+}

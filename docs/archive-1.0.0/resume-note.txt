@@ -1,0 +1,22 @@
+当前项目：<LEGACY_PROJECT_ROOT>
+  当前工作重点：Fastjson 靶场 UI + DNSLOG 探版本整理
+
+  已完成：
+  - DNSLOG 探版本已对照知识库矩阵对齐：
+    - base / Inet4Address = 基础出网
+    - aaa = <=1.2.47
+    - bbb = <=1.2.68
+    - ccc/ddd = <=1.2.80 / 1.2.83
+  - `Dnslog 验证` 标签已从导航隐藏，但场景保留
+  - 所有 DNSLOG 相关标签已新增统一 `DNSLOG / OAST 根域名` 输入入口
+  - DNSLOG 矩阵区保留唯一 payload 展示
+  - 复现步骤区已去重，只保留操作说明和判断规则
+  - DNSLOG 矩阵卡片已补回 `发送此 Payload` 按钮
+  - JS 语法检查通过，`mvn -q -DskipTests compile` 通过
+
+  当前注意点：
+  - 如果浏览器里没看到新按钮，先刷新页面；必要时重启靶场
+  - Burp Collaborator MCP 之前报过 `SseClientTransport is not initialized!`
+  - 不创建 Repeater，只看 HTTP History
+
+  下次你直接贴这段，我就能接着做。

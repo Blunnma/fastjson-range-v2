@@ -1,0 +1,82 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "BCEL ClassLoader.defineClass -> 执行",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "请求体可控，进入 Fastjson 解析。",
+      "params": [
+        {
+          "name": "text",
+          "value": "HTTP 请求体",
+          "desc": "可控"
+        }
+      ],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "Class 缓存绕过黑名单",
+      "className": "java.lang.Class",
+      "method": "forName",
+      "desc": "把 BasicDataSource/BCEL ClassLoader 写入 mappings，后续命中缓存跳过黑名单。",
+      "params": [
+        {
+          "name": "val",
+          "value": "目标类名",
+          "desc": "缓存目标类"
+        }
+      ],
+      "code": "Class<?> c = Class.forName(\"org.apache.tomcat.dbcp.dbcp2.BasicDataSource\");",
+      "next": [
+        "n3"
+      ],
+      "versionNotes": {
+        "1.2.36~1.2.47": "可用缓存绕过",
+        ">=1.2.48": "缓存机制收紧"
+      }
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "BasicDataSource driverClassName=$$BCEL$$",
+      "className": "org.apache.tomcat.dbcp.dbcp2.BasicDataSource",
+      "method": "setDriverClassName",
+      "desc": "设置 driverClassName 为 $$BCEL$$ 编码串。",
+      "params": [
+        {
+          "name": "driverClassName",
+          "value": "$$BCEL$$...",
+          "desc": "BCEL 编码的恶意类"
+        }
+      ],
+      "code": "public void setDriverClassName(String driverClassName) {\n    this.driverClassName = driverClassName;\n}",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "BCEL ClassLoader 解码并 defineClass",
+      "className": "com.sun.org.apache.bcel.internal.util.ClassLoader",
+      "method": "loadClass",
+      "desc": "识别 $$BCEL$$ 前缀，解码字节码并 defineClass，触发执行。",
+      "params": [],
+      "code": "if (name.startsWith(\"$$BCEL$$\")) {\n    byte[] b = decode(name);\n    return defineClass(null, b, 0, b.length);\n}",
+      "next": []
+    }
+  ]
+}

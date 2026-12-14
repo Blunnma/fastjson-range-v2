@@ -1,0 +1,7 @@
+{
+  "@type": "java.lang.Character",
+  "c": {
+    "@type": "org.aspectj.org.eclipse.jdt.internal.core.BasicCompilationUnit",
+    "fileName": "${PROJECT_DIR}/poc-temp/read/v180-aspectj-read-proof.txt"
+  }
+}

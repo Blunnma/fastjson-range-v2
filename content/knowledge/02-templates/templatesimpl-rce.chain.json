@@ -1,0 +1,107 @@
+{
+  "entry": "JSON.parseObject(text, Feature.SupportNonPublicField)",
+  "sink": "TemplatesImpl.newTransformer -> 静态代码块执行",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "入口 parseObject + SupportNonPublicField",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "开启 SupportNonPublicField 后可给私有字段赋值，这是 TemplatesImpl 链的前提。",
+      "params": [
+        {
+          "name": "text",
+          "value": "HTTP 请求体",
+          "desc": "可控 JSON"
+        }
+      ],
+      "code": "Object o = JSON.parseObject(text, Feature.SupportNonPublicField);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "checkAutoType 加载 TemplatesImpl",
+      "className": "com.alibaba.fastjson.parser.ParserConfig",
+      "method": "checkAutoType",
+      "desc": "低版本默认允许加载 com.sun.org.apache.xalan...TemplatesImpl。",
+      "params": [
+        {
+          "name": "typeName",
+          "value": "TemplatesImpl 全限定名",
+          "desc": "由 @type 指定"
+        }
+      ],
+      "code": "Class<?> clazz = config.checkAutoType(typeName, null, features);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "实例化并填充私有字段",
+      "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl",
+      "method": "setOutputProperties",
+      "desc": "JavaBeanDeserializer 通过反射写入 _bytecodes/_name/_tfactory 等私有字段。",
+      "params": [
+        {
+          "name": "_bytecodes",
+          "value": "base64 字节码数组",
+          "desc": "恶意类字节码"
+        },
+        {
+          "name": "_tfactory",
+          "value": "{}",
+          "desc": "触发初始化的中转对象"
+        }
+      ],
+      "code": "Field f = clazz.getDeclaredField(\"_bytecodes\");\nf.setAccessible(true);\nf.set(obj, bytecodes);",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 4,
+      "type": "trigger",
+      "title": "调用 newTransformer()",
+      "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl",
+      "method": "newTransformer",
+      "desc": "Fastjson 在序列化/读取属性时触发 getter，进而调用 newTransformer。",
+      "params": [
+        {
+          "name": "_outputProperties",
+          "value": "{}",
+          "desc": "使 getter 被调用"
+        }
+      ],
+      "code": "public synchronized Transformer newTransformer() {\n    TransformerImpl t = new TransformerImpl(getTransletInstance(), ...);\n    return t;\n}",
+      "next": [
+        "n5"
+      ]
+    },
+    {
+      "id": "n5",
+      "layer": 5,
+      "type": "sink",
+      "title": "defineClass 执行静态块",
+      "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl$TransletClassLoader",
+      "method": "defineClass",
+      "desc": "自定义 ClassLoader 定义字节码并实例化，触发 static 块中的命令执行。",
+      "params": [],
+      "code": "Class<?> c = defineClass(name, bytecodes, 0, bytecodes.length);\n// 实例化触发 static{}",
+      "next": [],
+      "versionNotes": {
+        "<=1.2.24": "默认可用",
+        ">=1.2.25": "需绕过 autoType 限制"
+      }
+    }
+  ]
+}

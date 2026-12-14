@@ -1,0 +1,73 @@
+# =====================================================================
+#  FastJSON 靶场 —— 容器内配置
+#  镜像内置 jdk8 / jdk11 两个运行时，路径在 /app/jdk 下
+# =====================================================================
+server:
+  port: 8080
+  address: 0.0.0.0
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+
+logging:
+  level:
+    com.vuln: DEBUG
+    com.alibaba.fastjson: DEBUG
+
+runtime:
+  enabled: true
+  projectDir: /app
+  maven: mvn
+  mavenRepo: /app/poc-temp/maven-repo
+  port: ${server.port}
+  jspEnabled: true
+
+  # 容器内置的两个运行时
+  jdks:
+    - id: jdk8
+      label: JDK8
+      major: 8
+      javaHome: /app/jdk/jdk8
+    - id: jdk11
+      label: JDK11
+      major: 11
+      javaHome: /app/jdk/jdk11
+
+  fastjsonVersions:
+    - version: 1.2.24
+      label: Fastjson 1.2.24
+    - version: 1.2.47
+      label: Fastjson 1.2.47
+    - version: 1.2.68
+      label: Fastjson 1.2.68
+    - version: 1.2.80
+      label: Fastjson 1.2.80
+    - version: 1.2.83
+      label: Fastjson 1.2.83
+  commonsIoVersions:
+    - version: 2.6
+      label: Commons-IO 2.6
+    - version: 2.8.0
+      label: Commons-IO 2.8.0
+  mysqlVersions:
+    - version: 5.1.47
+      label: MySQL Connector 5.1.47
+    - version: 5.1.40
+      label: MySQL Connector 5.1.40
+    - version: 6.0.3
+      label: MySQL Connector 6.0.3
+    - version: 8.0.19
+      label: MySQL Connector 8.0.19
+
+lab:
+  storageRoot: /data
+  runTtlMinutes: 30
+  maxRunsPerSession: 20
+  maxSessionBytesMb: 200
+  maxTotalBytesMb: 2048
+  sweepIntervalMs: 300000
+  mode: range
+  rangeVersion: 2.0.16
+  buildTime: '20261214'
+  callbackBase: ''

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FastJSON Rangefield">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102529"/>
+      <stop offset="1" stop-color="#050708"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#75f6ff"/>
+      <stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)" stroke="#00e5ff" stroke-width="3"/>
+  <path d="M36 8 16 36h14l-3 20 21-30H34l2-18Z" fill="url(#bolt)"/>
+  <path d="M14 47h36" stroke="#75d99b" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="49" cy="15" r="4" fill="#75d99b"/>
+</svg>
