@@ -6,8 +6,8 @@
 #         bash run.sh --no-build （已构建过镜像时跳过 build）
 #
 #  等价于：
-#    docker build -t fastjson-range-v2:2.0.16 -f Dockerfile .
-#    docker run -d --name fastjson-lab -p 7080:8080 -v fastjson_lab_data:/data fastjson-range-v2:2.0.16
+#    docker build -t fastjson-range-v2:2.0.17 -f Dockerfile .
+#    docker run -d --name fastjson-lab -p 7080:8080 -v fastjson_lab_data:/data fastjson-range-v2:2.0.17
 #
 #  访问： http://<host>:7080/range
 # =====================================================================
@@ -22,7 +22,7 @@ if ! docker info >/dev/null 2>&1; then
   fi
 fi
 
-TAG="${TAG:-fastjson-range-v2:2.0.16}"
+TAG="${TAG:-fastjson-range-v2:2.0.17}"
 NAME="${NAME:-fastjson-lab}"
 PORT="${PORT:-7080}"
 

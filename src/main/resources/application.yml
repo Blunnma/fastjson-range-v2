@@ -112,7 +112,7 @@ lab:
   # 应用模式：range=纯靶场（无工具箱）/ toolbox=纯工具箱 / full=合一（默认）
   mode: ${LAB_MODE:range}
   # 靶场版本标识（每版本一镜像时用于版本信息与镜像标签，如 1.2.47）
-  rangeVersion: ${LAB_RANGE_VERSION:2.0.16}
+  rangeVersion: ${LAB_RANGE_VERSION:2.0.17}
   # 构建时间（镜像构建时注入，用于版本信息展示）
   buildTime: ${LAB_BUILD_TIME:}
   # 业务演示应用独立 origin（便于 Burp 只抓业务流量；留空则同源 /app）

@@ -68,6 +68,6 @@ lab:
   maxTotalBytesMb: 2048
   sweepIntervalMs: 300000
   mode: range
-  rangeVersion: 2.0.16
+  rangeVersion: 2.0.17
   buildTime: '20261214'
   callbackBase: ''

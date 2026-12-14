@@ -14,7 +14,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: fastjson-range-v2:2.0.16
+    image: fastjson-range-v2:2.0.17
     container_name: fastjson-lab
     ports:
       - "7080:8080"

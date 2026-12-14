@@ -10,12 +10,12 @@
 #    JDK (jdk8 / jdk11)  ← entrypoint 按 target-version.txt 第 5 段选择
 #
 #  构建（在 fastjson-range-v2 目录下）：
-#    docker build -f deploy/v2/release/Dockerfile -t fastjson-range-v2:2.0.16 .
+#    docker build -f deploy/v2/release/Dockerfile -t fastjson-range-v2:2.0.17 .
 #
 #  运行（一条命令）：
 #    docker run -d --name fastjson-lab -p 7080:8080 \
 #      -v fastjson_lab_data:/data --restart unless-stopped \
-#      fastjson-range-v2:2.0.16
+#      fastjson-range-v2:2.0.17
 #
 #  访问： http://<host>:7080/range
 # =====================================================================
@@ -42,7 +42,7 @@ RUN set -eux; \
 FROM eclipse-temurin:11-jre
 
 LABEL org.opencontainers.image.title="fastjson-rangefield" \
-      org.opencontainers.image.version="2.0.16" \
+      org.opencontainers.image.version="2.0.17" \
       org.opencontainers.image.description="FastJSON vulnerability lab: knowledge base + multi-version replay, JDK8/JDK11 hot-switchable"
 
 WORKDIR /app
@@ -52,7 +52,7 @@ COPY --from=jre8  /out/jdk8  /app/jdk/jdk8
 COPY --from=jre11 /out/jdk11 /app/jdk/jdk11
 
 # 内核 jar（thin）+ 全版本依赖 + 知识库
-COPY fastjson-rangefield-2.0.16-thin.jar app-thin.jar
+COPY fastjson-rangefield-2.0.17-thin.jar app-thin.jar
 COPY libs ./libs
 COPY content ./content
 COPY entrypoint.sh ./entrypoint.sh

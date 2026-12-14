@@ -44,7 +44,7 @@ $env:FASTJSON_RUNTIME_PROJECT_DIR = $Lab
 $env:LAB_STORAGE_ROOT = Join-Path $Lab 'data'
 
 $cp = @(
-  (Join-Path $Lab 'fastjson-rangefield-2.0.16-thin.jar'),
+  (Join-Path $Lab 'fastjson-rangefield-2.0.17-thin.jar'),
   (Join-Path $Lab "libs\fastjson-$Fastjson.jar"),
   (Join-Path $Lab "libs\commons-io-$CommonsIo.jar"),
   (Join-Path $Lab "libs\mysql-connector-java-$Mysql.jar")

@@ -28,7 +28,7 @@ echo "============================================================"
 echo
 
 # ---------- preflight ----------
-for f in "$LAB_HOME/fastjson-rangefield-2.0.16-thin.jar" "$LAB_HOME/libs/fastjson-1.2.47.jar"; do
+for f in "$LAB_HOME/fastjson-rangefield-2.0.17-thin.jar" "$LAB_HOME/libs/fastjson-1.2.47.jar"; do
   if [ ! -f "$f" ]; then echo "[ERROR] missing $f - extract the archive completely" >&2; exit 1; fi
 done
 if [ ! -d "$LAB_HOME/content/knowledge" ]; then
@@ -107,7 +107,7 @@ while true; do
   CIO="${CIO#commons-io-}"; CIO="${CIO%.jar}"
   MY="${MY#mysql-connector-java-}"; MY="${MY%.jar}"
 
-  CP="$LAB_HOME/fastjson-rangefield-2.0.16-thin.jar:$LAB_HOME/libs/fastjson-$FJ.jar:$LAB_HOME/libs/commons-io-$CIO.jar:$LAB_HOME/libs/mysql-connector-java-$MY.jar"
+  CP="$LAB_HOME/fastjson-rangefield-2.0.17-thin.jar:$LAB_HOME/libs/fastjson-$FJ.jar:$LAB_HOME/libs/commons-io-$CIO.jar:$LAB_HOME/libs/mysql-connector-java-$MY.jar"
   JAVA_BIN="$(resolve_java "$JID")"
 
   echo "[Run] jdk=$JID fastjson=$FJ commons-io=$CIO mysql=$MY"

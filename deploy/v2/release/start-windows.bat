@@ -63,8 +63,8 @@ if not defined JAVA_EXE (
 echo [Java] %JAVA_EXE%
 
 rem ---------- 2. verify required files ----------
-if not exist "%LAB_HOME%\fastjson-rangefield-2.0.16-thin.jar" (
-  echo [ERROR] missing fastjson-rangefield-2.0.16-thin.jar
+if not exist "%LAB_HOME%\fastjson-rangefield-2.0.17-thin.jar" (
+  echo [ERROR] missing fastjson-rangefield-2.0.17-thin.jar
   pause
   exit /b 1
 )
@@ -161,7 +161,7 @@ if /i "!JDKID!"=="jdk11" if exist "%JDK11_HOME%\bin\java.exe" set "RUN_JAVA=%JDK
 if /i "!JDKID!"=="jdk8"  if exist "%JDK8_HOME%\bin\java.exe"  set "RUN_JAVA=%JDK8_HOME%\bin\java.exe"
 if not defined RUN_JAVA set "RUN_JAVA=%JAVA_EXE%"
 
-set "CP=%LAB_HOME%\fastjson-rangefield-2.0.16-thin.jar"
+set "CP=%LAB_HOME%\fastjson-rangefield-2.0.17-thin.jar"
 set "CP=!CP!;%LAB_HOME%\libs\fastjson-!FJ!.jar"
 set "CP=!CP!;%LAB_HOME%\libs\commons-io-!CIO!.jar"
 set "CP=!CP!;%LAB_HOME%\libs\mysql-connector-java-!MY!.jar"

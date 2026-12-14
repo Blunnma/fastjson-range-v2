@@ -7,13 +7,13 @@
 #   守护进程用对应依赖组合的 classpath 重新拉起 java —— 容器不重启、端口不断。
 #
 # 构建：
-#   docker build -f deploy/v2/Dockerfile -t fastjson-range-v2:2.0.16 .
+#   docker build -f deploy/v2/Dockerfile -t fastjson-range-v2:2.0.17 .
 FROM eclipse-temurin:8-jre
 LABEL org.opencontainers.image.title="fastjson-rangefield" \
-      org.opencontainers.image.version="2.0.16"
+      org.opencontainers.image.version="2.0.17"
 WORKDIR /app
 # 内核 jar（thin）与版本矩阵依赖
-COPY fastjson-rangefield-2.0.16-thin.jar app-thin.jar
+COPY fastjson-rangefield-2.0.17-thin.jar app-thin.jar
 COPY libs ./libs
 COPY content ./content
 COPY entrypoint.sh ./entrypoint.sh

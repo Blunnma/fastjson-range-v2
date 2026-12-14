@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.17] - 2026-12-15
+
+**国际化：全站界面中英文切换 + GitHub 项目链接**
+
+### 新增
+
+- 全站界面支持中英文切换：右上角 `EN / 中文` 按钮，或 URL 参数 `?lang=en|zh`，选择保存在 localStorage。
+- 新增 `src/main/resources/static/i18n.js` 中英文文案表与页面翻译运行时（主页面与业务站点页面）。
+- 右上角 GitHub 链接指向项目仓库：https://github.com/Blunnma/fastjson-range-v2
+
+### 变更
+
+- 版本号 2.0.16 → 2.0.17；发布包名同步为 2.0.17。
+
 本文件记录 fastjson-rangefield 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
 ## [2.0.16-bundled] - 2026-12-14

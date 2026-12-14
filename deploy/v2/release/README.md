@@ -1,4 +1,4 @@
-# FastJSON 靶场 2.0.16
+# FastJSON 靶场 2.0.17
 
 一个用于学习 FastJSON 反序列化漏洞的本地靶场：知识库 + 可切换版本的复现环境。
 **开箱即用：内置 Java 运行时，无需安装 Java，无需 Maven，无需源码。**
@@ -95,10 +95,10 @@ jdk/jdk11/   (JRE 11，约 50 MB)
 ## 三、目录说明
 
 ```
-fastjson-range-2.0.16/
+fastjson-range-2.0.17/
 ├── start-windows.bat                     Windows 启动器（双击）
 ├── start-linux.sh                        Linux/macOS 启动器
-├── fastjson-rangefield-2.0.16-thin.jar   程序内核
+├── fastjson-rangefield-2.0.17-thin.jar   程序内核
 ├── libs/                                 可切换的依赖 jar（11 个）
 ├── jdk/jdk8/                             内置 JRE 8
 ├── jdk/jdk11/                            内置 JRE 11
@@ -115,10 +115,10 @@ fastjson-range-2.0.16/
 ## 四、Docker 部署（一条命令）
 
 ```bash
-docker build -f deploy/v2/release/Dockerfile -t fastjson-range-v2:2.0.16 .
+docker build -f deploy/v2/release/Dockerfile -t fastjson-range-v2:2.0.17 .
 docker run -d --name fastjson-lab -p 7080:8080 \
   -v fastjson_lab_data:/data --restart unless-stopped \
-  fastjson-range-v2:2.0.16
+  fastjson-range-v2:2.0.17
 ```
 
 打开 `http://<host>:7080/range`。

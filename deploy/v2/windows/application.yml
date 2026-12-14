@@ -1,12 +1,12 @@
 # =====================================================================
 #  FastJSON 靶场 —— 外部配置（Windows VM <LAB_HOST_2> 专用）
 #
-#  用法：把本文件放到 <LAB_DIR>\application.yml（与 fastjson-rangefield-2.0.16-thin.jar 同级），
+#  用法：把本文件放到 <LAB_DIR>\application.yml（与 fastjson-rangefield-2.0.17-thin.jar 同级），
 #        然后在该目录下启动 java。Spring Boot 会优先读取工作目录下的 application.yml，
 #        覆盖 jar 内置的 BOOT-INF/classes/application.yml，无需重新打包。
 #
 #  启动示例（在 <LAB_DIR> 下）：
-#    java -cp "fastjson-rangefield-2.0.16-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" ^
+#    java -cp "fastjson-rangefield-2.0.17-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" ^
 #         org.springframework.boot.loader.PropertiesLauncher
 #
 #  注意：本文件里的 runtime.jdks 是「整体替换」——jar 内置的 jdk8/jdk11/jdk17 列表会被
@@ -91,7 +91,7 @@ lab:
   sweepIntervalMs: 300000
   # 纯靶场模式（无工具箱）
   mode: range
-  rangeVersion: 2.0.16
+  rangeVersion: 2.0.17
   buildTime: '20261129'
   # 回连基地址留空 = http://127.0.0.1:7080（VM 上如需外部回连可在此指定）
   callbackBase: ''

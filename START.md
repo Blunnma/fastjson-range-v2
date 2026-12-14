@@ -1,7 +1,7 @@
-# 启动最新版 FastJSON 靶场（2.0.16）
+# 启动最新版 FastJSON 靶场（2.0.17）
 
-> 当前最新版本：**2.0.16**
-> 最新构建产物：`poc-temp/thin-bundle/fastjson-rangefield-2.0.16-thin.jar`（md5 `5cfc0ed2992159edab02672de56dfb86`）
+> 当前最新版本：**2.0.17**
+> 最新构建产物：`poc-temp/thin-bundle/fastjson-rangefield-2.0.17-thin.jar`（md5 `5cfc0ed2992159edab02672de56dfb86`）
 
 ---
 
@@ -26,7 +26,7 @@ set LAB_RANGE_VERSION=1.2.47
 set FASTJSON_RUNTIME_ENABLED=true
 set FASTJSON_RUNTIME_PROJECT_DIR=%~dp0
 set LAB_STORAGE_ROOT=%~dp0data
-"<JDK8_HOME>\bin\java.exe" -cp "fastjson-rangefield-2.0.16-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" org.springframework.boot.loader.PropertiesLauncher
+"<JDK8_HOME>\bin\java.exe" -cp "fastjson-rangefield-2.0.17-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" org.springframework.boot.loader.PropertiesLauncher
 ```
 
 **要点**：`cd /d "%~dp0"` 不能省 —— `runtime.projectDir` 默认取当前工作目录，所有版本矩阵、content、poc-temp 都靠它定位。
@@ -39,7 +39,7 @@ set LAB_STORAGE_ROOT=%~dp0data
 
 ```
 <部署根目录>\
-├── fastjson-rangefield-2.0.16-thin.jar      ← 48.2 MB，内核
+├── fastjson-rangefield-2.0.17-thin.jar      ← 48.2 MB，内核
 ├── libs\                                    ← 11 个依赖 jar，约 9.3 MB
 │   ├── fastjson-1.2.24.jar / 1.2.47 / 1.2.68 / 1.2.80 / 1.2.83
 │   ├── commons-io-2.6.jar / 2.8.0.jar
@@ -77,14 +77,14 @@ lab:
 
 ```bat
 cd /d <LAB_DIR>
-java -cp "fastjson-rangefield-2.0.16-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" org.springframework.boot.loader.PropertiesLauncher
+java -cp "fastjson-rangefield-2.0.17-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" org.springframework.boot.loader.PropertiesLauncher
 ```
 
 Linux 用 `:` 分隔 classpath：
 
 ```bash
 cd /opt/fastjson-lab
-java -cp "fastjson-rangefield-2.0.16-thin.jar:libs/fastjson-1.2.47.jar:libs/commons-io-2.6.jar:libs/mysql-connector-java-5.1.47.jar" org.springframework.boot.loader.PropertiesLauncher
+java -cp "fastjson-rangefield-2.0.17-thin.jar:libs/fastjson-1.2.47.jar:libs/commons-io-2.6.jar:libs/mysql-connector-java-5.1.47.jar" org.springframework.boot.loader.PropertiesLauncher
 ```
 
 ### 2.4 开机自启 / 掉线自愈
@@ -167,6 +167,6 @@ Invoke-RestMethod http://127.0.0.1:7080/api/runtime/status
 |---|---|---|
 | 端口没监听，日志无报错 | 从错误的工作目录启动 | 必须 `cd` 到 jar 所在目录 |
 | `/api/info` 报 1.2.76 但选的是 1.2.80 | 上游 `JSON.VERSION` 常量写错 | 看 `fastjsonLibraryVersion`（已修正），`fastjsonVersionConstant` 是原始常量 |
-| 切换后进程没了 | 旧版重启脚本用 `& java` 启动，子进程被回收 | 2.0.16 已改 `Start-Process`；确认用的是最新 jar |
+| 切换后进程没了 | 旧版重启脚本用 `& java` 启动，子进程被回收 | 2.0.17 已改 `Start-Process`；确认用的是最新 jar |
 | 切 JDK 提示 `target JDK not installed` | yml 里 `javaHome` 路径不对 | 改 `application.yml` 的 `runtime.jdks[].javaHome` |
 | 200 但响应体为空 | 进程半死 | 看门狗会 2 分钟内重启；或手动重跑 run.bat |

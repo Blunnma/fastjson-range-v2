@@ -38,7 +38,7 @@ if [ ! -f "$LAB/libs/fastjson-$FJ.jar" ] \
   FJ="1.2.47"; CIO="2.6"; MY="5.1.47"
 fi
 
-CP="$LAB/fastjson-rangefield-2.0.16-thin.jar"
+CP="$LAB/fastjson-rangefield-2.0.17-thin.jar"
 CP="$CP:$LAB/libs/fastjson-$FJ.jar"
 CP="$CP:$LAB/libs/commons-io-$CIO.jar"
 CP="$CP:$LAB/libs/mysql-connector-java-$MY.jar"

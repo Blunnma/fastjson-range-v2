@@ -2,7 +2,7 @@
 
 **一个支持在运行时切换 Fastjson / Commons-IO / MySQL Connector / JDK 版本组合的 FastJSON 漏洞复现靶场。**
 
-当前版本：**2.0.16**（最新条目 **2.0.16-bundled**，2026-12-14）
+当前版本：**2.0.17**（2026-12-15）
 
 > 一键启动：下载发布包解压后，在解压目录的 cmd 窗口运行 `start-windows.bat`（Linux 在解压目录运行 `./start-linux.sh`）；内置 JDK8 与 JDK11，无需安装 Java 或配置环境变量。
 
@@ -14,11 +14,12 @@ FastJSON 靶场 v2 是一个面向 FastJSON 反序列化漏洞学习的本地复
 - **调用链追踪**：按「入口 → Parser → checkAutoType → gadget → sink」分层展示，节点带参数、版本差异与关键代码。
 - **复现环境**：可交互的电商站点（商城 / 登录 / 个人中心），也可在「专家模式」直接发送 Payload 到指定端点。
 - **版本切换**：页面顶部可切换 Fastjson / Commons-IO / MySQL Connector / JDK 四个维度，切换后 JVM 自动重启生效（约 5–10 秒）。Fastjson 支持 1.2.24、1.2.47、1.2.68、1.2.80、1.2.83，共 JDK 2 × Fastjson 5 × Commons-IO 2 × MySQL 4 = 80 种组合。
+- **界面语言**：右上角 `EN` / `中文` 按钮一键切换中英文界面（也支持 URL 参数 `?lang=en` / `?lang=zh`）。
 
 ## 目录结构
 
 ```
-fastjson-range-2.0.16/
+fastjson-range-2.0.17/
 ├── start-windows.bat        Windows 启动脚本
 ├── start-linux.sh           Linux 启动脚本
 ├── jdk/
@@ -26,7 +27,7 @@ fastjson-range-2.0.16/
 │   └── jdk11/               内置 JDK11
 ├── libs/                    版本切换依赖 jar
 ├── content/                 知识库文章与调用链
-├── fastjson-rangefield-2.0.16-thin.jar
+├── fastjson-rangefield-2.0.17-thin.jar
 ├── application.yml
 ├── data/                    运行数据（自动生成）
 ├── README.md
@@ -40,10 +41,10 @@ fastjson-range-2.0.16/
 
 ### Windows（cmd）
 
-下载 `fastjson-range-2.0.16-win.zip` 并解压后，打开 cmd 命令行窗口，执行：
+下载 `fastjson-range-2.0.17-win.zip` 并解压后，打开 cmd 命令行窗口，执行：
 
 ```bat
-cd /d D:\path\to\fastjson-range-2.0.16
+cd /d D:\path\to\fastjson-range-2.0.17
 start-windows.bat
 ```
 
@@ -53,10 +54,10 @@ start-windows.bat
 
 ### Linux
 
-下载 `fastjson-range-2.0.16-linux.zip` 并解压后，执行：
+下载 `fastjson-range-2.0.17-linux.zip` 并解压后，执行：
 
 ```bash
-cd /path/to/fastjson-range-2.0.16
+cd /path/to/fastjson-range-2.0.17
 chmod +x start-linux.sh
 ./start-linux.sh
 ```
@@ -66,7 +67,7 @@ chmod +x start-linux.sh
 ### Docker
 
 ```bash
-cd fastjson-range-2.0.16-docker
+cd fastjson-range-2.0.17-docker
 bash run.sh
 ```
 
@@ -78,14 +79,14 @@ Windows（cmd）：
 
 ```bat
 mvn -DskipTests clean package
-java -jar target\fastjson-rangefield-2.0.16.jar
+java -jar target\fastjson-rangefield-2.0.17.jar
 ```
 
 Linux：
 
 ```bash
 mvn -DskipTests clean package
-java -jar target/fastjson-rangefield-2.0.16.jar
+java -jar target/fastjson-rangefield-2.0.17.jar
 ```
 
 从源码启动需先设置本机 JDK 路径环境变量：`FASTJSON_JAVA8_HOME`、`FASTJSON_JAVA11_HOME`（`FASTJSON_RUNTIME_PROJECT_DIR` 指向源码根目录）。
