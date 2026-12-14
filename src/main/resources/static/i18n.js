@@ -79,6 +79,7 @@
     "1.2.67 Shiro JNDI": "1.2.67 Shiro JNDI",
     'FastJSON 靶场 v2 · 知识库 + 复现': 'FastJSON Range v2 · Knowledge Base + Replay',
     '⚡ FastJSON 靶场': '⚡ FastJSON Range',
+    'FastJSON 靶场': 'FastJSON Range',
     'v2 · 知识库 + 复现': 'v2 · Knowledge Base + Replay',
     '当前 POC': 'Current POC',
     '环境': 'Env',

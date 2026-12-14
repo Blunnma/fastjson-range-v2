@@ -50,6 +50,7 @@ body{font-family:'Segoe UI','PingFang SC',-apple-system,sans-serif;background:va
   padding:12px 24px;flex:0 0 auto;position:sticky;top:0;z-index:100}
 .header .logo{color:var(--primary);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .header .logo span{color:var(--muted);font-weight:400;font-size:12px}
+.header .logo-icon{width:24px;height:24px;display:block;flex:0 0 auto}
 .sp{flex:1}
 
 /* ---------- 壁纸动态层：网格跟随光标的涟漪/亮度增强 ---------- */
@@ -507,7 +508,7 @@ body.dark .toast{background:var(--panel)}
 <body>
 <canvas id="wpFx" aria-hidden="true"></canvas>
   <div class="header">
-    <div class="logo">⚡ FastJSON 靶场 <span>v2 · 知识库 + 复现</span></div>
+    <div class="logo"><img class="logo-icon" src="/favicon.svg" alt="" aria-hidden="true">FastJSON 靶场 <span>v2 · 知识库 + 复现</span></div>
     <span class="sp"></span>
     <span class="hc-poc">当前 POC <strong id="envPoc">—</strong></span>
     <span class="hc-ready" id="envStatus">Ready</span>
