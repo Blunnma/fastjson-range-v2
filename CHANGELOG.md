@@ -11,6 +11,7 @@
 - 全站界面支持中英文切换：右上角 `EN / 中文` 按钮，或 URL 参数 `?lang=en|zh`，选择保存在 localStorage。
 - 新增 `src/main/resources/static/i18n.js` 中英文文案表与页面翻译运行时（主页面与业务站点页面）。
 - 右上角 GitHub 链接指向项目仓库：https://github.com/Blunnma/fastjson-range-v2
+- 新增英文版 `README.en.md`，README 页面中英双语互链（`README.md` ⇄ `README.en.md`）。
 
 ### 变更
 

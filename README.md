@@ -1,5 +1,7 @@
 # FastJSON 靶场 v2
 
+[English](README.en.md) | 简体中文
+
 **一个支持在运行时切换 Fastjson / Commons-IO / MySQL Connector / JDK 版本组合的 FastJSON 漏洞复现靶场。**
 
 当前版本：**2.0.17**（2026-12-15）
@@ -34,7 +36,8 @@ fastjson-range-2.0.17/
 ├── application.yml
 ├── data/                    运行数据（自动生成）
 ├── LICENSE                  PolyForm Noncommercial License 1.0.0
-├── README.md
+├── README.md               中文说明
+├── README.en.md            English readme
 ├── CHANGELOG.md
 └── SECURITY.md
 ```
@@ -49,7 +52,8 @@ fastjson-range-2.0.17-docker/
 ├── fastjson-rangefield-2.0.17-thin.jar
 ├── libs/  content/  screenshots/
 ├── LICENSE
-└── README.md
+├── README.md
+└── README.en.md
 ```
 
 ## 一键启动（推荐）
