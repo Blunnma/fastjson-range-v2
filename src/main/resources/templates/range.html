@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>FastJSON 靶场 v2 · 知识库 + 复现</title>
+<script src="/i18n.js"></script>
 <style>
 /* ============================================================
    设计令牌：完全沿用 1.0.0（FastJsonParty 集成版）原型
@@ -45,7 +46,7 @@ body{font-family:'Segoe UI','PingFang SC',-apple-system,sans-serif;background:va
 .main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 24px 6px}
 
 /* ---------- 顶栏：原型 .header 通栏长条 ---------- */
-.header{display:flex;align-items:center;gap:10px;background:var(--header);border-bottom:1px solid var(--border);
+.header{display:flex;align-items:center;gap:8px;background:var(--header);border-bottom:1px solid var(--border);
   padding:12px 24px;flex:0 0 auto;position:sticky;top:0;z-index:100}
 .header .logo{color:var(--primary);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .header .logo span{color:var(--muted);font-weight:400;font-size:12px}
@@ -72,7 +73,7 @@ body>.main,body>.footer{position:relative;z-index:1}
 .gh-link:hover{color:var(--primary);background:var(--primary-soft);border-color:var(--primary-border)}
 
 /* ---------- 版本切换（原型 .runtime-switch/.runtime-select/.runtime-status） ---------- */
-.runtime-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.runtime-switch{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto}
 .runtime-switch .rb-label{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
 .runtime-select{background:var(--input);border:1px solid var(--border-strong);border-radius:4px;color:var(--text);
   font-family:Consolas,'Courier New',monospace;font-size:12px;padding:4px 8px;outline:none;min-width:0}
@@ -108,6 +109,17 @@ body>.main,body>.footer{position:relative;z-index:1}
 .runtime-status{font-size:11px;color:var(--muted);font-family:Consolas,monospace;min-width:96px;text-align:right;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 .runtime-status.err{color:var(--danger)}
+/* 英文界面文案更长：窄屏优先收起装饰副标题，保证顶栏不换行、不挤压 */
+@media (max-width:1540px){
+  .header .logo span{display:none}
+  .hc-poc strong{max-width:130px}
+  .runtime-switch{gap:5px}
+  .runtime-switch .select-skin{min-width:88px}
+}
+@media (max-width:1380px){
+  .hc-poc{display:none}
+  .runtime-status{display:none}
+}
 
 /* ---------- 按钮（原型 .btn/.btn-primary） ---------- */
 .btn{font:inherit;padding:5px 14px;border:1px solid var(--border);border-radius:3px;font-size:12px;font-weight:600;
@@ -715,7 +727,8 @@ function cleanupSessionArtifacts(){
 function quickSwitch(id){if(!id)return;loadArticle(id);var t=document.getElementById('envPoc');}
 function navSort(list){return list.slice().sort(function(a,b){return ((+a.navOrder)||999)-((+b.navOrder)||999);});}
 function learnSort(list){return list.slice().sort(function(a,b){return ((+a.learnOrder)||999)-((+b.learnOrder)||999);});}
-function loadList(){fetch('/api/knowledge/list',{cache:'no-store'}).then(function(r){return r.json();}).then(function(list){
+function apiLang(){return (window.fjIsEn&&fjIsEn())?'en':'zh';}
+function loadList(){fetch('/api/knowledge/list?lang='+apiLang(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(list){
   ARTICLES=list||[];NAV=navSort(ARTICLES);LEARN=learnSort(ARTICLES);
   preloadAllArticles(function(){renderTabs();renderNav();if(NAV.length)loadArticle(NAV[0].id);});
 });}
@@ -724,7 +737,7 @@ function preloadAllArticles(done){
   var ids=(ARTICLES||[]).map(function(a){return a.id;});var pending=ids.length;
   if(!pending){done();return;}
   ids.forEach(function(id){
-    fetch('/api/knowledge/'+encodeURIComponent(id),{cache:'no-store'})
+    fetch('/api/knowledge/'+encodeURIComponent(id)+'?lang='+apiLang(),{cache:'no-store'})
       .then(function(r){return r.json();})
       .then(function(d){ARTICLE_CACHE[id]=d;})
       .catch(function(){})
@@ -1230,7 +1243,6 @@ function showSwitchLog(){loadInfo().then(function(d){q('expertResult').textConte
 (function(){var split=q('split'),left=q('leftPane'),g=q('gutter'),drag=false;function move(e){if(!drag)return;var r=split.getBoundingClientRect();var ratio=(e.clientX-r.left)/r.width;ratio=Math.max(.3,Math.min(.75,ratio));left.style.flex='0 0 '+(ratio*100)+'%';}g.addEventListener('mousedown',function(e){drag=true;e.preventDefault();});document.addEventListener('mousemove',move);document.addEventListener('mouseup',function(){drag=false;});})();
 restoreExpertDoc();try{applyTheme(localStorage.getItem('fastjsonUiTheme')||'light')}catch(e){}loadVersion();loadList();loadRuntime();loadSessionUsage();enhanceSelects();
 </script>
-<script src="/i18n.js"></script>
 <script src="/range/dep-tool.js"></script>
 <script src="/range/wallpaper-fx.js"></script>
 </body>

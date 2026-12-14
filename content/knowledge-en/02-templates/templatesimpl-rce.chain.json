@@ -1,0 +1,107 @@
+{
+  "entry": "JSON.parseObject(text, Feature.SupportNonPublicField)",
+  "sink": "TemplatesImpl.newTransformer -> Static code block execution",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parseObject + SupportNonPublicField",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "After enabling SupportNonPublicField, you can assign values ​​to private fields, which is a prerequisite for the TemplatesImpl chain.",
+      "params": [
+        {
+          "name": "text",
+          "value": "HTTP request body",
+          "desc": "Controllable JSON"
+        }
+      ],
+      "code": "Object o = JSON.parseObject(text, Feature.SupportNonPublicField);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "checkAutoType loads TemplatesImpl",
+      "className": "com.alibaba.fastjson.parser.ParserConfig",
+      "method": "checkAutoType",
+      "desc": "Lower versions allow loading of com.sun.org.apache.xalan...TemplatesImpl by default.",
+      "params": [
+        {
+          "name": "typeName",
+          "value": "TemplatesImpl fully qualified name",
+          "desc": "Specified by @type"
+        }
+      ],
+      "code": "Class<?> clazz = config.checkAutoType(typeName, null, features);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "Instantiate and populate private fields",
+      "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl",
+      "method": "setOutputProperties",
+      "desc": "JavaBeanDeserializer writes private fields such as _bytecodes/_name/_tfactory through reflection.",
+      "params": [
+        {
+          "name": "_bytecodes",
+          "value": "base64 bytecode array",
+          "desc": "Malicious bytecode"
+        },
+        {
+          "name": "_tfactory",
+          "value": "{}",
+          "desc": "Transition object that triggers initialization"
+        }
+      ],
+      "code": "Field f = clazz.getDeclaredField(\"_bytecodes\");\nf.setAccessible(true);\nf.set(obj, bytecodes);",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 4,
+      "type": "trigger",
+      "title": "Call newTransformer()",
+      "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl",
+      "method": "newTransformer",
+      "desc": "Fastjson triggers getters when serializing/reading properties, which in turn calls newTransformer.",
+      "params": [
+        {
+          "name": "_outputProperties",
+          "value": "{}",
+          "desc": "Make the getter called"
+        }
+      ],
+      "code": "public synchronized Transformer newTransformer() {\n    TransformerImpl t = new TransformerImpl(getTransletInstance(), ...);\n    return t;\n}",
+      "next": [
+        "n5"
+      ]
+    },
+    {
+      "id": "n5",
+      "layer": 5,
+      "type": "sink",
+      "title": "defineClass executes static block",
+      "className": "com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl$TransletClassLoader",
+      "method": "defineClass",
+      "desc": "A custom ClassLoader defines the bytecode and instantiates it, triggering command execution in the static block.",
+      "params": [],
+      "code": "Class<?> c = defineClass(name, bytecodes, 0, bytecodes.length);\n// Instantiation triggers static{}",
+      "next": [],
+      "versionNotes": {
+        "<=1.2.24": "Available by default",
+        ">=1.2.25": "Need to bypass autoType restrictions"
+      }
+    }
+  ]
+}

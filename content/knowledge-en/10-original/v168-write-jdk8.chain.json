@@ -1,0 +1,46 @@
+{
+  "entry": "JSON.parse",
+  "sink": "Commons-IO WriterOutputStream -> FileWriter",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "The request body is controllable.",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "WriterOutputStream",
+      "className": "org.apache.commons.io.output.WriterOutputStream",
+      "method": "<init>",
+      "desc": "Writes characters to the file stream.",
+      "params": [],
+      "code": "new WriterOutputStream(new FileWriterWithEncoding(file,\"UTF-8\"),\"UTF-8\",1024,true);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "FileWriterWithEncoding writes the file",
+      "className": "org.apache.commons.io.output.FileWriterWithEncoding",
+      "method": "write",
+      "desc": "Writes the file content.",
+      "params": [],
+      "code": "writer.write(content);",
+      "next": []
+    }
+  ]
+}

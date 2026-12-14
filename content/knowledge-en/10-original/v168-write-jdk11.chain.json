@@ -1,0 +1,52 @@
+{
+  "entry": "JSON.parse",
+  "sink": "MarshalOutputStream -> FileOutputStream",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "The request body is controllable.",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "MarshalOutputStream",
+      "className": "sun.rmi.server.MarshalOutputStream",
+      "method": "<init>",
+      "desc": "Wraps the compression and file streams.",
+      "params": [],
+      "code": "new MarshalOutputStream(new InflaterOutputStream(new FileOutputStream(file)));",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "FileOutputStream writes the file",
+      "className": "java.io.FileOutputStream",
+      "method": "write",
+      "desc": "Writes out the decompressed bytes.",
+      "params": [
+        {
+          "name": "file",
+          "value": "Target path",
+          "desc": "Writable file"
+        }
+      ],
+      "code": "out.write(bytes);",
+      "next": []
+    }
+  ]
+}

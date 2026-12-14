@@ -1,0 +1,82 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "BCEL ClassLoader.defineClass -> Execute",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "The request body is controllable and enters Fastjson parsing.",
+      "params": [
+        {
+          "name": "text",
+          "value": "HTTP request body",
+          "desc": "Controllable"
+        }
+      ],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "Class cache bypasses blacklist",
+      "className": "java.lang.Class",
+      "method": "forName",
+      "desc": "Write BasicDataSource/BCEL ClassLoader into mappings, and subsequent cache hits will skip the blacklist.",
+      "params": [
+        {
+          "name": "val",
+          "value": "Target class name",
+          "desc": "Cache target class"
+        }
+      ],
+      "code": "Class<?> c = Class.forName(\"org.apache.tomcat.dbcp.dbcp2.BasicDataSource\");",
+      "next": [
+        "n3"
+      ],
+      "versionNotes": {
+        "1.2.36~1.2.47": "Available cache bypass",
+        ">=1.2.48": "Caching mechanism tightened"
+      }
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "BasicDataSource driverClassName=$$BCEL$$",
+      "className": "org.apache.tomcat.dbcp.dbcp2.BasicDataSource",
+      "method": "setDriverClassName",
+      "desc": "Set driverClassName to the $$BCEL$$ encoded string.",
+      "params": [
+        {
+          "name": "driverClassName",
+          "value": "$$BCEL$$...",
+          "desc": "BCEL encoded malicious class"
+        }
+      ],
+      "code": "public void setDriverClassName(String driverClassName) {\n    this.driverClassName = driverClassName;\n}",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "BCEL ClassLoader decodes and definesClass",
+      "className": "com.sun.org.apache.bcel.internal.util.ClassLoader",
+      "method": "loadClass",
+      "desc": "Recognize $$BCEL$$ prefix, decode bytecode and defineClass, trigger execution.",
+      "params": [],
+      "code": "if (name.startsWith(\"$$BCEL$$\")) {\n    byte[] b = decode(name);\n    return defineClass(null, b, 0, b.length);\n}",
+      "next": []
+    }
+  ]
+}

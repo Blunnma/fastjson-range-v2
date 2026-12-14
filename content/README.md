@@ -5,6 +5,8 @@
 content/
   knowledge/<分类目录>/<id>.md            文章（Front Matter + Markdown）
   knowledge/<分类目录>/<id>.chain.json    调用链数据（nodes/edges，节点带 code/params/versionNotes）
+  knowledge-en/<分类目录>/<id>.md        英文版文章（结构与中文版一致，/api/knowledge?lang=en 使用）
+  knowledge-en/<分类目录>/<id>.chain.json 英文版调用链数据
   chain/code/<ClassName>.txt              真实源码/字节码（tools/extract-source.mjs 生成）
   chain/code/index.json                   抽取索引
   generate.mjs                            全量文章 + 链数据生成器

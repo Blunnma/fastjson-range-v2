@@ -1,0 +1,46 @@
+{
+  "entry": "JSON.parseObject(..., JsonTypeBoundDto.class)",
+  "sink": "defaultClassLoader remote resource probing",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "typed-bind entry",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "Parse against the target type with autoType disabled.",
+      "params": [],
+      "code": "JSON.parseObject(body, JsonTypeBoundDto.class);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "defaultClassLoader resource probing",
+      "className": "com.alibaba.fastjson.parser.ParserConfig",
+      "method": "checkAutoType",
+      "desc": "Probe jar:http resources through defaultClassLoader.",
+      "params": [],
+      "code": "classLoader.getResource(typeName);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "Remote class loading/SSRF",
+      "className": "java.net.URLClassLoader",
+      "method": "loadClass",
+      "desc": "On JDK8, remote class loading can continue; on JDK9+, primarily HTTP probing is observed.",
+      "params": [],
+      "code": "loadClass(typeName);",
+      "next": []
+    }
+  ]
+}

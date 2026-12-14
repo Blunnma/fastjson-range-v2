@@ -1,0 +1,77 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "MySQL client deserializes server data -> CC chain",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "Controllable JSON specifies JDBC connection parameters.",
+      "params": [],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "Instantiate JDBC4Connection",
+      "className": "com.mysql.jdbc.JDBC4Connection",
+      "method": "connect",
+      "desc": "Connect to the fake MySQL server.",
+      "params": [
+        {
+          "name": "hostToConnectTo",
+          "value": "127.0.0.1",
+          "desc": "fake server"
+        },
+        {
+          "name": "statementInterceptors",
+          "value": "ServerStatusDiffInterceptor",
+          "desc": "Interceptor triggers read"
+        }
+      ],
+      "code": "JDBC4Connection c = new JDBC4Connection(...);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 4,
+      "type": "trigger",
+      "title": "Read server-side serialized data",
+      "className": "com.mysql.jdbc.interceptors.ServerStatusDiffInterceptor",
+      "method": "preProcess",
+      "desc": "When the server returns ResultSet/custom data, it enters reading.",
+      "params": [
+        {
+          "name": "autoDeserialize",
+          "value": "true",
+          "desc": "Allow deserialization"
+        }
+      ],
+      "code": "// ServerStatusDiffInterceptor triggers result set reading",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "Deserialize CC gadget",
+      "className": "com.mysql.jdbc.ResultSetImpl",
+      "method": "getObject",
+      "desc": "Reads are automatically deserialized and trigger CC chain execution.",
+      "params": [],
+      "code": "readObject(...) -> InvokerTransformer -> Runtime.exec",
+      "next": []
+    }
+  ]
+}

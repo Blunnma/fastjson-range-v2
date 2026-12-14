@@ -1,0 +1,66 @@
+{
+  "entry": "JSON.parse x2",
+  "sink": "BCEL defineClass -> execute",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Two paragraphs of requests enter parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "The first time the class is cached, the second time it is triggered.",
+      "params": [],
+      "code": "JSON.parse(text1); JSON.parse(text2);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "Caching ClassLoader and DataSource",
+      "className": "java.lang.Class",
+      "method": "forName",
+      "desc": "Write two key classes into mappings.",
+      "params": [],
+      "code": "Class.forName(\"org.apache.ibatis.datasource.unpooled.UnpooledDataSource\");",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "Set driver to $$BCEL$$",
+      "className": "org.apache.ibatis.datasource.unpooled.UnpooledDataSource",
+      "method": "setDriver",
+      "desc": "The driver string is handed over to BCEL ClassLoader for decoding.",
+      "params": [
+        {
+          "name": "driver",
+          "value": "$$BCEL$$...",
+          "desc": "Malicious"
+        }
+      ],
+      "code": "dataSource.setDriver(\"$$BCEL$$...\");",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "getConnection triggers loading",
+      "className": "org.apache.ibatis.datasource.unpooled.UnpooledDataSource",
+      "method": "getConnection",
+      "desc": "Load the driver class and execute the static block when getting the connection.",
+      "params": [],
+      "code": "public Connection getConnection() { return doGetConnection(); }",
+      "next": []
+    }
+  ]
+}

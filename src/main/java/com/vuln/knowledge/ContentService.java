@@ -28,13 +28,27 @@ public class ContentService {
     }
 
     private Path root() {
-        return labPaths.root().resolve("content").resolve("knowledge");
+        return root("zh");
+    }
+
+    private Path root(String lang) {
+        Path zh = labPaths.root().resolve("content").resolve("knowledge");
+        if ("en".equalsIgnoreCase(lang)) {
+            Path en = labPaths.root().resolve("content").resolve("knowledge-en");
+            if (Files.exists(en)) return en;
+        }
+        return zh;
     }
 
     public List<Map<String, Object>> list() {
+        return list("zh");
+    }
+
+    public List<Map<String, Object>> list(String lang) {
         List<Map<String, Object>> items = new ArrayList<>();
-        if (!Files.exists(root())) return items;
-        try (Stream<Path> s = Files.walk(root())) {
+        Path base = root(lang);
+        if (!Files.exists(base)) return items;
+        try (Stream<Path> s = Files.walk(base)) {
             s.filter(p -> p.toString().endsWith(".md")).forEach(p -> {
                 try {
                     Parsed parsed = parse(p);
@@ -49,8 +63,12 @@ public class ContentService {
     }
 
     public Map<String, Object> get(String id) {
+        return get(id, "zh");
+    }
+
+    public Map<String, Object> get(String id, String lang) {
         Map<String, Object> result = new LinkedHashMap<>();
-        Path file = findById(id);
+        Path file = findById(id, lang);
         if (file == null) return null;
         try {
             Parsed parsed = parse(file);
@@ -110,23 +128,31 @@ public class ContentService {
     }
 
     public List<Map<String, Object>> search(String q) {
+        return search(q, "zh");
+    }
+
+    public List<Map<String, Object>> search(String q, String lang) {
         String low = q == null ? "" : q.toLowerCase();
         List<Map<String, Object>> out = new ArrayList<>();
-        for (Map<String, Object> m : list()) {
+        for (Map<String, Object> m : list(lang)) {
             String text = (m.get("title") + " " + m.get("category") + " " + m.get("summary")).toLowerCase();
             if (low.isEmpty() || text.contains(low)) out.add(m);
         }
         return out;
     }
 
-    private Path findById(String id) {
-        if (!Files.exists(root())) return null;
-        try (Stream<Path> s = Files.walk(root())) {
+    private Path findById(String id, String lang) {
+        Path base = root(lang);
+        if (!Files.exists(base)) return null;
+        try (Stream<Path> s = Files.walk(base)) {
             for (Path p : (Iterable<Path>) s.filter(x -> x.toString().endsWith(".md"))::iterator) {
                 Parsed parsed = parse(p);
                 if (parsed != null && id.equals(parsed.meta.get("id"))) return p;
             }
         } catch (IOException ignore) {
+        }
+        if (!"zh".equalsIgnoreCase(lang)) {
+            return findById(id, "zh");
         }
         return null;
     }

@@ -1,0 +1,52 @@
+{
+  "entry": "JSON.parse",
+  "sink": "LockableFileWriter -> mkdirs",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "The request body is controllable.",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "LockableFileWriter creates a directory",
+      "className": "org.apache.commons.io.output.LockableFileWriter",
+      "method": "<init>",
+      "desc": "Creates the directory when lockDir does not exist.",
+      "params": [
+        {
+          "name": "lockDir",
+          "value": "Directory path",
+          "desc": "Directory to create"
+        }
+      ],
+      "code": "new LockableFileWriter(file, \"UTF-8\", true, lockDir);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 5,
+      "type": "sink",
+      "title": "Directory creation side effect",
+      "className": "java.io.File",
+      "method": "mkdirs",
+      "desc": "Creates the lock directory.",
+      "params": [],
+      "code": "file.mkdirs();",
+      "next": []
+    }
+  ]
+}

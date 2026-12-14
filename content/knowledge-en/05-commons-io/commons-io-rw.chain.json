@@ -1,0 +1,72 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "URLReader reads files / FileWriter writes files",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "Controllable JSON triggers commons-io object construction.",
+      "params": [],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "Construct BOMInputStream/ReaderInputStream",
+      "className": "org.apache.commons.io.input.BOMInputStream",
+      "method": "<init>",
+      "desc": "Wrap URLReader to read the target URL/file.",
+      "params": [
+        {
+          "name": "delegate",
+          "value": "ReaderInputStream(URLReader)",
+          "desc": "Read source"
+        }
+      ],
+      "code": "URLReader r = new URLReader(new URL(\"file:///etc/passwd\"));\nBOMInputStream b = new BOMInputStream(new ReaderInputStream(r));",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 4,
+      "type": "trigger",
+      "title": "read/write trigger",
+      "className": "org.apache.commons.io.input.ReaderInputStream",
+      "method": "read",
+      "desc": "URLReader is triggered when reading, and error messages can be used for blind reading.",
+      "params": [],
+      "code": "int c = readerInputStream.read();",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "URLReader access file/HTTP",
+      "className": "jdk.nashorn.api.scripting.URLReader",
+      "method": "<init>",
+      "desc": "Read file:/// to get the file content or initiate HTTP.",
+      "params": [
+        {
+          "name": "url",
+          "value": "file:///...",
+          "desc": "target resource"
+        }
+      ],
+      "code": "public URLReader(URL url) { this.url = url; }",
+      "next": []
+    }
+  ]
+}

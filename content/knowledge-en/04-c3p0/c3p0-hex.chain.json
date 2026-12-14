@@ -1,0 +1,66 @@
+{
+  "entry": "JSON.parseObject",
+  "sink": "C3P0 deserialization -> CC chain execution",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parseObject",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parseObject",
+      "desc": "The request body is controllable.",
+      "params": [],
+      "code": "JSON.parseObject(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 2,
+      "type": "check",
+      "title": "Caching WrapperConnectionPoolDataSource",
+      "className": "java.lang.Class",
+      "method": "forName",
+      "desc": "Caching C3P0 classes to bypass blacklisting.",
+      "params": [],
+      "code": "Class.forName(\"com.mchange.v2.c3p0.WrapperConnectionPoolDataSource\");",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 3,
+      "type": "gadget",
+      "title": "Set userOverridesAsString",
+      "className": "com.mchange.v2.c3p0.WrapperConnectionPoolDataSource",
+      "method": "setUserOverridesAsString",
+      "desc": "Values ​​starting with HexAsciiSerializedMap: trigger secondary deserialization.",
+      "params": [
+        {
+          "name": "userOverridesAsString",
+          "value": "HexAsciiSerializedMap:...",
+          "desc": "serialized payload"
+        }
+      ],
+      "code": "public void setUserOverridesAsString(String s) {\n    // Parse HexAsciiSerializedMap and deserialize\n}",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "commons-collections deserialization execution",
+      "className": "org.apache.commons.collections.functors.InvokerTransformer",
+      "method": "transform",
+      "desc": "The CC chain calls Runtime.exec when deserializing.",
+      "params": [],
+      "code": "InvokerTransformer t = new InvokerTransformer(\"exec\", ...);",
+      "next": []
+    }
+  ]
+}

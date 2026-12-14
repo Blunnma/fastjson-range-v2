@@ -81,7 +81,7 @@
     '⚡ FastJSON 靶场': '⚡ FastJSON Range',
     'v2 · 知识库 + 复现': 'v2 · Knowledge Base + Replay',
     '当前 POC': 'Current POC',
-    '环境': 'Environment',
+    '环境': 'Env',
     '切换': 'Switch',
     '📚 漏洞知识库': '📚 Vulnerability Knowledge Base',
     '漏洞知识库': 'Vulnerability Knowledge Base',
@@ -270,6 +270,31 @@
     "业务场景：在「个人中心 → ": "Business Scenario: go to \"Profile → ",
     "」或「订单查询」中编辑该字段练习注入；本区域就是普通网站，不是测试面板。": "\" or \"Order Query\" to edit this field and practice injection; this is an ordinary website, not a test panel.",
     "发送端点 /api/parse 通用 autoType 解析（大多数链用它） /api/templates 开启 SupportNonPublicField（TemplatesImpl 专用） /api/jndi 预置 JdbcRowSetImpl / com.sun.jndi 白名单 /api/bcel 预置 Tomcat DBCP / BCEL 白名单 /api/raw 关闭 autoType（验证“被拦截”状态） /api/login 普通 JSON.parseObject 登录示例 判定期望 自动判定 按 Payload 与回显推断（推荐） 解析成功 要求 success=true 必须产生产物 用于写文件 / 落地链 出现异常回显 用于报错探测、版本探测类": "Send endpoint /api/parse General autoType parsing (used by most chains) /api/templates Enable SupportNonPublicField (TemplatesImpl only) /api/jndi Preset JdbcRowSetImpl / com.sun.jndi allowlist /api/bcel Preset Tomcat DBCP / BCEL allowlist /api/raw Disable autoType (verify blocked state) /api/login Plain JSON.parseObject login example Expected verdict Auto verdict Infer from payload and response (recommended) Parse OK Require success=true Artifact required Used for file-write / landing chains Error echo Used for error-based and version probing",
+    "耳机音频": "Headphones & Audio",
+    "智能手机 Pro 256G 曜石黑": "Smartphone Pro 256G Obsidian Black",
+    "轻薄笔记本 14 英寸 16G+512G": "Ultrabook 14\" 16G+512G",
+    "主动降噪无线耳机 白色": "Active Noise Canceling Wireless Earbuds, White",
+    "智能运动手表 46mm": "Smart Sports Watch 46mm",
+    "27 英寸 4K 显示器": "27-inch 4K Monitor",
+    "机械键盘 87 键 热插拔": "Mechanical Keyboard 87-key Hot-swap",
+    "65W 氮化镓充电器": "65W GaN Charger",
+    "无线游戏手柄": "Wireless Game Controller",
+    "智能空气净化器": "Smart Air Purifier",
+    "变频滚筒洗衣机 10kg": "Inverter Front-load Washer 10kg",
+    "纯棉基础款 T 恤": "Cotton Basic T-Shirt",
+    "每日坚果礼盒 30 包": "Daily Nut Gift Box (30 packs)",
+    "登录成功，欢迎 ": "Login successful, welcome ",
+    "用户名或密码不能为空": "Username or password cannot be empty",
+    "资料已保存": "Profile saved",
+    "配送地址已保存": "Delivery address saved",
+    "偏好已保存": "Preferences saved",
+    "保存偏好：": "Save preferences: ",
+    "文章加载中": "Loading article",
+    " 起": " from",
+    "起": "from",
+    "客服 ": "Customer Support ",
+    "智能手机 Pro 256G": "Smartphone Pro 256G",
+    "主动降噪无线耳机": "Active Noise Canceling Wireless Earbuds",
   };
   var P = [];
   Object.keys(D).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) { P.push([k, D[k]]); });
@@ -306,7 +331,7 @@
     if (btn) { btn.textContent = isEn() ? '中文' : 'EN'; btn.title = isEn() ? '切换到中文' : 'Switch to English'; btn.setAttribute('aria-label', btn.title); }
   }
   function toggleLang() { try { localStorage.setItem(KEY, isEn() ? 'zh' : 'en'); } catch (e) {} location.reload(); }
-  window.fjI18nTr = tr; window.fjToggleLang = toggleLang;
+  window.fjI18nTr = tr; window.fjToggleLang = toggleLang; window.fjIsEn = isEn;
 
   function boot() {
     if (isEn()) { document.documentElement.setAttribute('lang', 'en'); apply(document.documentElement); }

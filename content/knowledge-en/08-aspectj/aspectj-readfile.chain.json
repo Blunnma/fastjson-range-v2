@@ -1,0 +1,66 @@
+{
+  "entry": "JSON.parse",
+  "sink": "BasicCompilationUnit reads the file -> error echo",
+  "nodes": [
+    {
+      "id": "n1",
+      "layer": 0,
+      "type": "entry",
+      "title": "Entry parse",
+      "className": "com.alibaba.fastjson.JSON",
+      "method": "parse",
+      "desc": "Controllable JSON.",
+      "params": [],
+      "code": "JSON.parse(text);",
+      "next": [
+        "n2"
+      ]
+    },
+    {
+      "id": "n2",
+      "layer": 3,
+      "type": "gadget",
+      "title": "Construct BasicCompilationUnit",
+      "className": "org.aspectj.org.eclipse.jdt.internal.core.BasicCompilationUnit",
+      "method": "<init>",
+      "desc": "fileName points to the target file.",
+      "params": [
+        {
+          "name": "fileName",
+          "value": "/etc/passwd",
+          "desc": "File to read"
+        }
+      ],
+      "code": "new BasicCompilationUnit(fileName.toCharArray(), null, fileName, null);",
+      "next": [
+        "n3"
+      ]
+    },
+    {
+      "id": "n3",
+      "layer": 4,
+      "type": "trigger",
+      "title": "Character assignment triggers conversion",
+      "className": "java.lang.Character",
+      "method": "valueOf",
+      "desc": "Throws an exception when converting the object to char, echoing the file contents.",
+      "params": [],
+      "code": "Character c = (Character) obj;",
+      "next": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n4",
+      "layer": 5,
+      "type": "sink",
+      "title": "Read file contents and echo them",
+      "className": "org.aspectj.org.eclipse.jdt.internal.core.BasicCompilationUnit",
+      "method": "getContents",
+      "desc": "The error message contains the file contents.",
+      "params": [],
+      "code": "char[] contents = getContents();",
+      "next": []
+    }
+  ]
+}

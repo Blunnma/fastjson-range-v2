@@ -18,13 +18,14 @@ public class KnowledgeController {
     }
 
     @GetMapping("/list")
-    public List<Map<String, Object>> list() {
-        return contentService.list();
+    public List<Map<String, Object>> list(@RequestParam(value = "lang", required = false, defaultValue = "zh") String lang) {
+        return contentService.list(lang);
     }
 
     @GetMapping("/search")
-    public List<Map<String, Object>> search(@RequestParam("q") String q) {
-        return contentService.search(q);
+    public List<Map<String, Object>> search(@RequestParam("q") String q,
+                                            @RequestParam(value = "lang", required = false, defaultValue = "zh") String lang) {
+        return contentService.search(q, lang);
     }
 
     @GetMapping(value = "/source", produces = "text/plain;charset=UTF-8")
@@ -72,8 +73,9 @@ public class KnowledgeController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> get(@PathVariable String id) {
-        Map<String, Object> article = contentService.get(id);
+    public ResponseEntity<?> get(@PathVariable String id,
+                                  @RequestParam(value = "lang", required = false, defaultValue = "zh") String lang) {
+        Map<String, Object> article = contentService.get(id, lang);
         if (article == null) {
             Map<String, Object> err = new LinkedHashMap<>();
             err.put("success", false);
