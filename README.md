@@ -18,21 +18,38 @@ FastJSON 靶场 v2 是一个面向 FastJSON 反序列化漏洞学习的本地复
 
 ## 目录结构
 
+Windows / Linux 发布包（`fastjson-range-2.0.17-win.zip` / `fastjson-range-2.0.17-linux.zip`）：
+
 ```
 fastjson-range-2.0.17/
-├── start-windows.bat        Windows 启动脚本
-├── start-linux.sh           Linux 启动脚本
+├── start-windows.bat        Windows 启动脚本（Windows 包）
+├── start-linux.sh           Linux 启动脚本（Linux 包）
+├── fastjson-rangefield-2.0.17-thin.jar   程序内核（内含 static/i18n.js 等页面资源）
 ├── jdk/
 │   ├── jdk8/                内置 JDK8
 │   └── jdk11/               内置 JDK11
 ├── libs/                    版本切换依赖 jar
 ├── content/                 知识库文章与调用链
-├── fastjson-rangefield-2.0.17-thin.jar
+├── screenshots/             Windows / Linux 启动成功截图
 ├── application.yml
 ├── data/                    运行数据（自动生成）
+├── LICENSE                  PolyForm Noncommercial License 1.0.0
 ├── README.md
 ├── CHANGELOG.md
 └── SECURITY.md
+```
+
+Docker 发布包（`fastjson-range-2.0.17-docker.zip`）：
+
+```
+fastjson-range-2.0.17-docker/
+├── run.sh                   一键构建并启动
+├── Dockerfile  docker-compose.yml  entrypoint.sh
+├── application-container.yml
+├── fastjson-rangefield-2.0.17-thin.jar
+├── libs/  content/  screenshots/
+├── LICENSE
+└── README.md
 ```
 
 ## 一键启动（推荐）
