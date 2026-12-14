@@ -1,5 +1,7 @@
 # Changelog
 
+本文件记录 fastjson-rangefield 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+
 ## [2.0.17] - 2026-12-15
 
 **国际化：全站界面中英文切换 + GitHub 项目链接**
@@ -14,7 +16,10 @@
 
 - 版本号 2.0.16 → 2.0.17；发布包名同步为 2.0.17。
 
-本文件记录 fastjson-rangefield 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+### 修复
+
+- 精简右上角中英文切换按钮样式，避免切换时顶栏挤压。
+- 默认配置移除不存在的 JDK17 选项，JDK 下拉框只显示 JDK8 / JDK11。
 
 ## [2.0.16-bundled] - 2026-12-14
 

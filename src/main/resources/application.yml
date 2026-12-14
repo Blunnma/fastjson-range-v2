@@ -58,10 +58,6 @@ runtime:
       label: JDK11
       major: 11
       javaHome: ${FASTJSON_JAVA11_HOME:<JDK11_HOME>}
-    - id: jdk17
-      label: JDK17
-      major: 17
-      javaHome: ${FASTJSON_JAVA17_HOME:<JDK17_HOME>}
   fastjsonVersions:
     - version: 1.2.24
       label: Fastjson 1.2.24

@@ -9,9 +9,9 @@
 #    java -cp "fastjson-rangefield-2.0.17-thin.jar;libs\fastjson-1.2.47.jar;libs\commons-io-2.6.jar;libs\mysql-connector-java-5.1.47.jar" ^
 #         org.springframework.boot.loader.PropertiesLauncher
 #
-#  注意：本文件里的 runtime.jdks 是「整体替换」——jar 内置的 jdk8/jdk11/jdk17 列表会被
+#  注意：本文件里的 runtime.jdks 是「整体替换」——jar 内置的 jdk8/jdk11 列表会被
 #        这里的三项完全覆盖（Spring Boot 对 list 不做合并）。VM 只装了 JDK8，
-#        所以 jdk11/jdk17 保留占位、available 会是 false，等装了再改路径即可。
+#        所以 jdk11 保留占位、available 会是 false，等装了再改路径即可。
 # =====================================================================
 
 server:
@@ -49,10 +49,6 @@ runtime:
       major: 11
       # VM 实际路径：<JDK11_HOME>
       javaHome: <JDK11_HOME>
-    - id: jdk17
-      label: JDK17
-      major: 17
-      javaHome: <JDK17_HOME>
 
   # ---- 版本维度：与 jar 内置一致，保持 5 × 2 × 4 = 40 组合 ----
   fastjsonVersions:
