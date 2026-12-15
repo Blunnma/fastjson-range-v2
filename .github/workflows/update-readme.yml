@@ -1,0 +1,42 @@
+name: Daily README update
+
+on:
+  schedule:
+    # 00:05 Asia/Shanghai (GitHub Actions cron is UTC)
+    - cron: "5 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-readme-update
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update README date
+        run: |
+          set -euo pipefail
+          DATE="$(TZ=Asia/Shanghai date +%F)"
+          sed -i -E "s/^(最后更新：)[0-9]{4}-[0-9]{2}-[0-9]{2}$/\1${DATE}/" README.md
+          sed -i -E "s/^(Last updated: )[0-9]{4}-[0-9]{2}-[0-9]{2}$/\1${DATE}/" README.en.md
+          echo "DATE=${DATE}" >> "$GITHUB_ENV"
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- README.md README.en.md; then
+            echo "README date is already up to date."
+            exit 0
+          fi
+          git add README.md README.en.md
+          git commit -m "chore: daily README update ${DATE}"
+          git push origin HEAD:main

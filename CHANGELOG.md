@@ -13,6 +13,7 @@
 - 右上角 GitHub 链接指向项目仓库：https://github.com/Blunnma/fastjson-range-v2
 - 新增英文版 `README.en.md`，README 页面中英双语互链（`README.md` ⇄ `README.en.md`）。
 - README 升级：新增 banner、徽章、功能列表与界面截图（主界面、版本切换、专家模式、英文界面、标签栏收起/展开、独立商城页面）。
+- 新增 GitHub Actions 每日自动更新 README 日期（中英文同步，每天 00:05 Asia/Shanghai）。
 
 ### 变更
 
