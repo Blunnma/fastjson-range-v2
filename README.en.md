@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ![FastJSON Range v2 interface preview](assets/readme/banner.png)
 
