@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 简体中文
 
-最后更新：2026-12-25
+最后更新：2026-12-26
 
 ![FastJSON 靶场 v2 界面预览](assets/readme/banner.png)
 
